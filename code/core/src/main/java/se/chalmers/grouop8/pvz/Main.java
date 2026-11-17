@@ -22,6 +22,7 @@ public class Main extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
         batch.begin();
+        view.update();
         batch.end();
     }
 
