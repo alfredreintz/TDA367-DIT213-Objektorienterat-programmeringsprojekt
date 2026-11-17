@@ -17,6 +17,10 @@ public class Garden {
         plantMatrix[col][row] = plant;
     }
 
+    public void removeFromGarden(int col, int row) {
+        plantMatrix[col][row] = null;
+    }
+
     public boolean isTileEmpty(int col, int row) {
         boolean isEmpty = plantMatrix[col][row] == null;
         return isEmpty;
