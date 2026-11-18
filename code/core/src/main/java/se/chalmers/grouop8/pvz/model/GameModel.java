@@ -1,5 +1,7 @@
 package se.chalmers.grouop8.pvz.model;
 
+import com.badlogic.gdx.Gdx;
+
 public class GameModel {
     Player player;
 
@@ -8,6 +10,6 @@ public class GameModel {
     }
 
     public void update(){
-        player.update(0.25f);
+        player.update(Gdx.graphics.getDeltaTime());
     }
 }
