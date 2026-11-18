@@ -1,23 +1,21 @@
 package se.chalmers.grouop8.pvz.model;
 
-public class Plant {
-    private final float x;
-    private final float y;
+public abstract class Plant implements Purchaseable, Killable {
+    private final float column;
+    private final float row;
 
-    public Plant(float x, float y) {
-        this.x = x;
-        this.y = y;
+    public Plant(int column, int row) {
+        this.column = column;
+        this.row = row;
     }
 
-    public void update(float delta) {
-        // Animations and gametick logic should be handled here
+    public void update(float delta) {}
+
+    public float getRow() {
+        return row;
     }
 
-    public float getX() {
-        return x;
-    }
-
-    public float getY() {
-        return y;
+    public float getColumn() {
+        return column;
     }
 }
