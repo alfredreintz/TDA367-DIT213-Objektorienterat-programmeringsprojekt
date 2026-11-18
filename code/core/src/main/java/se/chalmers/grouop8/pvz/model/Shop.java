@@ -26,7 +26,7 @@ public class Shop implements PlayerListener {
 
     /**
      * Return true if a plant was successfully bought in the shop, otherwise, return false
-     * @param indexOfPlant
+     * @param indexOfPlant index of the element selected in the shop
      * @return {@code true} if an item was removed from the shop list
      *         {@code false} if not enough resources
      * @throws IndexOutOfBoundsException if {@code indexOfPlant} is larger than the last index of the shop list
@@ -36,7 +36,7 @@ public class Shop implements PlayerListener {
             throw new IndexOutOfBoundsException("Index of plant does not exist, the maximum index is " + availablePlants.size());
         }
 
-        int costOfPlant = availablePlants.get(indexOfPlant).geetCost()
+        int costOfPlant = 0; // availablePlants.get(indexOfPlant).geetCost()
         if (costOfPlant <= resourceAmount) {
             resourceAmount -= costOfPlant;
             removePlant(indexOfPlant);
