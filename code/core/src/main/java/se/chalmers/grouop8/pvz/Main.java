@@ -11,18 +11,23 @@ import com.badlogic.gdx.utils.ScreenUtils;
 public class Main extends ApplicationAdapter {
     Game game;
     GameView gameView;
+    GameModel model;
 
     @Override
     public void create() {
         game = new Game(8, 6);
         //viewport = new FitViewport(8, 6);
         gameView = new GameView(game.getGarden());
+        model = new GameModel();
+        model.create();
+
     }
 
     @Override
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
         gameView.render();
+        model.update();
     }
 
     @Override
