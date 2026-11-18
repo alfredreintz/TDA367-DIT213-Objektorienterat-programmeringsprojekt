@@ -1,5 +1,4 @@
 package se.chalmers.grouop8.pvz.controller;
 
-public class MainScreen {
-    
+public class GameController {
 }
