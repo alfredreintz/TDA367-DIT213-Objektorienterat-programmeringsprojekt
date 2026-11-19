@@ -16,7 +16,7 @@ public class ShootingPlant extends Plant {
         shootTimer += delta;
         if (shootTimer >= shootCooldown) {
             shootTimer -= shootCooldown;
-            // TODO: Spawn bullet
+        
         }
     }
 
@@ -32,7 +32,7 @@ public class ShootingPlant extends Plant {
     public void removeHealth(int damage) {
         health -= damage;
         if (health <= 0) {
-            // TODO: Remove from garden, when factory exists.
+            // Remove from garden, when factory exists.
         }
     }
 }
