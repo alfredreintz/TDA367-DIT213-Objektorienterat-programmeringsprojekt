@@ -43,6 +43,9 @@ public abstract class Plant implements Purchaseable {
         deathListeners.remove(listener);
     }
 
+    /**
+     * Notifies the listeners (the garden) about the plants death and that it should be removed
+     */
     public void die() {
         if (dead) {
             return;
@@ -58,6 +61,11 @@ public abstract class Plant implements Purchaseable {
         deathListeners.clear();
     }
 
+    /**
+     * Simply removes health from the plant, if it "dies" it triggers the die() function.
+     *
+     * @param damage
+     */
     public void removeHealth(int damage) {
         if (health <= 0 || dead) {
             return;
