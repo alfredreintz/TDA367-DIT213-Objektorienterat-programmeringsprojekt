@@ -16,7 +16,7 @@ public class ShootingPlant extends Plant {
         shootTimer += delta;
         if (shootTimer >= shootCooldown) {
             shootTimer -= shootCooldown;
-            // TODO: Spawn bullet
+        
         }
     }
 
