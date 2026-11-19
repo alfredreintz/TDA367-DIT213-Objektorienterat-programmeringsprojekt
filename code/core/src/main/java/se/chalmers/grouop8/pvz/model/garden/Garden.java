@@ -24,9 +24,9 @@ public class Garden implements PlantDeathListener {
      * factory to be completed and returned.
      * Also adds the garden as a listener to when the plant dies.
      *
-     * @param type
-     * @param col
-     * @param row
+     * @param type of plant
+     * @param col position in grid
+     * @param row position in grid
      */
     public void plantInGarden(PlantType type, int col, int row) {
         Plant newPlant = plantFactory.CreatePlant(type, col, row);
@@ -39,10 +39,9 @@ public class Garden implements PlantDeathListener {
     }
 
     /**
-     * This triggers opon a call from a plant that has died
      * The function get its position and prepares to remove the plant from the grid.
      *
-     * @param event
+     * @param event that triggers if a plant dies
      */
     @Override
     public void onPlantDeath(PlantDeathEvent event) {

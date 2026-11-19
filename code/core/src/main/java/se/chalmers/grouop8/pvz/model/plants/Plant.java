@@ -64,7 +64,7 @@ public abstract class Plant implements Purchaseable {
     /**
      * Simply removes health from the plant, if it "dies" it triggers the die() function.
      *
-     * @param damage
+     * @param damage how much damage the plant should take
      */
     public void removeHealth(int damage) {
         if (health <= 0 || dead) {
