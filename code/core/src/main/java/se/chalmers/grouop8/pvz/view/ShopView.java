@@ -48,6 +48,9 @@ public class ShopView {
             resourcesPosDimension[2],
             resourcesPosDimension[3]
         );
+
+        shapeRenderer.setColor(Color.GREEN);
+        shapeRenderer.circle(0.5f, 5.51f, 0.4f, 64);
         shapeRenderer.end();
 
         batch.begin();
