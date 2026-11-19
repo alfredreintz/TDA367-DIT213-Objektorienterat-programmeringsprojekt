@@ -1,14 +1,13 @@
-package se.chalmers.grouop8.pvz.model;
+package se.chalmers.grouop8.pvz.model.plants;
 
 public class ShootingPlant extends Plant {
     private final float shootCooldown = 1.5f;
     private float shootTimer = 0f;
 
     private final int cost = 100;
-    private int health = 100;
 
-    public ShootingPlant(int column, int row) {
-        super(column, row);
+    public ShootingPlant(int column, int row, int health) {
+        super(column, row, health);
     }
 
     @Override
@@ -16,22 +15,11 @@ public class ShootingPlant extends Plant {
         shootTimer += delta;
         if (shootTimer >= shootCooldown) {
             shootTimer -= shootCooldown;
-        
+
         }
     }
 
     public int getCost() {
         return cost;
-    }
-
-    public int getHealth() {
-        return health;
-    }
-
-    public void removeHealth(int damage) {
-        health -= damage;
-        if (health <= 0) {
-            // Remove from garden, when factory exists.
-        }
     }
 }
