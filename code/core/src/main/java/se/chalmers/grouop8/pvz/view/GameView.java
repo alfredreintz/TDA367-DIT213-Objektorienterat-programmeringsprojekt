@@ -1,6 +1,7 @@
 package se.chalmers.grouop8.pvz.view;
 
 import se.chalmers.grouop8.pvz.model.*;
+import se.chalmers.grouop8.pvz.model.monsters.BasicZombie;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -9,14 +10,25 @@ public class GameView {
     private final ShapeRenderer shapeRenderer;
     private final Garden garden;
 
-    public GameView(Garden garden) {
+    private final BasicZombie zombie;
+    // private final ShapeRenderer zombieRender;
+
+    public GameView(Garden garden, BasicZombie zombie) {
+        this.zombie = zombie;
         this.garden = garden;
         shapeRenderer = new ShapeRenderer();
+    
+    }
+
+    public void renderZombie() {
+        shapeRenderer.setColor(Color.GREEN);
+        shapeRenderer.rect(zombie.getRow(), zombie.getColumn(), 40, 40);
     }
 
     public void render() {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         renderGarden();
+        renderZombie();
         shapeRenderer.end();
     }
 
