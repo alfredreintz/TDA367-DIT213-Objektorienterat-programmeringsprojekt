@@ -10,6 +10,12 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 
+/**
+ * Main view class of the game
+ * <p>
+ *     Used to initialize all views in the game, and delegate view methods
+ * </p>
+ */
 public class GameView {
     private final Garden garden;
     private Viewport viewport;
