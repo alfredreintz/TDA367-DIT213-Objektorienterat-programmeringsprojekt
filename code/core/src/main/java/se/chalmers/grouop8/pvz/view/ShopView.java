@@ -8,11 +8,18 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.sun.org.apache.xpath.internal.operations.Mod;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
+import com.badlogic.gdx.math.Rectangle;
 
 import javax.swing.text.View;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * Visual representation of the {@link se.chalmers.grouop8.pvz.model.Shop}
+ * <p>
+ *     No logic for the shop is found in this class
+ * </p>
+ */
 public class ShopView {
     private ShapeRenderer shapeRenderer;
     private final SpriteBatch batch;
@@ -20,6 +27,7 @@ public class ShopView {
 
     private float[] shopPosDimensions = {0f, 5f, 5f, 1f};
     private float[] resourcesPosDimension = {0f, 4.5f, 1.3f, 0.5f};
+    private float[] shopSquaresPosDimensions = {0.1f, 5.1f, 0.8f, 0.8f};
     private float[] resourceTextPos = {0.2f, 4.8f};
 
     public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont) {
@@ -28,6 +36,11 @@ public class ShopView {
         this.hudFont = hudFont;
     }
 
+
+    /**
+     *
+     * Draws the visual objects that the shop consists of
+     */
     void render() {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         shapeRenderer.setColor(Color.WHITE);
@@ -39,7 +52,10 @@ public class ShopView {
         );
         for (int i = 0; i < 5; i++) {
             // Hard coded values, only for MVP
-            shapeRenderer.rect(i + 0.1f, 5.1f, 0.8f, 0.8f);
+            shapeRenderer.rect(i + shopSquaresPosDimensions[0],
+                shopSquaresPosDimensions[1],
+                shopSquaresPosDimensions[2],
+                shopSquaresPosDimensions[3]);
         }
 
         shapeRenderer.rect(

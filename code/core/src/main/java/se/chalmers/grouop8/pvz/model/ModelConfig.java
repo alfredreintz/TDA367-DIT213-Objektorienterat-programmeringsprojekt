@@ -1,5 +1,8 @@
 package se.chalmers.grouop8.pvz.model;
 
+/**
+ * Global variables commonly used in both the model, view and controller
+ */
 public class ModelConfig {
     private ModelConfig() {}
 

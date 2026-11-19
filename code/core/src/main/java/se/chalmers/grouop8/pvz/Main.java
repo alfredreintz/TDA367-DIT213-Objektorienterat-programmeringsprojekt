@@ -1,17 +1,14 @@
 package se.chalmers.grouop8.pvz;
 
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.Viewport;
+import se.chalmers.grouop8.pvz.controller.GameController;
+import se.chalmers.grouop8.pvz.controller.ShopController;
 import se.chalmers.grouop8.pvz.model.*;
-import se.chalmers.grouop8.pvz.screens.*;
 import se.chalmers.grouop8.pvz.view.*;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.utils.ScreenUtils;
-
-import javax.swing.*;
-import javax.swing.text.View;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
@@ -19,6 +16,7 @@ public class Main extends ApplicationAdapter {
     GameView gameView;
     FitViewport viewport;
     GameModel model;
+    GameController gameController;
 
     @Override
     public void create() {
@@ -26,6 +24,7 @@ public class Main extends ApplicationAdapter {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         gameView = new GameView(viewport, game.getGarden());
         model = new GameModel();
+        gameController = new GameController(new ShopController(new Shop()));
         model.create();
 
     }

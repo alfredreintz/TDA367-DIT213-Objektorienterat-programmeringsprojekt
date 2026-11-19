@@ -4,6 +4,13 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The logic of the shop
+ * <p>
+ * Used to make it possible for a player to buy towers with resources
+ * Registered as
+ * {@link PlayerListener}
+ */
 public class Shop implements PlayerListener {
     ArrayList<Plant> availablePlants = new ArrayList<>(5);
 
@@ -31,7 +38,8 @@ public class Shop implements PlayerListener {
      *         {@code false} if not enough resources
      * @throws IndexOutOfBoundsException if {@code indexOfPlant} is larger than the last index of the shop list
      */
-    boolean buyPlant(int indexOfPlant) {
+    public boolean buyPlant(int indexOfPlant) {
+        System.out.println("Reacted on input");
         if (indexOfPlant > availablePlants.size()-1) {
             throw new IndexOutOfBoundsException("Index of plant does not exist, the maximum index is " + availablePlants.size());
         }
