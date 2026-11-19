@@ -19,7 +19,8 @@ public class ShopView {
     private final BitmapFont hudFont;
 
     private float[] shopPosDimensions = {0f, 5f, 5f, 1f};
-    private float[] resourcesPosDimension = {0, 4.5f, 2f, 0.5f};
+    private float[] resourcesPosDimension = {0f, 4.5f, 1.3f, 0.5f};
+    private float[] resourceTextPos = {0.2f, 4.8f};
 
     public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont) {
         this.shapeRenderer = shapeRenderer;
@@ -36,6 +37,11 @@ public class ShopView {
             shopPosDimensions[2],
             shopPosDimensions[3]
         );
+        for (int i = 0; i < 5; i++) {
+            // Hard coded values, only for MVP
+            shapeRenderer.rect(i + 0.1f, 5.1f, 0.8f, 0.8f);
+        }
+
         shapeRenderer.rect(
             resourcesPosDimension[0],
             resourcesPosDimension[1],
@@ -45,8 +51,7 @@ public class ShopView {
         shapeRenderer.end();
 
         batch.begin();
-        // TODO: Implement a class for fonts
-        hudFont.draw(batch, "Resources: ", 1, 1);
+        hudFont.draw(batch, "Resources: 0", 100 * resourceTextPos[0], 100 * resourceTextPos[1]);
         batch.end();
     }
 
