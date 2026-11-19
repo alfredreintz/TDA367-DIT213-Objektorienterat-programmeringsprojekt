@@ -1,7 +1,10 @@
 package se.chalmers.grouop8.pvz;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import se.chalmers.grouop8.pvz.controller.GameController;
+import se.chalmers.grouop8.pvz.controller.ShopController;
 import se.chalmers.grouop8.pvz.model.*;
-import se.chalmers.grouop8.pvz.screens.*;
 import se.chalmers.grouop8.pvz.view.*;
 
 import com.badlogic.gdx.ApplicationAdapter;
@@ -11,14 +14,17 @@ import com.badlogic.gdx.utils.ScreenUtils;
 public class Main extends ApplicationAdapter {
     Game game;
     GameView gameView;
+    FitViewport viewport;
     GameModel model;
+    GameController gameController;
 
     @Override
     public void create() {
-        game = new Game(8, 6);
-        //viewport = new FitViewport(8, 6);
-        gameView = new GameView(game.getGarden());
+        game = new Game(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+        viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+        gameView = new GameView(viewport, game.getGarden());
         model = new GameModel();
+        gameController = new GameController(new ShopController(new Shop()));
         model.create();
 
     }
@@ -26,8 +32,14 @@ public class Main extends ApplicationAdapter {
     @Override
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
+        viewport.apply();
         gameView.render();
         model.update();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true);   // true = (0, 0) hamnar nere till vänster
     }
 
     @Override

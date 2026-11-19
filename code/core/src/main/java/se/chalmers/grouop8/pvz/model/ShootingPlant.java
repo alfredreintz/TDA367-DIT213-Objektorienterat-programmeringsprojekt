@@ -20,6 +20,7 @@ public class ShootingPlant extends Plant {
         }
     }
 
+
     public int getCost() {
         return cost;
     }
