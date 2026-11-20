@@ -1,7 +1,10 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
 public class PlantFactory {
+    private final int lowHealth = 50;
     private final int standardHealth = 100;
+    private final int highHealth = 1000;
+    private final int hugeHealth = 2000;
 
     /**
      * Constructs the plant from which type and its location, the factory also adds on
