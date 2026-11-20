@@ -1,5 +1,6 @@
 package se.chalmers.grouop8.pvz.model;
 
+import se.chalmers.grouop8.pvz.model.plants.Plant;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
