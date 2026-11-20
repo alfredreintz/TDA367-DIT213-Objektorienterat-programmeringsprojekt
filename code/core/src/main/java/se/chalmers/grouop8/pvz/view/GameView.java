@@ -8,6 +8,7 @@ import se.chalmers.grouop8.pvz.model.*;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import se.chalmers.grouop8.pvz.model.garden.Garden;
 
 
 /**
