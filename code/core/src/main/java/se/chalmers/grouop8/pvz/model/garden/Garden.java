@@ -1,22 +1,22 @@
 package se.chalmers.grouop8.pvz.model.garden;
 
-import se.chalmers.grouop8.pvz.model.plants.Plant;
-import se.chalmers.grouop8.pvz.model.plants.PlantFactory;
-import se.chalmers.grouop8.pvz.model.plants.PlantType;
+import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
+import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
-public class Garden implements PlantDeathListener {
+public class Garden implements TowerDeathListener {
     private final int numCols;
     private final int numRows;
 
-    private Plant[][] plantMatrix;
-    private PlantFactory plantFactory;
+    private Tower[][] towerMatrices;
+    private TowerFactory towerFactory;
 
     public Garden(int numCols, int numRows) {
         this.numCols = numCols;
         this.numRows = numRows;
 
-        plantMatrix = new Plant[numCols][numRows];
-        plantFactory = new PlantFactory();
+        towerMatrices = new Tower[numCols][numRows];
+        towerFactory = new TowerFactory();
     }
 
     /**
@@ -28,14 +28,14 @@ public class Garden implements PlantDeathListener {
      * @param col position in grid
      * @param row position in grid
      */
-    public void plantInGarden(PlantType type, int col, int row) {
-        Plant newPlant = plantFactory.CreatePlant(type, col, row);
-        newPlant.addDeathListener(this);
-        plantMatrix[col][row] = newPlant;
+    public void plantInGarden(TowerType type, int col, int row) {
+        Tower newTower = towerFactory.CreatePlant(type, col, row);
+        newTower.addDeathListener(this);
+        towerMatrices[col][row] = newTower;
     }
 
     public void removeFromGarden(int col, int row) {
-        plantMatrix[col][row] = null;
+        towerMatrices[col][row] = null;
     }
 
     /**
@@ -44,22 +44,22 @@ public class Garden implements PlantDeathListener {
      * @param event that triggers if a plant dies
      */
     @Override
-    public void onPlantDeath(PlantDeathEvent event) {
-        Plant deadPlant = event.getPlant();
+    public void onPlantDeath(TowerDeathEvent event) {
+        Tower deadTower = event.getPlant();
 
-        int row = deadPlant.getRow();
-        int column = deadPlant.getColumn();
+        int row = deadTower.getRow();
+        int column = deadTower.getColumn();
 
         removeFromGarden(column, row);
     }
 
     public boolean isTileEmpty(int col, int row) {
-        boolean isEmpty = plantMatrix[col][row] == null;
+        boolean isEmpty = towerMatrices[col][row] == null;
         return isEmpty;
     }
 
-    public Plant[][] getPlants() {
-        return plantMatrix;
+    public Tower[][] getPlants() {
+        return towerMatrices;
     }
 
     public Integer[] getDimensions() {

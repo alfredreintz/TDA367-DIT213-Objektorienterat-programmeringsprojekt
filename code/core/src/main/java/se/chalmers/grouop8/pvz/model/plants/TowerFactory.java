@@ -1,6 +1,6 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
-public class PlantFactory {
+public class TowerFactory {
     private final int standardHealth = 100;
 
     /**
@@ -13,10 +13,10 @@ public class PlantFactory {
      * @return Plant
      * @throws IllegalArgumentException if non specified enum is used.
      */
-    public Plant CreatePlant(PlantType type, int column, int row) {
+    public Tower CreatePlant(TowerType type, int column, int row) {
         switch (type) {
             case ShootingPlant:
-                return new ShootingPlant(column, row, standardHealth);
+                return new ShootingTower(column, row, standardHealth);
             default:
                 throw new IllegalArgumentException("This is not a correct plant type");
         }
