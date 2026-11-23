@@ -1,12 +1,12 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
-public class ShootingPlant extends Plant {
+public class ShootingTower extends Tower {
     private final float shootCooldown = 1.5f;
     private float shootTimer = 0f;
 
     private final int cost = 100;
 
-    public ShootingPlant(int column, int row, int health) {
+    public ShootingTower(int column, int row, int health) {
         super(column, row, health);
     }
 

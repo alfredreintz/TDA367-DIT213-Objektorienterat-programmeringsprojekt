@@ -1,9 +1,8 @@
 package se.chalmers.grouop8.pvz.model;
 
-import se.chalmers.grouop8.pvz.model.plants.Plant;
-import java.lang.reflect.Array;
+import se.chalmers.grouop8.pvz.model.plants.Tower;
+
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * The logic of the shop
@@ -13,23 +12,23 @@ import java.util.List;
  * {@link PlayerListener}
  */
 public class Shop implements PlayerListener {
-    ArrayList<Plant> availablePlants = new ArrayList<>(5);
+    ArrayList<Tower> availableTowers = new ArrayList<>(5);
 
     int resourceAmount = 0;
 
     public Shop() {
     }
 
-    public ArrayList<Plant> getAvailablePlants() {
-        return availablePlants;
+    public ArrayList<Tower> getAvailablePlants() {
+        return availableTowers;
     }
 
     public int getResourceAmount() {
         return resourceAmount;
     }
 
-    void addPlant(Plant plant) {
-        availablePlants.add(plant);
+    void addPlant(Tower tower) {
+        availableTowers.add(tower);
     }
 
     /**
@@ -41,8 +40,8 @@ public class Shop implements PlayerListener {
      */
     public boolean buyPlant(int indexOfPlant) {
         System.out.println("Reacted on input");
-        if (indexOfPlant > availablePlants.size()-1) {
-            throw new IndexOutOfBoundsException("Index of plant does not exist, the maximum index is " + availablePlants.size());
+        if (indexOfPlant > availableTowers.size()-1) {
+            throw new IndexOutOfBoundsException("Index of plant does not exist, the maximum index is " + availableTowers.size());
         }
 
         int costOfPlant = 0; // availablePlants.get(indexOfPlant).geetCost()
@@ -55,7 +54,7 @@ public class Shop implements PlayerListener {
     }
 
     void removePlant(int indexOfPlant) {
-        availablePlants.remove(indexOfPlant);
+        availableTowers.remove(indexOfPlant);
     }
 
     @Override

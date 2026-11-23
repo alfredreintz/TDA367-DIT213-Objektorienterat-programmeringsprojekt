@@ -1,20 +1,20 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
-import se.chalmers.grouop8.pvz.model.garden.PlantDeathEvent;
-import se.chalmers.grouop8.pvz.model.garden.PlantDeathListener;
+import se.chalmers.grouop8.pvz.model.garden.TowerDeathEvent;
+import se.chalmers.grouop8.pvz.model.garden.TowerDeathListener;
 
 import java.util.ArrayList;
 
-public abstract class Plant implements Purchaseable {
+public abstract class Tower implements Purchaseable {
     private final int column;
     private final int row;
 
     private int health;
 
     private boolean dead = false;
-    private final ArrayList<PlantDeathListener> deathListeners = new ArrayList<>();
+    private final ArrayList<TowerDeathListener> deathListeners = new ArrayList<>();
 
-    public Plant(int column, int row, int health) {
+    public Tower(int column, int row, int health) {
         this.column = column;
         this.row = row;
         this.health = health;
@@ -35,11 +35,11 @@ public abstract class Plant implements Purchaseable {
         return dead;
     }
 
-    public void addDeathListener(PlantDeathListener listener) {
+    public void addDeathListener(TowerDeathListener listener) {
         deathListeners.add(listener);
     }
 
-    public void removeDeathListener(PlantDeathListener listener) {
+    public void removeDeathListener(TowerDeathListener listener) {
         deathListeners.remove(listener);
     }
 
@@ -53,8 +53,8 @@ public abstract class Plant implements Purchaseable {
 
         dead = true;
 
-        PlantDeathEvent event = new PlantDeathEvent(this);
-        for (PlantDeathListener listener : new ArrayList<>(deathListeners)) {
+        TowerDeathEvent event = new TowerDeathEvent(this);
+        for (TowerDeathListener listener : new ArrayList<>(deathListeners)) {
             listener.onPlantDeath(event);
         }
 
