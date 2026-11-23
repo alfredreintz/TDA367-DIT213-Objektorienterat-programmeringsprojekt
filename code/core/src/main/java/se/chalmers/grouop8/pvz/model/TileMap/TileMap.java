@@ -38,6 +38,36 @@ public class TileMap {
         }
     }
 
+    /**
+     * Maps coordinates to a tile
+     * @param coords is the normalized coordinates for a tile
+     * @return null if no tower is in the tile, return Tower otherwise
+     */
+    public Tower getTileValue(Integer[] coords) {
+        return tiles.get(coords);
+    }
+
+    /**
+     * Put a Tower object into the tiles hashmap
+     * @param coords is the normalized coordinates for the tile
+     * @param tower is the tower to be placed in the tile
+     * @return true if a tower was put in the tile, otherwise it is already occupied, return false
+     */
+    public boolean placeTower(Integer[] coords, Tower tower) {
+        if (tiles.get(coords) == null) {
+            tiles.put(coords, tower);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Remove a tower from a tile, i.e. set the value to null
+     * @param coords is the normalized coordinates for the tile
+     */
+    public void removeTower(Integer[] coords) {
+        tiles.put(coords, null);
+    }
 
     /**
      * Takes an x and y position and floors it in order to
