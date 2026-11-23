@@ -11,7 +11,7 @@ public class TileMap {
     private int column;
 
 
-    public TileMap(int row, int column){
+    public TileMap(int column, int rows){
         this.row = row;
         this.column = column;
     }
@@ -19,7 +19,6 @@ public class TileMap {
     public HashMap<Integer[], Tower> getTiles() {
         return tiles;
     }
-
 
 
     /**
@@ -47,6 +46,14 @@ public class TileMap {
         return tiles.get(coords);
     }
 
+    public int getRow() {
+        return row;
+    }
+
+    public int getColumn() {
+        return column;
+    }
+
     /**
      * Put a Tower object into the tiles hashmap
      * @param coords is the normalized coordinates for the tile
@@ -54,11 +61,11 @@ public class TileMap {
      * @return true if a tower was put in the tile, otherwise it is already occupied, return false
      */
     public boolean placeTower(Integer[] coords, Tower tower) {
-        if (tiles.get(coords) == null) {
-            tiles.put(coords, tower);
-            return true;
+        if (tiles.get(coords) != null) {
+            return false;
         }
-        return false;
+        tiles.put(coords, tower);
+        return true;
     }
 
     /**
