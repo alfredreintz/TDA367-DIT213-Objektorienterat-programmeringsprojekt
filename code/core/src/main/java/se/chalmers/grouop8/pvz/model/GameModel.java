@@ -14,9 +14,12 @@ public class GameModel {
     public void create(){
         player = new Player(0);
         tileMap = new TileMap(8, 6);
-        // Test putting a tower in tilemap
-        tileMap.placeTower(new Integer[]{0, 1}, TowerFactory.CreatePlant(TowerType.ShootingPlant,0, 0));
+        tileMap.create();
+    }
 
+    public TileMap getTileMap() {
+        System.out.println(tileMap);
+        return tileMap;
     }
 
     public void update(){

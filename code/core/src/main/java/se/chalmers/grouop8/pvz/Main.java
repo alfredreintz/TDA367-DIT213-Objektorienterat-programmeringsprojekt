@@ -5,6 +5,9 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import se.chalmers.grouop8.pvz.controller.GameController;
 import se.chalmers.grouop8.pvz.controller.ShopController;
 import se.chalmers.grouop8.pvz.model.*;
+import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
+import se.chalmers.grouop8.pvz.model.plants.TowerType;
 import se.chalmers.grouop8.pvz.view.*;
 
 import com.badlogic.gdx.ApplicationAdapter;
@@ -22,11 +25,11 @@ public class Main extends ApplicationAdapter {
     public void create() {
         game = new Game(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        gameView = new GameView(viewport, game.getGarden());
         model = new GameModel();
-        gameController = new GameController(new ShopController(new Shop()));
         model.create();
-
+        model.getTileMap().placeTower(new Integer[]{2, 2}, null);
+        gameView = new GameView(viewport, model.getTileMap());
+        gameController = new GameController(new ShopController(new Shop()));
     }
 
     @Override

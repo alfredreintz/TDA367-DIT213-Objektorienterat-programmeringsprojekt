@@ -7,13 +7,13 @@ import java.util.HashMap;
 public class TileMap {
 
     private HashMap<Integer[],Tower> tiles;
-    private int row;
-    private int column;
+    private int rows;
+    private int columns;
 
 
-    public TileMap(int column, int rows){
-        this.row = row;
-        this.column = column;
+    public TileMap(int columns, int rows){
+        this.columns = columns;
+        this.rows = rows;
     }
 
     public HashMap<Integer[], Tower> getTiles() {
@@ -30,8 +30,8 @@ public class TileMap {
     public void create(){
         tiles = new HashMap<>();
 
-        for (int i = 0; i < column; i++){
-            for (int j = 0; j < row; j++){
+        for (int i = 0; i < columns; i++){
+            for (int j = 0; j < rows; j++){
                 tiles.put(new Integer[]{i,j}, null);
             }
         }
@@ -46,12 +46,12 @@ public class TileMap {
         return tiles.get(coords);
     }
 
-    public int getRow() {
-        return row;
+    public int getRows() {
+        return rows;
     }
 
-    public int getColumn() {
-        return column;
+    public int getColumns() {
+        return columns;
     }
 
     /**
@@ -61,7 +61,9 @@ public class TileMap {
      * @return true if a tower was put in the tile, otherwise it is already occupied, return false
      */
     public boolean placeTower(Integer[] coords, Tower tower) {
+        System.out.println(tiles.get(coords));
         if (tiles.get(coords) != null) {
+            System.out.println(tiles.get(coords));
             return false;
         }
         tiles.put(coords, tower);
