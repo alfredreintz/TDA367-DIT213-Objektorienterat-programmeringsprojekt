@@ -1,38 +1,46 @@
 package se.chalmers.grouop8.pvz.view;
 
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.*;
 import se.chalmers.grouop8.pvz.model.monsters.BasicZombie;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import se.chalmers.grouop8.pvz.model.garden.Garden;
 
+
+/**
+ * Main view class of the game
+ * <p>
+ *     Used to initialize all views in the game, and delegate view methods
+ * </p>
+ */
 public class GameView {
-    private final ShapeRenderer shapeRenderer;
     private final Garden garden;
+    private Viewport viewport;
 
-    private final BasicZombie zombie;
-    // private final ShapeRenderer zombieRender;
+    private final SpriteBatch batch = new SpriteBatch();
+    private final BitmapFont hudFont = new BitmapFont();
+    private final ShapeRenderer shapeRenderer = new ShapeRenderer();
+    private final ShopView shopView = new ShopView(shapeRenderer, batch, hudFont);
 
-    public GameView(Garden garden, BasicZombie zombie) {
-        this.zombie = zombie;
+    public GameView(Viewport viewport, Garden garden) {
         this.garden = garden;
-        shapeRenderer = new ShapeRenderer();
-    
-    }
+        this.viewport = viewport;
 
-    public void renderZombie() {
-        shapeRenderer.setColor(Color.GREEN);
-        shapeRenderer.rect(zombie.getRow(), zombie.getColumn(), 40, 40);
     }
 
     public void render() {
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);   // ← nyckelraden
         renderGarden();
-        renderZombie();
-        shapeRenderer.end();
+        shopView.render();
     }
 
     private void renderGarden() {
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         shapeRenderer.setColor(Color.RED);
 
         Integer[] dimensions = garden.getDimensions();
@@ -40,10 +48,11 @@ public class GameView {
         Integer numRows = dimensions[1];
 
         for (int i = 0; i <= numCols; i++) {
-            shapeRenderer.line(100 * i, 0, 100 * i, 100 * numRows);
+            shapeRenderer.line(i, 0,i, numRows);
         }
         for (int i = 0; i <= numRows; i++) {
-            shapeRenderer.line(0, 100 * i, 100 * numCols, 100 * i);
+            shapeRenderer.line(0,  i, numCols, i);
         }
+        shapeRenderer.end();
     }
 }

@@ -1,7 +1,10 @@
 package se.chalmers.grouop8.pvz;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import se.chalmers.grouop8.pvz.controller.GameController;
+import se.chalmers.grouop8.pvz.controller.ShopController;
 import se.chalmers.grouop8.pvz.model.*;
-import se.chalmers.grouop8.pvz.screens.*;
 import se.chalmers.grouop8.pvz.view.*;
 import se.chalmers.grouop8.pvz.model.monsters.*;
 
@@ -13,16 +16,17 @@ import com.badlogic.gdx.utils.ScreenUtils;
 public class Main extends ApplicationAdapter {
     Game game;
     GameView gameView;
+    FitViewport viewport;
     GameModel model;
-    BasicZombie zombie;
+    GameController gameController;
 
     @Override
     public void create() {
-        game = new Game(8, 6);
-        //viewport = new FitViewport(8, 6);
-        zombie = new BasicZombie(800f, 500f);
-        gameView = new GameView(game.getGarden(), zombie);
+        game = new Game(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+        viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+        gameView = new GameView(viewport, game.getGarden());
         model = new GameModel();
+        gameController = new GameController(new ShopController(new Shop()));
         model.create();
 
     }
@@ -31,9 +35,14 @@ public class Main extends ApplicationAdapter {
     public void render() {
         float delta = Gdx.graphics.getDeltaTime();
         ScreenUtils.clear(0, 0, 0,0);
+        viewport.apply();
         gameView.render();
         model.update();
-        zombie.update(delta);
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true);   // true = (0, 0) hamnar nere till vänster
     }
 
     @Override
