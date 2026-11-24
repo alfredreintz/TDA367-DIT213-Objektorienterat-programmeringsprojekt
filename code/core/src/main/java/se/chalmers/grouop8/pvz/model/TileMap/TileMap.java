@@ -63,10 +63,10 @@ public class TileMap {
     public boolean placeTower(Integer[] coords, Tower tower) {
         System.out.println(tiles.get(coords));
         if (tiles.get(coords) != null) {
-            System.out.println(tiles.get(coords));
             return false;
         }
         tiles.put(coords, tower);
+        System.out.println(tiles.get(coords));
         return true;
     }
 
