@@ -9,7 +9,7 @@ package se.chalmers.grouop8.pvz.model;
  * </p>
  *
  */
-public abstract class Enemy implements Killable {
+public abstract class Enemy {
     private float row;
     private float column;
 
