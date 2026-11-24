@@ -16,7 +16,6 @@ public class TileView {
 
     public void render() {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-        System.out.println(tileMap.getColumns());
         for (int i = 0; i < tileMap.getColumns(); i++) {
             for (int j = 0; j < tileMap.getRows(); j++) {
                 if (tileMap.getTileValue(new Integer[]{i, j}) != null) {

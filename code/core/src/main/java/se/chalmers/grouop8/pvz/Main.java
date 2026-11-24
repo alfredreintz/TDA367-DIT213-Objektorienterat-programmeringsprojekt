@@ -29,7 +29,7 @@ public class Main extends ApplicationAdapter {
         model.create();
         model.getTileMap().placeTower(new Integer[]{2, 2}, null);
         gameView = new GameView(viewport, model.getTileMap());
-        gameController = new GameController(new ShopController(new Shop()));
+        gameController = new GameController(viewport);
     }
 
     @Override
