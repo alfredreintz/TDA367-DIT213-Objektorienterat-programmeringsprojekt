@@ -12,6 +12,7 @@ public class TileView {
     public TileView(ShapeRenderer shapeRenderer, TileMap tileMap ) {
         this.tileMap = tileMap;
         this.shapeRenderer = shapeRenderer;
+        this.towerView = new TowerView(shapeRenderer);
     }
 
     public void render() {
@@ -19,9 +20,11 @@ public class TileView {
         System.out.println(tileMap.getColumns());
         for (int i = 0; i < tileMap.getColumns(); i++) {
             for (int j = 0; j < tileMap.getRows(); j++) {
+                System.out.println(tileMap.getTileValue(new Integer[]{2, 2}));
                 if (tileMap.getTileValue(new Integer[]{i, j}) != null) {
                     // Here (x, y) = (i, j)
-                    System.out.println();
+                    System.out.println("hej"
+                    );
                     towerView.render(i, j);
                 }
             }
