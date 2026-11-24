@@ -5,35 +5,34 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 
 public class TileView {
-    TowerView towerView = new TowerView();
-
     TileMap tileMap;
-    int columns;
-    int rows;
     ShapeRenderer shapeRenderer;
+    TowerView towerView;
 
-    public TileView(TileMap tileMap, ShapeRenderer shapeRenderer) {
+    public TileView(ShapeRenderer shapeRenderer, TileMap tileMap ) {
         this.tileMap = tileMap;
         this.shapeRenderer = shapeRenderer;
-        columns = tileMap.getColumn();
-        rows = tileMap.getRow();
     }
 
-    public void update() {
-        for (int i = 0; i < columns; i++) {
-            for (int j = 0; j < rows; j++) {
+    public void render() {
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+        System.out.println(tileMap.getColumns());
+        for (int i = 0; i < tileMap.getColumns(); i++) {
+            for (int j = 0; j < tileMap.getRows(); j++) {
                 if (tileMap.getTileValue(new Integer[]{i, j}) != null) {
                     // Here (x, y) = (i, j)
-                    towerView.drawTower(i, j);
+                    System.out.println();
+                    towerView.render(i, j);
                 }
             }
         }
+        shapeRenderer.end();
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         shapeRenderer.setColor(Color.RED);
 
-        int numCols = tileMap.getColumn();
-        int numRows = tileMap.getRow();
+        int numCols = tileMap.getColumns();
+        int numRows = tileMap.getRows();
 
         for (int i = 0; i <= numCols; i++) {
             shapeRenderer.line(i, 0,i, numRows);
