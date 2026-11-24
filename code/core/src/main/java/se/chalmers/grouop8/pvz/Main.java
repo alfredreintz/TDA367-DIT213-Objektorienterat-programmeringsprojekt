@@ -24,7 +24,7 @@ public class Main extends ApplicationAdapter {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         gameView = new GameView(viewport, game.getGarden());
         model = new GameModel();
-        gameController = new GameController(new ShopController(new Shop()));
+        gameController = new GameController(viewport);
         model.create();
 
     }

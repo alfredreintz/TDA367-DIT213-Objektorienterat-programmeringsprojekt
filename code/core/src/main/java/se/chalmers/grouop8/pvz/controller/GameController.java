@@ -1,6 +1,7 @@
 package se.chalmers.grouop8.pvz.controller;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.utils.viewport.Viewport;
 
 /**
  * Main controller class for the game
@@ -9,10 +10,11 @@ import com.badlogic.gdx.Gdx;
  * </p>
  */
 public class GameController {
-    ShopController shopController;
-    public GameController(ShopController shopController) {
-        this.shopController = shopController;
-        Gdx.input.setInputProcessor(shopController);
+    private final TileMapController tileMapController;
+
+    public GameController(Viewport viewport) {
+        this.tileMapController = new TileMapController(viewport);
+        Gdx.input.setInputProcessor(tileMapController);
     }
 
 }
