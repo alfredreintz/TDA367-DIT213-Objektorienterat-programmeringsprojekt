@@ -6,8 +6,10 @@ import se.chalmers.grouop8.pvz.controller.GameController;
 import se.chalmers.grouop8.pvz.controller.ShopController;
 import se.chalmers.grouop8.pvz.model.*;
 import se.chalmers.grouop8.pvz.view.*;
+import se.chalmers.grouop8.pvz.model.monsters.*;
 
 import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
@@ -31,6 +33,7 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void render() {
+        float delta = Gdx.graphics.getDeltaTime();
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
         gameView.render();
