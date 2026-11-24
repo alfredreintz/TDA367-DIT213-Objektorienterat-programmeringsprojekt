@@ -9,11 +9,11 @@ package se.chalmers.grouop8.pvz.model;
  * </p>
  *
  */
-public abstract class Monster implements Killable {
+public abstract class Enemy implements Killable {
     private float row;
     private float column;
 
-    public Monster(float row, float column) {
+    public Enemy(float row, float column) {
         this.row = row;
         this.column = column;
     }
