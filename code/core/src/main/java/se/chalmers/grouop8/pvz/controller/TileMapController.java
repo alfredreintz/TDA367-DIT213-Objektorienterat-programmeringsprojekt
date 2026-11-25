@@ -36,9 +36,20 @@ public class TileMapController extends InputAdapter {
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
 
-            // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
+            //if (Math.abs(mouseX) < screenX && Math.abs(mouseY) < screenY){
+                // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
             Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
-            tileMap.placeTower(flooredCoordinates[0], flooredCoordinates[1], TowerFactory.CreatePlant(TowerType.ShootingPlant, 0, 0));
+            int mouseIntX = flooredCoordinates[0];
+            int mouseIntY = flooredCoordinates[1];
+
+            System.out.println(mouseIntX);
+            System.out.println(mouseIntY);
+
+        // Add resources
+
+            tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreatePlant(TowerType.ShootingPlant, 0, 0));
+            //}
+
 
             return true;
         }
