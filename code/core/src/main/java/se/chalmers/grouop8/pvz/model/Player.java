@@ -96,6 +96,7 @@ public class Player {
      */
     public void addResources(int addAmount){
         resources += addAmount;
+        updateResources(resources);
     }
 
     /**
@@ -106,6 +107,7 @@ public class Player {
     public boolean removeResources(int removeAmount){
         if (resources >= removeAmount){
             resources = resources - removeAmount;
+            updateResources(resources);
             return true;
         }
         return false;

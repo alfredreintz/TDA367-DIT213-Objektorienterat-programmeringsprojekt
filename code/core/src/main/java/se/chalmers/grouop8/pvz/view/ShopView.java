@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.sun.org.apache.xpath.internal.operations.Mod;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import com.badlogic.gdx.math.Rectangle;
+import se.chalmers.grouop8.pvz.model.PlayerListener;
 
 import javax.swing.text.View;
 import java.awt.*;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
  *     No logic for the shop is found in this class
  * </p>
  */
-public class ShopView {
+public class ShopView implements PlayerListener {
     private ShapeRenderer shapeRenderer;
     private final SpriteBatch batch;
     private final BitmapFont hudFont;
@@ -74,4 +75,8 @@ public class ShopView {
         batch.end();
     }
 
+    @Override
+    public void resourceUpdate(int resources) {
+
+    }
 }

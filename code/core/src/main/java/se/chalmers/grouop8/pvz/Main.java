@@ -27,6 +27,10 @@ public class Main extends ApplicationAdapter {
         model.getTileMap().placeTower(2, 2, TowerFactory.CreatePlant(TowerType.ShootingPlant, 0, 0));
         gameView = new GameView(viewport, model.getTileMap());
         gameController = new GameController(viewport, model.getTileMap(), model.getPlayer());
+
+
+        //Observer patterns
+        model.getPlayer().subscribe(gameView.getShopView());
     };
 
     @Override
