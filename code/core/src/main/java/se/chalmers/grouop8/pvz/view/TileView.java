@@ -20,11 +20,8 @@ public class TileView {
         System.out.println(tileMap.getColumns());
         for (int i = 0; i < tileMap.getColumns(); i++) {
             for (int j = 0; j < tileMap.getRows(); j++) {
-                System.out.println(tileMap.getTileValue(new Integer[]{2, 2}));
-                if (tileMap.getTileValue(new Integer[]{i, j}) != null) {
+                if (tileMap.getTileValue(i, j) != null) {
                     // Here (x, y) = (i, j)
-                    System.out.println("hej"
-                    );
                     towerView.render(i, j);
                 }
             }
