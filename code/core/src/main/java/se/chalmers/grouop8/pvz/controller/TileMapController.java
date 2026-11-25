@@ -29,6 +29,8 @@ public class TileMapController extends InputAdapter {
         this.mouseVec = new Vector2();
         this.tileMap = tileMap;
         this.player = player;
+        this.shootingTower = new ShootingTower(0,0, 0);
+
 
     }
 
