@@ -2,8 +2,6 @@ package se.chalmers.grouop8.pvz.model.TileMap;
 
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
-import java.util.HashMap;
-
 public class TileMap {
 
     private Tower[][] tiles;

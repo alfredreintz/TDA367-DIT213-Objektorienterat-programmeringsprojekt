@@ -4,7 +4,7 @@ public class ShootingTower extends Tower {
     private final float shootCooldown = 1.5f;
     private float shootTimer = 0f;
 
-    private final int cost = 100;
+    private final int cost = 10;
 
     public ShootingTower(int column, int row, int health) {
         super(column, row, health);

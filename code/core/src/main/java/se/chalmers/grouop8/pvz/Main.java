@@ -1,12 +1,8 @@
 package se.chalmers.grouop8.pvz;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import se.chalmers.grouop8.pvz.controller.GameController;
-import se.chalmers.grouop8.pvz.controller.ShopController;
 import se.chalmers.grouop8.pvz.model.*;
-import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
 import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 import se.chalmers.grouop8.pvz.view.*;
@@ -30,7 +26,7 @@ public class Main extends ApplicationAdapter {
         model.create();
         model.getTileMap().placeTower(2, 2, TowerFactory.CreatePlant(TowerType.ShootingPlant, 0, 0));
         gameView = new GameView(viewport, model.getTileMap());
-        gameController = new GameController(viewport, model.getTileMap());
+        gameController = new GameController(viewport, model.getTileMap(), model.getPlayer());
     };
 
     @Override
