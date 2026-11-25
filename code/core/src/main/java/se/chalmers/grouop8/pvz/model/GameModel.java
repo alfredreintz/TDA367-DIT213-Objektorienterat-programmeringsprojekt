@@ -22,6 +22,10 @@ public class GameModel {
         return tileMap;
     }
 
+    public Player getPlayer(){
+        return player;
+    }
+
     public void update(){
         player.update(Gdx.graphics.getDeltaTime());
     }

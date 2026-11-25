@@ -5,7 +5,9 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import se.chalmers.grouop8.pvz.model.Player;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
+import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
@@ -18,15 +20,26 @@ public class TileMapController extends InputAdapter {
     private float mouseY;
 
     private TileMap tileMap;
+    private Player player;
+    private ShootingTower shootingTower;
 
 
-    public TileMapController(Viewport viewport, TileMap tileMap){
+    public TileMapController(Viewport viewport, TileMap tileMap, Player player){
         this.viewport = viewport;
         this.mouseVec = new Vector2();
         this.tileMap = tileMap;
+        this.player = player;
 
     }
 
+    /**
+     *
+     * @param screenX
+     * @param screenY
+     * @param pointer
+     * @param button
+     * @returns true if left click has been pressed, otherwise false
+     */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         if (button == Input.Buttons.LEFT){
@@ -36,27 +49,20 @@ public class TileMapController extends InputAdapter {
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
 
-            //if (Math.abs(mouseX) < screenX && Math.abs(mouseY) < screenY){
+            if (mouseX > 0 && mouseY > 0 && mouseX < screenX && mouseY < screenY){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
-            Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
-            int mouseIntX = flooredCoordinates[0];
-            int mouseIntY = flooredCoordinates[1];
+                Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
+                int mouseIntX = flooredCoordinates[0];
+                int mouseIntY = flooredCoordinates[1];
 
-            System.out.println(mouseIntX);
-            System.out.println(mouseIntY);
+                // Placing a tower
+                if (player.removeResources(shootingTower.getCost())){
+                    tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreatePlant(TowerType.ShootingPlant, mouseIntX, mouseIntY));
+                }
 
-        // Add resources
-
-            tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreatePlant(TowerType.ShootingPlant, 0, 0));
-            //}
-
-
+            }
             return true;
         }
         return false;
     }
-
-    public void update(){
-    }
-
 }
