@@ -33,7 +33,8 @@ public class TileMap {
 
     /**
      * Maps coordinates to a tile
-     * @param coords is the normalized coordinates for a tile
+     * @param x the first index for the tile matrix
+     * @param y the second index for the tile matris
      * @return null if no tower is in the tile, return Tower otherwise
      */
     public Tower getTileValue(int x, int y) {
@@ -50,7 +51,8 @@ public class TileMap {
 
     /**
      * Put a Tower object into the tiles hashmap
-     * @param coords is the normalized coordinates for the tile
+     * @param x the first index for the tile matrix
+     * @param y the second index for the tile matris
      * @param tower is the tower to be placed in the tile
      * @return true if a tower was put in the tile, otherwise it is already occupied, return false
      */
@@ -65,7 +67,8 @@ public class TileMap {
 
     /**
      * Remove a tower from a tile, i.e. set the value to null
-     * @param coords is the normalized coordinates for the tile
+     * @param x the first index for the tile matrix
+     * @param y the second index for the tile matris
      */
     public void removeTower(int x, int y) {
         tiles[x][y] = null;
