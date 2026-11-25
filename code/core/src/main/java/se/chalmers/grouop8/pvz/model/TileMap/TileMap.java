@@ -6,7 +6,7 @@ import java.util.HashMap;
 
 public class TileMap {
 
-    private HashMap<Integer[],Tower> tiles;
+    private Tower[][] tiles;
     private int rows;
     private int columns;
 
@@ -16,8 +16,8 @@ public class TileMap {
         this.rows = rows;
     }
 
-    public HashMap<Integer[], Tower> getTiles() {
-        return tiles;
+    public Tower[][] getTiles() {
+        return tiles.clone();
     }
 
 
@@ -28,13 +28,7 @@ public class TileMap {
      *
      */
     public void create(){
-        tiles = new HashMap<>();
-
-        for (int i = 0; i < columns; i++){
-            for (int j = 0; j < rows; j++){
-                tiles.put(new Integer[]{i,j}, null);
-            }
-        }
+        tiles = new Tower[columns][rows];
     }
 
     /**
@@ -42,8 +36,8 @@ public class TileMap {
      * @param coords is the normalized coordinates for a tile
      * @return null if no tower is in the tile, return Tower otherwise
      */
-    public Tower getTileValue(Integer[] coords) {
-        return tiles.get(coords);
+    public Tower getTileValue(int x, int y) {
+        return tiles[x][y];
     }
 
     public int getRows() {
@@ -60,13 +54,12 @@ public class TileMap {
      * @param tower is the tower to be placed in the tile
      * @return true if a tower was put in the tile, otherwise it is already occupied, return false
      */
-    public boolean placeTower(Integer[] coords, Tower tower) {
-        System.out.println(tiles.get(coords));
-        if (tiles.get(coords) != null) {
+    public boolean placeTower(int x, int y, Tower tower) {
+        if (tiles[x][y] != null) {
             return false;
         }
-        tiles.put(coords, tower);
-        System.out.println(tiles.get(coords));
+
+        tiles[x][y] = tower;
         return true;
     }
 
@@ -74,8 +67,8 @@ public class TileMap {
      * Remove a tower from a tile, i.e. set the value to null
      * @param coords is the normalized coordinates for the tile
      */
-    public void removeTower(Integer[] coords) {
-        tiles.put(coords, null);
+    public void removeTower(int x, int y) {
+        tiles[x][y] = null;
     }
 
     /**
