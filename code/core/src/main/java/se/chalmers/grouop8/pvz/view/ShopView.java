@@ -26,6 +26,7 @@ public class ShopView implements PlayerListener {
     private final SpriteBatch batch;
     private final BitmapFont hudFont;
 
+
     private float[] shopPosDimensions = {0f, 5f, 5f, 1f};
     private float[] resourcesPosDimension = {0f, 4.5f, 1.3f, 0.5f};
     private float[] shopSquaresPosDimensions = {0.1f, 5.1f, 0.8f, 0.8f};
@@ -77,5 +78,6 @@ public class ShopView implements PlayerListener {
     @Override
     public void resourceUpdate(int resources) {
         playerResources = resources;
+        System.out.println("Ny amount är " + playerResources );
     }
 }
