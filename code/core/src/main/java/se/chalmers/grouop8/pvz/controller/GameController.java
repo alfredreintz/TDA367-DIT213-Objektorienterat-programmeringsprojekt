@@ -14,8 +14,8 @@ public class GameController {
     private final TileMapController tileMapController;
     private final TileMap tileMap;
 
-    public GameController(Viewport viewport) {
-        this.tileMap = new TileMap(8,6);
+    public GameController(Viewport viewport, TileMap tileMap) {
+        this.tileMap = tileMap;
         this.tileMapController = new TileMapController(viewport, tileMap);
         Gdx.input.setInputProcessor(tileMapController);
     }

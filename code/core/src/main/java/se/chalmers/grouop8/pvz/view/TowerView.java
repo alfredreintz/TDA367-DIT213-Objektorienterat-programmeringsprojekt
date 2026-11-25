@@ -18,6 +18,5 @@ public class TowerView {
     public void render(int x, int y) {
         shapeRenderer.setColor(Color.GREEN);
         shapeRenderer.circle(x, y, 0.5f, 64);
-        shapeRenderer.end();
     }
 }
