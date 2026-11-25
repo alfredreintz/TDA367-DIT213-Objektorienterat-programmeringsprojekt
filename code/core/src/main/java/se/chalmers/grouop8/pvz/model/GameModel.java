@@ -6,12 +6,15 @@ import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
+import se.chalmers.grouop8.pvz.model.garden.Garden;
 
 public class GameModel {
     Player player;
     TileMap tileMap;
+    Garden garden;
 
-    public void create(){
+    public GameModel(int columns, int rows) {
+        garden = new Garden(columns, rows);
         player = new Player(0);
         tileMap = new TileMap(8, 6);
         tileMap.create();
@@ -26,7 +29,13 @@ public class GameModel {
         return player;
     }
 
-    public void update(){
-        player.update(Gdx.graphics.getDeltaTime());
+    public void update() {
+        float delta = Gdx.graphics.getDeltaTime();
+        player.update(delta);
+        garden.update(delta);
+    }
+
+    public Garden getGarden() {
+        return garden;
     }
 }

@@ -1,6 +1,5 @@
 package se.chalmers.grouop8.pvz.controller;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
@@ -8,7 +7,6 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.Player;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
 import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
@@ -59,7 +57,7 @@ public class TileMapController extends InputAdapter {
 
                 // Placing a tower
                 if (player.removeResources(shootingTower.getCost())){
-                    tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreatePlant(TowerType.ShootingPlant, mouseIntX, mouseIntY));
+                    tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreateTower(TowerType.ShootingTower, mouseIntX, mouseIntY));
                 }
 
             }

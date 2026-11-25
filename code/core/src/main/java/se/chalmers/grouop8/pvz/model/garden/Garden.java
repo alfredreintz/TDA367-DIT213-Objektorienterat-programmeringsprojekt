@@ -1,15 +1,25 @@
 package se.chalmers.grouop8.pvz.model.garden;
 
+import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
+
+import java.util.ArrayList;
+
+import static com.badlogic.gdx.math.MathUtils.floor;
 
 public class Garden implements TowerDeathListener {
     private final int numCols;
     private final int numRows;
 
+    private ArrayList<Tower> towerList = new ArrayList<>();
+    private ArrayList<Enemy> enemyList = new ArrayList<>();
+
+    private final TowerFactory towerFactory;
+    private final TowerHandler towerHandler;
+
     private Tower[][] towerMatrices;
-    private TowerFactory towerFactory;
 
     public Garden(int numCols, int numRows) {
         this.numCols = numCols;
@@ -17,6 +27,11 @@ public class Garden implements TowerDeathListener {
 
         towerMatrices = new Tower[numCols][numRows];
         towerFactory = new TowerFactory();
+        towerHandler = new TowerHandler();
+    }
+
+    public void update(float delta) {
+        towerHandler.update(delta, towerList, enemyList);
     }
 
     /**
@@ -25,13 +40,13 @@ public class Garden implements TowerDeathListener {
      * Also adds the garden as a listener to when the plant dies.
      *
      * @param type of plant
-     * @param col position in grid
+     * @param column position in grid
      * @param row position in grid
      */
-    public void plantInGarden(TowerType type, int col, int row) {
-        Tower newTower = towerFactory.CreatePlant(type, col, row);
+    public void plantInGarden(TowerType type, int row, int column) {
+        Tower newTower = towerFactory.CreateTower(type, row, column);
         newTower.addDeathListener(this);
-        towerMatrices[col][row] = newTower;
+        towerMatrices[row][column] = newTower;
     }
 
     public void removeFromGarden(int col, int row) {
@@ -47,14 +62,14 @@ public class Garden implements TowerDeathListener {
     public void onPlantDeath(TowerDeathEvent event) {
         Tower deadTower = event.getPlant();
 
-        int row = deadTower.getRow();
-        int column = deadTower.getColumn();
+        int row = floor(deadTower.getRow());
+        int column = floor(deadTower.getColumn());
 
-        removeFromGarden(column, row);
+        removeFromGarden(row, column);
     }
 
-    public boolean isTileEmpty(int col, int row) {
-        boolean isEmpty = towerMatrices[col][row] == null;
+    public boolean isTileEmpty(int row, int column) {
+        boolean isEmpty = towerMatrices[row][column] == null;
         return isEmpty;
     }
 

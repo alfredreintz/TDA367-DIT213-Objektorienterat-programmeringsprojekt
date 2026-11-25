@@ -1,34 +1,60 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
+import com.badlogic.gdx.math.Rectangle;
+import se.chalmers.grouop8.pvz.model.Positionable;
 import se.chalmers.grouop8.pvz.model.garden.TowerDeathEvent;
 import se.chalmers.grouop8.pvz.model.garden.TowerDeathListener;
 
 import java.util.ArrayList;
 
-public abstract class Tower implements Purchaseable {
-    private final int column;
-    private final int row;
-
-    private int health;
+public abstract class Tower extends Positionable implements Purchaseable, HasType {
+    private float health;
 
     private boolean dead = false;
     private final ArrayList<TowerDeathListener> deathListeners = new ArrayList<>();
 
-    public Tower(int column, int row, int health) {
-        this.column = column;
-        this.row = row;
+    private Rectangle hitBox;
+    private Rectangle targetHitBox;
+
+    private ArrayList<Projectile> projectileList = new ArrayList<>();
+
+    public Tower(float row, float column, int health) {
+        super(row, column);
+
         this.health = health;
+
+        hitBox = new Rectangle(row + 0.25f, column + 0.25f, 0.5f, 0.5f);
+        targetHitBox = new Rectangle(row + 0.25f, column + 0.25f, 8f, 0.5f);
     }
 
     public void update(float delta) {
     }
 
-    public int getRow() {
-        return row;
+    public void updateBullets(float delta) {
+        for (Projectile proj : projectileList) {
+            proj.update(delta);
+        }
     }
 
-    public int getColumn() {
-        return column;
+    public Rectangle getHitBox() {
+        return hitBox;
+    }
+
+    public Rectangle getTargetHitBox() {
+        return hitBox;
+    }
+
+    // TODO: Abstract this to a second abstract class projectileTower :c
+    public boolean hasProjectile() {
+        if (projectileList.isEmpty()) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public void addProjectile(Projectile proj) {
+        projectileList.add(proj);
     }
 
     public boolean isDead() {
@@ -66,7 +92,7 @@ public abstract class Tower implements Purchaseable {
      *
      * @param damage how much damage the plant should take
      */
-    public void removeHealth(int damage) {
+    public void removeHealth(float damage) {
         if (health <= 0 || dead) {
             return;
         }

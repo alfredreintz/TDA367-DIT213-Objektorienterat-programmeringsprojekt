@@ -2,15 +2,15 @@ package se.chalmers.grouop8.pvz.model.plants;
 
 import se.chalmers.grouop8.pvz.model.Player;
 
-public class ProductionPlant extends Plant {
+public class ProductionTower extends Tower {
     private final int cost = 100;
 
     private final float productionCooldown = 7.5f;
     private float productionTimer = 0f;
 
-    private Player player;
+    private TowerType towerType = TowerType.ProductionTower;
 
-    public ProductionPlant(int column, int row, int health) {
+    public ProductionTower(int column, int row, int health) {
         super(column, row, health);
     }
 
@@ -25,5 +25,9 @@ public class ProductionPlant extends Plant {
             productionTimer -= productionCooldown;
 
         }
+    }
+
+    public TowerType getType() {
+        return towerType;
     }
 }
