@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.sun.org.apache.xpath.internal.operations.Mod;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import com.badlogic.gdx.math.Rectangle;
+import se.chalmers.grouop8.pvz.model.Player;
 import se.chalmers.grouop8.pvz.model.PlayerListener;
 
 import javax.swing.text.View;
@@ -26,11 +27,11 @@ public class ShopView implements PlayerListener {
     private final SpriteBatch batch;
     private final BitmapFont hudFont;
 
-
-    private float[] shopPosDimensions = {0f, 5f, 5f, 1f};
-    private float[] resourcesPosDimension = {0f, 4.5f, 1.3f, 0.5f};
-    private float[] shopSquaresPosDimensions = {0.1f, 5.1f, 0.8f, 0.8f};
-    private float[] resourceTextPos = {0.2f, 4.8f};
+    // Commented out because we have temporarily removed the idea of a shop in the top left corner
+//    private float[] shopPosDimensions = {0f, 5f, 5f, 1f};
+//    private float[] shopSquaresPosDimensions = {0.1f, 5.1f, 0.8f, 0.8f};
+    private float[] resourcesPosDimension = {0f, 5.5f, 1.3f, 0.5f};
+    private float[] resourceTextPos = {0.2f, 5.8f};
     private int playerResources = 0;
 
     public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont) {
@@ -41,35 +42,36 @@ public class ShopView implements PlayerListener {
 
 
     /**
+     *
      * Draws the visual objects that the shop consists of
      */
     void render() {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         shapeRenderer.setColor(Color.WHITE);
-        shapeRenderer.rect(
-            shopPosDimensions[0],
-            shopPosDimensions[1],
-            shopPosDimensions[2],
-            shopPosDimensions[3]
-        );
-        for (int i = 0; i < 5; i++) {
-            // Hard coded values, only for MVP
-            shapeRenderer.rect(i + shopSquaresPosDimensions[0],
-                shopSquaresPosDimensions[1],
-                shopSquaresPosDimensions[2],
-                shopSquaresPosDimensions[3]);
-        }
 
+        // Commented out because we have temporarily removed the idea of a shop in the top left corner
+//        shapeRenderer.rect(
+//            shopPosDimensions[0],
+//            shopPosDimensions[1],
+//            shopPosDimensions[2],
+//            shopPosDimensions[3]
+//        );
+//        for (int i = 0; i < 5; i++) {
+//            // Hard coded values, only for MVP
+//            shapeRenderer.rect(i + shopSquaresPosDimensions[0],
+//                shopSquaresPosDimensions[1],
+//                shopSquaresPosDimensions[2],
+//                shopSquaresPosDimensions[3]);
+//        }
+//
         shapeRenderer.rect(
             resourcesPosDimension[0],
             resourcesPosDimension[1],
             resourcesPosDimension[2],
             resourcesPosDimension[3]
         );
-
-        shapeRenderer.setColor(Color.GREEN);
-        shapeRenderer.circle(0.5f, 5.51f, 0.4f, 64);
         shapeRenderer.end();
+
         batch.begin();
         hudFont.draw(batch, "Resources: " + playerResources, 100 * resourceTextPos[0], 100 * resourceTextPos[1]);
         batch.end();

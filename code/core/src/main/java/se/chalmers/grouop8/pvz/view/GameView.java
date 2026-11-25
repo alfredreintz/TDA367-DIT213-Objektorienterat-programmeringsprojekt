@@ -25,6 +25,11 @@ public class GameView {
     private final SpriteBatch batch = new SpriteBatch();
     private final BitmapFont hudFont = new BitmapFont();
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
+
+    public ShopView getShopView() {
+        return shopView;
+    }
+
     private final ShopView shopView = new ShopView(shapeRenderer, batch, hudFont);
 
     public GameView(Viewport viewport, TileMap tileMap) {
@@ -37,4 +42,6 @@ public class GameView {
         shopView.render();
         tileView.render();
     }
+
+
 }
