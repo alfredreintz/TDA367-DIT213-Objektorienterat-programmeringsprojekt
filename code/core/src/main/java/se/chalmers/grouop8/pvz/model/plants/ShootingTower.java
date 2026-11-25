@@ -15,7 +15,6 @@ public class ShootingTower extends Tower {
         shootTimer += delta;
         if (shootTimer >= shootCooldown) {
             shootTimer -= shootCooldown;
-
         }
     }
 

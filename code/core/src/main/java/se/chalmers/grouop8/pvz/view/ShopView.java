@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.sun.org.apache.xpath.internal.operations.Mod;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import com.badlogic.gdx.math.Rectangle;
+import se.chalmers.grouop8.pvz.model.PlayerListener;
 
 import javax.swing.text.View;
 import java.awt.*;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
  *     No logic for the shop is found in this class
  * </p>
  */
-public class ShopView {
+public class ShopView implements PlayerListener {
     private ShapeRenderer shapeRenderer;
     private final SpriteBatch batch;
     private final BitmapFont hudFont;
@@ -29,6 +30,7 @@ public class ShopView {
     private float[] resourcesPosDimension = {0f, 4.5f, 1.3f, 0.5f};
     private float[] shopSquaresPosDimensions = {0.1f, 5.1f, 0.8f, 0.8f};
     private float[] resourceTextPos = {0.2f, 4.8f};
+    private int playerResources = 0;
 
     public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont) {
         this.shapeRenderer = shapeRenderer;
@@ -38,7 +40,6 @@ public class ShopView {
 
 
     /**
-     *
      * Draws the visual objects that the shop consists of
      */
     void render() {
@@ -68,10 +69,13 @@ public class ShopView {
         shapeRenderer.setColor(Color.GREEN);
         shapeRenderer.circle(0.5f, 5.51f, 0.4f, 64);
         shapeRenderer.end();
-
         batch.begin();
-        hudFont.draw(batch, "Resources: 0", 100 * resourceTextPos[0], 100 * resourceTextPos[1]);
+        hudFont.draw(batch, "Resources: " + playerResources, 100 * resourceTextPos[0], 100 * resourceTextPos[1]);
         batch.end();
     }
 
+    @Override
+    public void resourceUpdate(int resources) {
+        playerResources = resources;
+    }
 }
