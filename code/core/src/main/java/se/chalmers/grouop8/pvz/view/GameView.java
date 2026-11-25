@@ -9,6 +9,7 @@ import se.chalmers.grouop8.pvz.model.monsters.BasicZombie;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.garden.Garden;
 
 
@@ -19,40 +20,29 @@ import se.chalmers.grouop8.pvz.model.garden.Garden;
  * </p>
  */
 public class GameView {
-    private final Garden garden;
     private Viewport viewport;
+    private TileView tileView;
 
     private final SpriteBatch batch = new SpriteBatch();
     private final BitmapFont hudFont = new BitmapFont();
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
+
+    public ShopView getShopView() {
+        return shopView;
+    }
+
     private final ShopView shopView = new ShopView(shapeRenderer, batch, hudFont);
 
-    public GameView(Viewport viewport, Garden garden) {
-        this.garden = garden;
+    public GameView(Viewport viewport, TileMap tileMap) {
         this.viewport = viewport;
-
+        this.tileView = new TileView(shapeRenderer, tileMap);
     }
 
     public void render() {
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);   // ← nyckelraden
-        renderGarden();
         shopView.render();
+        tileView.render();
     }
 
-    private void renderGarden() {
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-        shapeRenderer.setColor(Color.RED);
 
-        Integer[] dimensions = garden.getDimensions();
-        Integer numCols = dimensions[0];
-        Integer numRows = dimensions[1];
-
-        for (int i = 0; i <= numCols; i++) {
-            shapeRenderer.line(i, 0,i, numRows);
-        }
-        for (int i = 0; i <= numRows; i++) {
-            shapeRenderer.line(0,  i, numCols, i);
-        }
-        shapeRenderer.end();
-    }
 }

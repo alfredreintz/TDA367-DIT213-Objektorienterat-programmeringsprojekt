@@ -15,7 +15,7 @@ public class TowerFactory {
      * @return Plant
      * @throws IllegalArgumentException if non specified enum is used.
      */
-    public Tower CreatePlant(TowerType type, int column, int row) {
+    public static Tower CreatePlant(TowerType type, int column, int row) {
         switch (type) {
             case ShootingPlant:
                 return new ShootingTower(column, row, standardHealth);

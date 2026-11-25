@@ -96,6 +96,21 @@ public class Player {
      */
     public void addResources(int addAmount){
         resources += addAmount;
+        updateResources(resources);
+    }
+
+    /**
+     *
+     * @param removeAmount the amount of resources to be removed from players pool of resources
+     * @return true if resources were removed, otherwise false
+     */
+    public boolean removeResources(int removeAmount){
+        if (resources >= removeAmount){
+            resources = resources - removeAmount;
+            updateResources(resources);
+            return true;
+        }
+        return false;
     }
 
 

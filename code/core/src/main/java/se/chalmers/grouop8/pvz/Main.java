@@ -1,10 +1,10 @@
 package se.chalmers.grouop8.pvz;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import se.chalmers.grouop8.pvz.controller.GameController;
-import se.chalmers.grouop8.pvz.controller.ShopController;
 import se.chalmers.grouop8.pvz.model.*;
+import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
+import se.chalmers.grouop8.pvz.model.plants.TowerType;
 import se.chalmers.grouop8.pvz.view.*;
 import se.chalmers.grouop8.pvz.model.monsters.*;
 
@@ -24,12 +24,16 @@ public class Main extends ApplicationAdapter {
     public void create() {
         game = new Game(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        gameView = new GameView(viewport, game.getGarden());
         model = new GameModel();
-        gameController = new GameController(new ShopController(new Shop()));
         model.create();
+        model.getTileMap().placeTower(2, 2, TowerFactory.CreatePlant(TowerType.ShootingPlant, 0, 0));
+        gameView = new GameView(viewport, model.getTileMap());
+        gameController = new GameController(viewport, model.getTileMap(), model.getPlayer());
 
-    }
+
+        //Observer patterns
+        model.getPlayer().subscribe(gameView.getShopView());
+    };
 
     @Override
     public void render() {
