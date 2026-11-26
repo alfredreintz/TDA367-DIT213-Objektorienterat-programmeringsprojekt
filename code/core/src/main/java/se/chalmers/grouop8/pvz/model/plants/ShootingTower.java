@@ -5,7 +5,7 @@ public class ShootingTower extends Tower {
     private float shootTimer = 0f;
     private boolean shootingAllowed = false;
 
-    private final int cost = 100;
+    private final int cost = 10;
 
     private TowerType towerType;
     private ProjectileFactory projectileFactory;

@@ -27,4 +27,8 @@ public abstract class Projectile extends Positionable {
         float newXPos = (currentXPos + moveSpeed * (delta));
         setPos(newXPos, getColumn());
     }
+
+    public Rectangle getHitBox() {
+        return hitBox;
+    }
 }

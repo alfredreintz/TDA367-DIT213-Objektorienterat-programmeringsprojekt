@@ -2,8 +2,8 @@ package se.chalmers.grouop8.pvz.model.plants;
 
 import com.badlogic.gdx.math.Rectangle;
 import se.chalmers.grouop8.pvz.model.Positionable;
-import se.chalmers.grouop8.pvz.model.garden.TowerDeathEvent;
-import se.chalmers.grouop8.pvz.model.garden.TowerDeathListener;
+import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
+import se.chalmers.grouop8.pvz.model.TowerDeathListener;
 
 import java.util.ArrayList;
 
@@ -55,6 +55,10 @@ public abstract class Tower extends Positionable implements Purchaseable, HasTyp
 
     public void addProjectile(Projectile proj) {
         projectileList.add(proj);
+    }
+
+    public ArrayList<Projectile> getProjectiles() {
+        return projectileList;
     }
 
     public boolean isDead() {

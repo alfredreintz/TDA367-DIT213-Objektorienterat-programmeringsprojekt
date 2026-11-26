@@ -1,13 +1,24 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
+import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
+import se.chalmers.grouop8.pvz.model.TowerDeathListener;
+import se.chalmers.grouop8.pvz.model.TowerHandler;
+import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
-public class TileMap {
+import java.util.ArrayList;
+
+import static com.badlogic.gdx.math.MathUtils.floor;
+
+public class TileMap implements TowerDeathListener {
 
     private Tower[][] tiles;
     private int rows;
     private int columns;
 
+    private ArrayList<Enemy> enemyList = new ArrayList<>();
+
+    private TowerHandler towerHandler = new TowerHandler();
 
     public TileMap(int columns, int rows){
         this.columns = columns;
@@ -60,6 +71,7 @@ public class TileMap {
         }
 
         tiles[x][y] = tower;
+        tower.addDeathListener(this);
         return true;
     }
 
@@ -70,6 +82,21 @@ public class TileMap {
      */
     public void removeTower(int x, int y) {
         tiles[x][y] = null;
+    }
+
+    /**
+     * The function get its position and prepares to remove the plant from the grid.
+     *
+     * @param event that triggers if a plant dies
+     */
+    @Override
+    public void onPlantDeath(TowerDeathEvent event) {
+        Tower deadTower = event.getPlant();
+
+        int row = floor(deadTower.getRow());
+        int column = floor(deadTower.getColumn());
+
+        removeTower(row, column);
     }
 
     /**
@@ -84,4 +111,17 @@ public class TileMap {
         return new Integer[]{(int)(Math.floor(x)), (int)Math.floor(y)};
     }
 
+    public void update(float delta) {
+        ArrayList<Tower> towerList = new ArrayList<>();
+
+        for (int i = 0; i < columns - 1; i++) {
+            for (int j = 0; j < rows - 1; j++) {
+                if (tiles[i][j] != null) {
+                    towerList.add(tiles[i][j]);
+                }
+            }
+        }
+
+        towerHandler.update(delta, towerList, enemyList);
+    }
 }

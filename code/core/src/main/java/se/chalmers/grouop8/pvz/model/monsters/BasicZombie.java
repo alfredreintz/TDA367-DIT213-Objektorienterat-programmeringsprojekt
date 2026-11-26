@@ -11,7 +11,6 @@ package se.chalmers.grouop8.pvz.model.monsters;
 public class BasicZombie extends Enemy {
 
     private final String name = "Zombie";
-    private int health = 10;
     private float attackDamage = 10f;
     private float movementSpeed = 15f;
 
@@ -31,10 +30,6 @@ public class BasicZombie extends Enemy {
         return name;
     }
 
-    public int getHealth() {
-        return health;
-    }
-
     public float getAttackDamage() {
         return attackDamage;
     }
@@ -42,11 +37,6 @@ public class BasicZombie extends Enemy {
     public float getMovementSpeed() {
         return movementSpeed;
     }
-
-    public void removeHealth(int damage) {
-        health -= damage;
-    }
-
 
     public void update(float delta) {
         // Zombie moving, currently from right to left

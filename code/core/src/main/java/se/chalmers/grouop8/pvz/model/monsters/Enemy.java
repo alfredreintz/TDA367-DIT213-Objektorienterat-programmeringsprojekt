@@ -18,6 +18,8 @@ public abstract class Enemy implements Attacker {
 
     private Rectangle hitBox;
 
+    private float health = 100f;
+
     public Enemy(float row, float column) {
         this.row = row;
         this.column = column;
@@ -41,6 +43,10 @@ public abstract class Enemy implements Attacker {
 
     public void setRow(float newPos) {
         this.row = newPos;
+    }
+
+    public void removeHealth(float damage) {
+        health -= damage;
     }
 
     public Rectangle getHitBox() {

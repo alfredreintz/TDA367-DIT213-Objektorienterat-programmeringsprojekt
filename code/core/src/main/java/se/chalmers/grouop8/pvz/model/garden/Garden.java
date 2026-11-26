@@ -1,5 +1,8 @@
 package se.chalmers.grouop8.pvz.model.garden;
 
+import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
+import se.chalmers.grouop8.pvz.model.TowerDeathListener;
+import se.chalmers.grouop8.pvz.model.TowerHandler;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
