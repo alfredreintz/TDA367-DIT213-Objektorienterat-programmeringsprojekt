@@ -38,7 +38,7 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void render() {
-        float delta = Gdx.graphics.getDeltaTime();
+        // float delta = Gdx.graphics.getDeltaTime();
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
         gameView.render();

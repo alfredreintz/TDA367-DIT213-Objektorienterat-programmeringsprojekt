@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import com.badlogic.gdx.Gdx;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
+import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.GameModel;
 
 public class EnemyFactory {
     Enemy enemy;
@@ -26,9 +28,38 @@ public class EnemyFactory {
         return spawnedEnemies;
     }
 
+    // Not sure if this is needed, currently a bit of an ugly solution
+    // Useful for checking any info on the current tile and can handle plant interactions with it but projectiles are not covered here
+    public Tower tileCheck(Enemy enemy) {
+        // Can be refactored to only return the line under, for now keeping in the rest for clarity and testing 
+        Tower tileInfo = GameModel.getTileMap().getTileValue((int)Math.floor(enemy.getX()), (int)Math.floor(enemy.getY()));
+
+        if (tileInfo != null) {
+            System.out.println("Collision detected");
+        }
+        return tileInfo;
+    }
+
+    // TODO: Finalize this method by checking in with how plants and their projectiles handle their collision
+    // Theoretical solution is to loop over all plants and all enemies and check if any hitbox is colliding
+    // Can be done easily with projectiles as well, as long as they are objects with hitboxes
+    public boolean collisionCheck(Enemy enemy) {
+        // for (Enemy enemies : spawnedEnemies) {
+            // for (Towers towers : spawnedTowers)
+        // }
+
+        return true;
+    }
+
     // Interface for factory to update position/status of all enemies
     public void updateEnemies() {
         for (Enemy enemies : spawnedEnemies) {
+            // Only do collision checks while enemies are on the board, avoids out-of-bounds exceptions with the tilemap check
+            if (enemy.getX() < ModelConfig.WIDTH_COLUMNS && enemy.getY() < ModelConfig.HEIGHT_COLUMNS) {
+                // TODO: Add logic that ensures that enemies attack if an appropriate collision is detected
+                collisionCheck(enemies);
+                tileCheck(enemies);
+            }
             enemies.update(Gdx.graphics.getDeltaTime());
         }
     }

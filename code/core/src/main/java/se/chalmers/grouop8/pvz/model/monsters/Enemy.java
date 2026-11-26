@@ -1,5 +1,7 @@
 package se.chalmers.grouop8.pvz.model.monsters;
 
+import com.badlogic.gdx.math.Rectangle;
+
 // Basic documentation, this comment is to highlight that it is subject to change and adaption
 /**
  * Abstract class for monsters to extend from.
@@ -10,8 +12,9 @@ package se.chalmers.grouop8.pvz.model.monsters;
  *
  */
 public abstract class Enemy {
-    private float Y;
-    private float X;
+    private float Y; // Y-coordinate
+    private float X; // X-coordinate
+    private Rectangle colRect; // Collision rectangle, not in constructor as it is supposed to be a constant for the inheritors
 
     public Enemy(float Y, float X) {
         this.Y = Y;
@@ -37,5 +40,10 @@ public abstract class Enemy {
 
     public void setY(float newPos) {
         this.Y = newPos;
+    }
+
+    // shapeRenderer.rect((float)(enemy.getX()), (float)(enemy.getY() + 0.25f), 0.4f, 0.5f);
+    public Rectangle getCollisionArea() {
+        return colRect;
     }
 }

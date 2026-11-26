@@ -11,7 +11,7 @@ import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 public class GameModel {
     Player player;
-    TileMap tileMap;
+    static TileMap tileMap; // TODO: Check if this can be static, currently changed for accessing tileinfo in EnemyFactory
     EnemyFactory enemyFact;
 
     public void create(){
@@ -22,8 +22,8 @@ public class GameModel {
         enemyFact.createEnemy(EnemyType.BASICZOMBIE); // Initial zombie spawn, can be removed when a pattern or update() based spawn is implemented
     }
     
-    public TileMap getTileMap() {
-        System.out.println(tileMap);
+    public static TileMap getTileMap() {
+        // System.out.println(tileMap);
         return tileMap;
     }
     

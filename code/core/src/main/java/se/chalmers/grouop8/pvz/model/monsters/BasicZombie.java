@@ -1,5 +1,7 @@
 package se.chalmers.grouop8.pvz.model.monsters;
 
+import com.badlogic.gdx.math.Rectangle;
+
 /**
  * Implemented class BasicZombie, extends the Enemy abstract class and serves as the basic zombie enemy in the game.
  *
@@ -14,7 +16,7 @@ public class BasicZombie extends Enemy {
     private final String name = "Zombie";
     private int health = 10;
     private float attackDamage = 10f;
-    private float movementSpeed = 0.2f; 
+    private float movementSpeed = 0.2f;
     
     /**
      * Constructor for a basic zombie
