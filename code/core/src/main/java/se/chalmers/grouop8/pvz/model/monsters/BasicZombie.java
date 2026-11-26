@@ -26,8 +26,10 @@ public class BasicZombie extends Enemy {
      *
      * @param delta the time since the last frame
      */
-    public BasicZombie(float Y, float X) {
-        super(Y, X);
+    public BasicZombie(float X, float Y) {
+        // TODO: Check over the code if swapping X, Y params affects anything
+        super(X, Y);
+        this.colRect = new Rectangle(X, Y, 0.7f,0.7f);
     }
 
     public String getName() {
@@ -49,13 +51,17 @@ public class BasicZombie extends Enemy {
     public void removeHealth(int damage) {
         health -= damage;
     }
+
+    @Override
+    public void setMovementSpeed(float newMovementSpeed) {
+        this.movementSpeed = newMovementSpeed;
+    }
     
     public void update(float delta) {
         // Zombie moving, currently from right to left
         float currentXPos = getX();
         float newXPos = (currentXPos + movementSpeed * (delta * -1));
         setX(newXPos);
+        colRect.setX(newXPos);
     }
-
-
 }

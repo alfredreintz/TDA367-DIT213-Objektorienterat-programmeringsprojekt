@@ -18,8 +18,8 @@ public class EnemyView {
         shapeRenderer.setAutoShapeType(true);
         shapeRenderer.begin();
         for (Enemy enemy : EnemyFactory.getEnemyStorage()) {
-            shapeRenderer.setColor(Color.BLUE);
-            shapeRenderer.rect((float)(enemy.getX()), (float)(enemy.getY() + 0.25f), 0.4f, 0.5f); // TODO: discuss appropriate getY() + offset value for centering
+            shapeRenderer.setColor(Color.ORANGE);
+            shapeRenderer.rect((float)(enemy.getX()), (float)(enemy.getY() + 0.15f), 0.7f, 0.7f); // TODO: discuss appropriate getY() + offset value for centering
         }
         shapeRenderer.end();
     }

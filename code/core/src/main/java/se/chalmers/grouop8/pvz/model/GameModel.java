@@ -20,6 +20,9 @@ public class GameModel {
         enemyFact = new EnemyFactory();
         tileMap.create();
         enemyFact.createEnemy(EnemyType.BASICZOMBIE); // Initial zombie spawn, can be removed when a pattern or update() based spawn is implemented
+        enemyFact.createEnemy(EnemyType.BASICZOMBIE, 3, 5);
+        enemyFact.createEnemy(EnemyType.BASICZOMBIE, 4, 5);
+
     }
     
     public static TileMap getTileMap() {

@@ -14,11 +14,12 @@ import com.badlogic.gdx.math.Rectangle;
 public abstract class Enemy {
     private float Y; // Y-coordinate
     private float X; // X-coordinate
-    private Rectangle colRect; // Collision rectangle, not in constructor as it is supposed to be a constant for the inheritors
+    // TODO: Doublecheck if protected is right here
+    protected Rectangle colRect; // Collision rectangle, not in constructor as it is supposed to be a constant for the inheritors
 
-    public Enemy(float Y, float X) {
-        this.Y = Y;
+    public Enemy(float X, float Y) {
         this.X = X;
+        this.Y = Y;
     }
 
     // Whatever attack the zombie should have, not strictly tied to direct plant interaction/collision for every zombie so no assumptions yet
@@ -42,8 +43,12 @@ public abstract class Enemy {
         this.Y = newPos;
     }
 
+    public void setMovementSpeed(float newMovementSpeed) {
+        // TODO: Implement appropriate abstract body
+    }
+
     // shapeRenderer.rect((float)(enemy.getX()), (float)(enemy.getY() + 0.25f), 0.4f, 0.5f);
-    public Rectangle getCollisionArea() {
+    public Rectangle getHitbox() {
         return colRect;
     }
 }
