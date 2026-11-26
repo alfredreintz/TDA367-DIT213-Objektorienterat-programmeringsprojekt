@@ -22,6 +22,7 @@ import se.chalmers.grouop8.pvz.model.garden.Garden;
 public class GameView {
     private Viewport viewport;
     private TileView tileView;
+    private EnemyView enemyView;
 
     private final SpriteBatch batch = new SpriteBatch();
     private final BitmapFont hudFont = new BitmapFont();
@@ -33,15 +34,17 @@ public class GameView {
 
     private final ShopView shopView = new ShopView(shapeRenderer, batch, hudFont);
 
-    public GameView(Viewport viewport, TileMap tileMap) {
+    public GameView(Viewport viewport, TileMap tileMap, EnemyView enemyView) {
         this.viewport = viewport;
         this.tileView = new TileView(shapeRenderer, tileMap);
+        this.enemyView = new EnemyView(shapeRenderer);
     }
 
     public void render() {
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);   // ← nyckelraden
         shopView.render();
         tileView.render();
+        enemyView.render();
     }
 
 
