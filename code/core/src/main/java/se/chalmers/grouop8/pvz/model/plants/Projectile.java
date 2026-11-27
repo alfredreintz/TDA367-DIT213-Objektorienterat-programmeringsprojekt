@@ -22,6 +22,10 @@ public abstract class Projectile extends Positionable {
         return damage;
     }
 
+    /**
+     * Updates the position of the bullet taking the moveSpeed variable into account.
+     * @param delta update time
+     */
     public void update(float delta) {
         float currentXPos = getRow();
         float newXPos = (currentXPos + moveSpeed * (delta));

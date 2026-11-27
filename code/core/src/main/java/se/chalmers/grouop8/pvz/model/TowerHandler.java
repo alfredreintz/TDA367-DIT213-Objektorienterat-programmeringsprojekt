@@ -8,6 +8,13 @@ import se.chalmers.grouop8.pvz.model.plants.TowerType;
 import java.util.ArrayList;
 
 public class TowerHandler {
+    /**
+     * Handles update logic with collisions
+     * Checks if ShootingTowers are allowed to shoot towards monsters and updates projectiles if there are any.
+     * @param delta update time
+     * @param towers list of all the towers on the board
+     * @param monsters list of all the monsters on the board
+     */
     public void update(float delta, ArrayList<Tower> towers, ArrayList<Enemy> monsters) {
         for (Tower tower : towers) {
             for (Enemy monster : monsters) {

@@ -2,7 +2,6 @@ package se.chalmers.grouop8.pvz.model;
 
 import com.badlogic.gdx.Gdx;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.garden.Garden;
 
 public class GameModel {
     Player player;

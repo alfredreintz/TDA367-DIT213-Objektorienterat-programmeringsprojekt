@@ -27,8 +27,7 @@ public abstract class Tower extends Positionable implements Purchaseable, HasTyp
         targetHitBox = new Rectangle(row + 0.25f, column + 0.25f, 8f, 0.5f);
     }
 
-    public void update(float delta) {
-    }
+    public void update(float delta) {}
 
     public void updateBullets(float delta) {
         for (Projectile proj : projectileList) {
@@ -44,7 +43,6 @@ public abstract class Tower extends Positionable implements Purchaseable, HasTyp
         return hitBox;
     }
 
-    // TODO: Abstract this to a second abstract class projectileTower :c
     public boolean hasProjectile() {
         if (projectileList.isEmpty()) {
             return false;

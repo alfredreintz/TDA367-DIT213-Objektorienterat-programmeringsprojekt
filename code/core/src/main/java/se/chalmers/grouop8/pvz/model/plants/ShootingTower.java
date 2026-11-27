@@ -3,7 +3,6 @@ package se.chalmers.grouop8.pvz.model.plants;
 public class ShootingTower extends Tower {
     private final float shootCooldown = 1.5f;
     private float shootTimer = 0f;
-    private boolean shootingAllowed = false;
 
     private final int cost = 10;
 
@@ -16,10 +15,14 @@ public class ShootingTower extends Tower {
         projectileFactory = new ProjectileFactory();
     }
 
+    /**
+     * Function runs every game tick and counts down a timer until its possible to create a bullet.
+     * @param delta update time
+     */
     @Override
     public void update(float delta) {
         shootTimer += delta;
-        if (shootingAllowed && shootTimer >= shootCooldown) {
+        if (shootTimer >= shootCooldown) {
             shootTimer -= shootCooldown;
             Projectile newBullet = projectileFactory.createProjectile(ProjectileType.Bullet, getRow(), getColumn());
             addProjectile(newBullet);
@@ -31,8 +34,4 @@ public class ShootingTower extends Tower {
     }
 
     public TowerType getType() { return towerType;}
-
-    public void allowShooting() {shootingAllowed = true;}
-
-    public void disallowShooting() {shootingAllowed = false;}
 }
