@@ -23,6 +23,7 @@ public class TowerHandler {
                     for (Projectile proj : tower.getProjectiles()) {
                         if (proj.getHitBox().overlaps(monster.getHitBox())) {
                             monster.removeHealth(proj.getDamage());
+                            tower.removeProjectile(proj);
                         }
                     }
                 }

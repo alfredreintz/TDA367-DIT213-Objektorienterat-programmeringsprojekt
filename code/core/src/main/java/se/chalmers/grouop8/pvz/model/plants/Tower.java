@@ -57,6 +57,8 @@ public abstract class Tower extends Positionable implements Purchaseable, HasTyp
         projectileList.add(proj);
     }
 
+    public void removeProjectile(Projectile proj) {projectileList.remove(proj);}
+
     public ArrayList<Projectile> getProjectiles() {
         return projectileList;
     }
