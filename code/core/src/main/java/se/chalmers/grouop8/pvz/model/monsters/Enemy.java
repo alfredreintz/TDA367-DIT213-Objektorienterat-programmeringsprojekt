@@ -1,6 +1,9 @@
-package se.chalmers.grouop8.pvz.model;
+package se.chalmers.grouop8.pvz.model.monsters;
 
 // Basic documentation, this comment is to highlight that it is subject to change and adaption
+
+import com.badlogic.gdx.math.Rectangle;
+
 /**
  * Abstract class for monsters to extend from.
  *
@@ -9,18 +12,21 @@ package se.chalmers.grouop8.pvz.model;
  * </p>
  *
  */
-public abstract class Enemy {
+public abstract class Enemy implements Attacker {
     private float row;
     private float column;
+
+    private Rectangle hitBox;
+
+    private float health = 100f;
 
     public Enemy(float row, float column) {
         this.row = row;
         this.column = column;
+
+        hitBox = new Rectangle(row + 0.25f, column + 0.25f, 0.5f, 0.5f);
     }
 
-    // Whatever attack the zombie should have, not strictly tied to direct plant interaction/collision for every zombie so no assumptions yet
-    public void attack() {}
-    
     public void update(float delta) {}
 
     public float getRow() {
@@ -37,5 +43,13 @@ public abstract class Enemy {
 
     public void setRow(float newPos) {
         this.row = newPos;
+    }
+
+    public void removeHealth(float damage) {
+        health -= damage;
+    }
+
+    public Rectangle getHitBox() {
+        return hitBox;
     }
 }

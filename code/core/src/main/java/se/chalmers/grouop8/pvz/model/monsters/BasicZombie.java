@@ -1,5 +1,4 @@
 package se.chalmers.grouop8.pvz.model.monsters;
-import se.chalmers.grouop8.pvz.model.Enemy;
 
 /**
  * Implemented class BasicZombie, extends the Enemy abstract class and serves as the basic zombie enemy in the game.
@@ -12,10 +11,9 @@ import se.chalmers.grouop8.pvz.model.Enemy;
 public class BasicZombie extends Enemy {
 
     private final String name = "Zombie";
-    private int health = 10;
     private float attackDamage = 10f;
     private float movementSpeed = 15f;
-    
+
     /**
      * Constructor for a basic zombie
      *
@@ -32,10 +30,6 @@ public class BasicZombie extends Enemy {
         return name;
     }
 
-    public int getHealth() {
-        return health;
-    }
-
     public float getAttackDamage() {
         return attackDamage;
     }
@@ -44,11 +38,6 @@ public class BasicZombie extends Enemy {
         return movementSpeed;
     }
 
-    public void removeHealth(int damage) {
-        health -= damage;
-    }
-
-    
     public void update(float delta) {
         // Zombie moving, currently from right to left
         float currentXPos = getRow();

@@ -2,16 +2,12 @@ package se.chalmers.grouop8.pvz.model;
 
 import com.badlogic.gdx.Gdx;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
-import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 public class GameModel {
     Player player;
     TileMap tileMap;
 
-    public void create(){
+    public GameModel(int columns, int rows) {
         player = new Player(0);
         tileMap = new TileMap(8, 6);
         tileMap.create();
@@ -26,7 +22,9 @@ public class GameModel {
         return player;
     }
 
-    public void update(){
-        player.update(Gdx.graphics.getDeltaTime());
+    public void update() {
+        float delta = Gdx.graphics.getDeltaTime();
+        player.update(delta);
+        tileMap.update(delta);
     }
 }

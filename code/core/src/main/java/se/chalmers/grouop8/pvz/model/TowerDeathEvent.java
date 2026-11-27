@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model.garden;
+package se.chalmers.grouop8.pvz.model;
 
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
