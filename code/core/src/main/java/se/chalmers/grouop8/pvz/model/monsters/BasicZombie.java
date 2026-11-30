@@ -1,6 +1,9 @@
 package se.chalmers.grouop8.pvz.model.monsters;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
+
+import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 /**
  * Implemented class BasicZombie, extends the Enemy abstract class and serves as the basic zombie enemy in the game.
@@ -12,11 +15,11 @@ import com.badlogic.gdx.math.Rectangle;
  */
 public class BasicZombie extends Enemy {
 
-    // TODO: Design adequate stats for basic zombie
-    private final String name = "Zombie";
-    private float attackDamage = 10f;
-    private int health = 10;
-    private float movementSpeed = 0.2f;
+    private static final String name = "Zombie";
+    // Attributes below are to be improved, works for now but don't like it that much
+    final float baseMovementSpeed = 0.2f;
+    float attackTimer = 0f;
+    Tower currentTower;
     /**
      * Constructor for a basic zombie
      *
@@ -26,8 +29,11 @@ public class BasicZombie extends Enemy {
      * @param delta the time since the last frame
      */
     public BasicZombie(float X, float Y) {
-        // TODO: Check over the code if swapping X, Y params affects anything
         super(X, Y);
+        this.attackDamage = 10f;
+        this.health = 10f;
+        this.movementSpeed = 0.2f;
+        this.attackCooldown = 1f;
         this.colRect = new Rectangle(X, Y, 0.7f,0.7f);
     }
 
@@ -35,29 +41,31 @@ public class BasicZombie extends Enemy {
         return name;
     }
 
-    public float getAttackDamage() {
-        return attackDamage;
-    }
-
-    public float getMovementSpeed() {
-        return movementSpeed;
-    }
-
-    public void removeHealth(int damage) {
-        health -= damage;
-    }
-
-    @Override
-    public void setMovementSpeed(float newMovementSpeed) {
-        this.movementSpeed = newMovementSpeed;
-    }
-    
-
     public void update(float delta) {
-        // Zombie moving, currently from right to left
         float currentXPos = getX();
+
+        // Not that good of a solution to making the enemies move after a tower they attacked is dead
+        // Basically checking every update if the last attacked tower is gone or not, if it is, it starts moving at the baseMovementSpeed again
+        if (currentTower != null && tileCheck(currentTower.getColumn(), currentTower.getRow()) == null) {
+                movementSpeed = baseMovementSpeed;
+                currentTower = null;
+            }
+
+        // Zombie moving, currently from right to left
         float newXPos = (currentXPos + movementSpeed * (delta * -1));
         setX(newXPos);
         colRect.setX(newXPos);
+    }
+
+    public void attackTower(float delta, Tower tower) {
+        if (tower != null) {
+            currentTower = tower;
+            movementSpeed = 0f;
+            attackTimer += delta;
+            if (attackTimer >= attackCooldown) {
+                tower.removeHealth(attackDamage);
+                attackTimer = 0f;
+            }
+        }
     }
 }

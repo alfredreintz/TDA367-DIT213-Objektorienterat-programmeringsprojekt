@@ -1,8 +1,11 @@
 package se.chalmers.grouop8.pvz.model.monsters;
+import se.chalmers.grouop8.pvz.model.GameModel;
+import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 // Basic documentation, this comment is to highlight that it is subject to change and adaption
 
 import com.badlogic.gdx.math.Rectangle;
+
 
 /**
  * Abstract class for monsters to extend from.
@@ -15,18 +18,22 @@ import com.badlogic.gdx.math.Rectangle;
 public abstract class Enemy {
     private float Y; // Y-coordinate
     private float X; // X-coordinate
+    float attackDamage;
+    float health;
+    float movementSpeed;
+    float attackCooldown;
     // TODO: Doublecheck if protected is right here
     protected Rectangle colRect; // Collision rectangle, not in constructor as it is supposed to be a constant for the inheritors
+
 
     public Enemy(float X, float Y) {
         this.X = X;
         this.Y = Y;
     }
 
-    // Whatever attack the zombie should have, not strictly tied to direct plant interaction/collision for every zombie so no assumptions yet
-    public void attack() {}
-    
-    public void update(float delta) {}
+    public abstract void attackTower(float delta, Tower tower);
+
+    public abstract void update(float delta);
 
     public float getY() {
         return Y;
@@ -43,13 +50,39 @@ public abstract class Enemy {
     public void setY(float newPos) {
         this.Y = newPos;
     }
+    
+    public void setAttackDamage(float newAttackDamage) {
+        attackDamage = newAttackDamage;
+    }
 
     public void setMovementSpeed(float newMovementSpeed) {
-        // TODO: Implement appropriate abstract body
+        movementSpeed = newMovementSpeed;
     }
 
     // shapeRenderer.rect((float)(enemy.getX()), (float)(enemy.getY() + 0.25f), 0.4f, 0.5f);
-    public Rectangle getHitbox() {
+    public Rectangle getHitBox() {
         return colRect;
     }
+
+    public float getAttackDamage() {
+        return attackDamage;
+    }
+
+    public float getMovementSpeed() {
+        return movementSpeed;
+    }
+
+    public float getHealth() {
+        return health;
+    }
+
+    public void removeHealth(float damage) {
+        this.health -= damage;
+    }
+
+    public Tower tileCheck(float xPos, float yPos) {
+        Tower tileInfo = GameModel.getTileMap().getTileValue((int)Math.floor(xPos), (int)Math.floor(yPos));
+        return tileInfo;
+    }
+
 }

@@ -3,7 +3,7 @@ package se.chalmers.grouop8.pvz.model.TileMap;
 import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
 import se.chalmers.grouop8.pvz.model.TowerDeathListener;
 import se.chalmers.grouop8.pvz.model.TowerHandler;
-import se.chalmers.grouop8.pvz.model.monsters.Enemy;
+import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 import java.util.ArrayList;
@@ -16,8 +16,6 @@ public class TileMap implements TowerDeathListener {
     private int rows;
     private int columns;
 
-    private ArrayList<Enemy> enemyList = new ArrayList<>();
-
     private TowerHandler towerHandler = new TowerHandler();
 
     public TileMap(int columns, int rows) {
@@ -28,7 +26,6 @@ public class TileMap implements TowerDeathListener {
     public Tower[][] getTiles() {
         return tiles.clone();
     }
-
 
     /**
      *
@@ -125,6 +122,6 @@ public class TileMap implements TowerDeathListener {
             }
         }
 
-        towerHandler.update(delta, towerList, enemyList);
+        towerHandler.update(delta, towerList, EnemyFactory.getSpawnedEnemies());
     }
 }

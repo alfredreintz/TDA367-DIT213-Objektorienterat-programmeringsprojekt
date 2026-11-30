@@ -10,6 +10,10 @@ import se.chalmers.grouop8.pvz.model.GameModel;
 public class EnemyFactory {
     Enemy enemy;
     private static ArrayList<Enemy> spawnedEnemies = new ArrayList<Enemy>(); // Enemy storage, contains all enemies that the factory creates for looping purposes
+
+    public static List<Enemy> getSpawnedEnemies() {
+        return spawnedEnemies;
+    }
     
     public Enemy createEnemy(EnemyType type) {
         // TODO: Add appropriate error handling, especially if enemy wave patterns are not implemented
@@ -26,7 +30,7 @@ public class EnemyFactory {
 
     // TODO: Add error handling for out of bounds spawns
     // Overloaded method if one wants to spawn zombie at specific location
-    public Enemy createEnemy(EnemyType type, int xPos, int yPos) {
+    public Enemy createEnemy(EnemyType type, float xPos, float yPos) {
         switch (type) {
             case BASICZOMBIE:
                 enemy = new BasicZombie(xPos, yPos);
@@ -36,38 +40,20 @@ public class EnemyFactory {
         return enemy;
     }
 
-    public static List<Enemy> getEnemyStorage() {
-        return spawnedEnemies;
-    }
-
-    // TODO: Move tile- and collision checks to the enemy class and implement it in the basic zombie class 
-    // Not sure if this is needed, currently a bit of an ugly solution
-    // Useful for checking any info on the current tile and can handle plant interactions with it but projectiles are not covered here
-    public Tower tileCheck(Enemy enemy) {
-        // Can be refactored to only return the line under, for now keeping in the rest for clarity and testing 
-        Tower tileInfo = GameModel.getTileMap().getTileValue((int)Math.floor(enemy.getX()), (int)Math.floor(enemy.getY()));
-
-        if (tileInfo != null) {
-            // System.out.println("Collision detected");
-            enemy.setMovementSpeed(0f);
-        }
-        return tileInfo;
-    }
-
     // TODO: Finalize this method by checking in with how plants and their projectiles handle their collision
     // Theoretical solution is to loop over all plants and all enemies and check if any hitbox is colliding
     // Can be done easily with projectiles as well, as long as they are objects with hitboxes
-    public boolean collisionCheck(Enemy enemy) {
-        for (int i = 0; i < spawnedEnemies.size(); i++) {
-            for (int j = i + 1; j < spawnedEnemies.size(); j++){
-                if (spawnedEnemies.get(i).getHitbox().overlaps(spawnedEnemies.get(j).getHitbox())) {
-                    // System.out.println("Hitbox collision!");
-                }
-            }
-        }
+    // public boolean collisionCheck(Enemy enemy) {
+    //     for (int i = 0; i < spawnedEnemies.size(); i++) {
+    //         for (int j = i + 1; j < spawnedEnemies.size(); j++){
+    //             if (spawnedEnemies.get(i).getHitBox().overlaps(spawnedEnemies.get(j).getHitBox())) {
+    //                 System.out.println("Hitbox collision!");
+    //             }
+    //         }
+    //     }
 
-        return true;
-    }
+    //     return true;
+    // }
 
     // Interface for factory to update position/status of all enemies
     public void updateEnemies() {
@@ -77,8 +63,8 @@ public class EnemyFactory {
             if (enemies.getX() < ModelConfig.WIDTH_COLUMNS && enemies.getY() < ModelConfig.HEIGHT_COLUMNS
                 && enemies.getX() >= 0) {
                 // TODO: Add logic that ensures that enemies attack if an appropriate collision is detected
-                collisionCheck(enemies);
-                tileCheck(enemies);
+                // collisionCheck(enemies);
+                // tileCheck(enemies);
             }
             enemies.update(Gdx.graphics.getDeltaTime());
         }

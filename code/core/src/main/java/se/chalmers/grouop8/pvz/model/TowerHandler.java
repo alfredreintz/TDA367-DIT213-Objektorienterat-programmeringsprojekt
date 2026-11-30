@@ -6,6 +6,7 @@ import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class TowerHandler {
     /**
@@ -15,11 +16,11 @@ public class TowerHandler {
      * @param towers list of all the towers on the board
      * @param monsters list of all the monsters on the board
      */
-    public void update(float delta, ArrayList<Tower> towers, ArrayList<Enemy> monsters) {
+    public void update(float delta, ArrayList<Tower> towers, List<Enemy> monsters) {
         for (Tower tower : towers) {
             for (Enemy monster : monsters) {
                 if (monster.getHitBox().overlaps(tower.getHitBox())) {
-                    tower.removeHealth(monster.getAttackDamage());
+                    monster.attackTower(delta, tower);
                 }
 
                 if (tower.getType() == TowerType.ShootingTower && tower.getTargetHitBox().overlaps(monster.getHitBox())) {
