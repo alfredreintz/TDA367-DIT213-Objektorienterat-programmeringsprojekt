@@ -25,7 +25,7 @@ public class Main extends ApplicationAdapter {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         model.getTileMap().placeTower(2, 2, TowerFactory.CreateTower(TowerType.ShootingTower, 0, 0));
-        gameView = new GameView(viewport, model.getTileMap());
+        gameView = new GameView(viewport, model.getTileMap(), enemyView);
         gameController = new GameController(viewport, model.getTileMap(), model.getPlayer());
 
 
