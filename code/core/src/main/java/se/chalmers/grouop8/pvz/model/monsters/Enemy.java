@@ -1,8 +1,9 @@
 package se.chalmers.grouop8.pvz.model.monsters;
 
+// Basic documentation, this comment is to highlight that it is subject to change and adaption
+
 import com.badlogic.gdx.math.Rectangle;
 
-// Basic documentation, this comment is to highlight that it is subject to change and adaption
 /**
  * Abstract class for monsters to extend from.
  *

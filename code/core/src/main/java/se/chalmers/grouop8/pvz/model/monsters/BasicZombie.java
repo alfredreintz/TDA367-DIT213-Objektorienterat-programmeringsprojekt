@@ -14,10 +14,9 @@ public class BasicZombie extends Enemy {
 
     // TODO: Design adequate stats for basic zombie
     private final String name = "Zombie";
-    private int health = 10;
     private float attackDamage = 10f;
+    private int health = 10;
     private float movementSpeed = 0.2f;
-    
     /**
      * Constructor for a basic zombie
      *
@@ -34,10 +33,6 @@ public class BasicZombie extends Enemy {
 
     public String getName() {
         return name;
-    }
-
-    public int getHealth() {
-        return health;
     }
 
     public float getAttackDamage() {
@@ -57,6 +52,7 @@ public class BasicZombie extends Enemy {
         this.movementSpeed = newMovementSpeed;
     }
     
+
     public void update(float delta) {
         // Zombie moving, currently from right to left
         float currentXPos = getX();

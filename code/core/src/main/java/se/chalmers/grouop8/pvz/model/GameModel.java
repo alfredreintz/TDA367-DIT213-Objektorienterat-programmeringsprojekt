@@ -14,7 +14,7 @@ public class GameModel {
     static TileMap tileMap; // TODO: Check if this can be static, currently changed for accessing tileinfo in EnemyFactory
     EnemyFactory enemyFact;
 
-    public void create(){
+    public GameModel(int columns, int rows) {
         player = new Player(0);
         tileMap = new TileMap(8, 6);
         enemyFact = new EnemyFactory();
@@ -34,8 +34,10 @@ public class GameModel {
         return player;
     }
     
-    public void update(){
-        player.update(Gdx.graphics.getDeltaTime());
+    public void update() {
+        float delta = Gdx.graphics.getDeltaTime();
+        player.update(delta);
+        tileMap.update(delta);
         enemyFact.updateEnemies();
         // TODO: Add enemy spawning based on delta time OR design a pattern of enemy spawning
     }

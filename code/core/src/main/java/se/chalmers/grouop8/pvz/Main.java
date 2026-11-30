@@ -1,5 +1,6 @@
 package se.chalmers.grouop8.pvz;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import se.chalmers.grouop8.pvz.controller.GameController;
 import se.chalmers.grouop8.pvz.model.*;
@@ -9,12 +10,10 @@ import se.chalmers.grouop8.pvz.view.*;
 import se.chalmers.grouop8.pvz.model.monsters.*;
 
 import com.badlogic.gdx.ApplicationAdapter;
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
-    Game game;
     GameView gameView;
     FitViewport viewport;
     GameModel model;
@@ -23,12 +22,10 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void create() {
-        game = new Game(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        model = new GameModel();
-        model.create();
-        model.getTileMap().placeTower(2, 2, TowerFactory.CreatePlant(TowerType.ShootingPlant, 0, 0));
-        gameView = new GameView(viewport, model.getTileMap(), enemyView);
+        model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+        model.getTileMap().placeTower(2, 2, TowerFactory.CreateTower(TowerType.ShootingTower, 0, 0));
+        gameView = new GameView(viewport, model.getTileMap());
         gameController = new GameController(viewport, model.getTileMap(), model.getPlayer());
 
 
