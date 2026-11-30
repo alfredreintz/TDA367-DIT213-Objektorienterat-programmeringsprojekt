@@ -23,10 +23,6 @@ public class BasicZombie extends Enemy {
     /**
      * Constructor for a basic zombie
      *
-     * <p>Time is accumulated, and for every full interval that has passed
-     * the player gains {@code resourceTick} resources.</p>
-     *
-     * @param delta the time since the last frame
      */
     public BasicZombie(float X, float Y) {
         super(X, Y);
@@ -41,6 +37,11 @@ public class BasicZombie extends Enemy {
         return name;
     }
 
+    /**
+     * Update method for basic zombies, the general behaviour that is to be applied each tick
+     *
+     * @param delta Variable used for global syncing, here used to appropriately apply the movement to each basic zombie
+     */
     public void update(float delta) {
         float currentXPos = getX();
 
@@ -57,6 +58,13 @@ public class BasicZombie extends Enemy {
         colRect.setX(newXPos);
     }
 
+
+    /**
+    * Method for basic zombies to attack a tower and apply its damage to
+    * 
+    * @param delta Global time keeping for comparisons
+    * @param tower Current tower that the method takes in to apply damage to and attack
+    */
     public void attackTower(float delta, Tower tower) {
         if (tower != null) {
             currentTower = tower;

@@ -11,7 +11,7 @@ import com.badlogic.gdx.math.Rectangle;
  * Abstract class for monsters to extend from.
  *
  * <p>
- * Each monster requires a health value, an attack damage value and a movement speed value as basics
+ * Each monster requires a health value, an attack damage value, an attack cooldown value and a movement speed value as basics
  * </p>
  *
  */
@@ -24,7 +24,6 @@ public abstract class Enemy {
     float attackCooldown;
     // TODO: Doublecheck if protected is right here
     protected Rectangle colRect; // Collision rectangle, not in constructor as it is supposed to be a constant for the inheritors
-
 
     public Enemy(float X, float Y) {
         this.X = X;
@@ -59,7 +58,6 @@ public abstract class Enemy {
         movementSpeed = newMovementSpeed;
     }
 
-    // shapeRenderer.rect((float)(enemy.getX()), (float)(enemy.getY() + 0.25f), 0.4f, 0.5f);
     public Rectangle getHitBox() {
         return colRect;
     }
@@ -80,6 +78,12 @@ public abstract class Enemy {
         this.health -= damage;
     }
 
+    /**
+    * Method enabling enemies to do tilechecks, getting information about specific tiles based on XY-coordinates
+    * 
+    * @param xPos Tile X-coordinate
+    * @param yPos Tile Y-coordinate
+    */
     public Tower tileCheck(float xPos, float yPos) {
         Tower tileInfo = GameModel.getTileMap().getTileValue((int)Math.floor(xPos), (int)Math.floor(yPos));
         return tileInfo;
