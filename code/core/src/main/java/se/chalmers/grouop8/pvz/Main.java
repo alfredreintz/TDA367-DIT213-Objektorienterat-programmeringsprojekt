@@ -18,23 +18,22 @@ public class Main extends ApplicationAdapter {
     FitViewport viewport;
     GameModel model;
     GameController gameController;
+    EnemyView enemyView;
 
     @Override
     public void create() {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        model.getTileMap().placeTower(2, 2, TowerFactory.CreateTower(TowerType.ShootingTower, 0, 0));
-        gameView = new GameView(viewport, model.getTileMap());
+        model.getTileMap().placeTower(2, 2, TowerFactory.CreateTower(TowerType.ShootingTower, 2, 2));
+        gameView = new GameView(viewport, model.getTileMap(), enemyView);
         gameController = new GameController(viewport, model.getTileMap(), model.getPlayer());
-
 
         //Observer patterns
         model.getPlayer().subscribe(gameView.getShopView());
-    };
+    }
 
     @Override
     public void render() {
-        float delta = Gdx.graphics.getDeltaTime();
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
         gameView.render();

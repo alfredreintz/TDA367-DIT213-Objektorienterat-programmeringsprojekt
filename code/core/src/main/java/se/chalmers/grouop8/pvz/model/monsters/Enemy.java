@@ -1,55 +1,92 @@
 package se.chalmers.grouop8.pvz.model.monsters;
+import se.chalmers.grouop8.pvz.model.GameModel;
+import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 // Basic documentation, this comment is to highlight that it is subject to change and adaption
 
 import com.badlogic.gdx.math.Rectangle;
 
+
 /**
  * Abstract class for monsters to extend from.
  *
  * <p>
- * Each monster requires a health value, an attack damage value and a movement speed value as basics
+ * Each monster requires a health value, an attack damage value, an attack cooldown value and a movement speed value as basics
  * </p>
  *
  */
-public abstract class Enemy implements Attacker {
-    private float row;
-    private float column;
+public abstract class Enemy {
+    private float Y; // Y-coordinate
+    private float X; // X-coordinate
+    float attackDamage;
+    float health;
+    float movementSpeed;
+    float attackCooldown;
+    // TODO: Doublecheck if protected is right here
+    protected Rectangle colRect; // Collision rectangle, not in constructor as it is supposed to be a constant for the inheritors
 
-    private Rectangle hitBox;
-
-    private float health = 100f;
-
-    public Enemy(float row, float column) {
-        this.row = row;
-        this.column = column;
-
-        hitBox = new Rectangle(row + 0.25f, column + 0.25f, 0.5f, 0.5f);
+    public Enemy(float X, float Y) {
+        this.X = X;
+        this.Y = Y;
     }
 
-    public void update(float delta) {}
+    public abstract void attackTower(float delta, Tower tower);
 
-    public float getRow() {
-        return row;
+    public abstract void update(float delta);
+
+    public float getY() {
+        return Y;
     }
 
-    public float getColumn() {
-        return column;
+    public float getX() {
+        return X;
     }
 
-    public void setColumn(float newPos) {
-        this.column = newPos;
+    public void setX(float newPos) {
+        this.X = newPos;
     }
 
-    public void setRow(float newPos) {
-        this.row = newPos;
+    public void setY(float newPos) {
+        this.Y = newPos;
+    }
+    
+    public void setAttackDamage(float newAttackDamage) {
+        attackDamage = newAttackDamage;
     }
 
-    public void removeHealth(float damage) {
-        health -= damage;
+    public void setMovementSpeed(float newMovementSpeed) {
+        movementSpeed = newMovementSpeed;
     }
 
     public Rectangle getHitBox() {
-        return hitBox;
+        return colRect;
     }
+
+    public float getAttackDamage() {
+        return attackDamage;
+    }
+
+    public float getMovementSpeed() {
+        return movementSpeed;
+    }
+
+    public float getHealth() {
+        return health;
+    }
+
+    public void removeHealth(float damage) {
+        this.health -= damage;
+    }
+
+    /**
+    * Method enabling enemies to do tilechecks, getting information about specific tiles based on XY-coordinates
+    * 
+    * @param xPos Tile X-coordinate
+    * @param yPos Tile Y-coordinate
+    */
+    public Tower tileCheck(float xPos, float yPos) {
+        Tower tileInfo = GameModel.getTileMap().getTileValue((int)Math.floor(xPos), (int)Math.floor(yPos));
+        return tileInfo;
+    }
+
 }
