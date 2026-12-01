@@ -49,7 +49,7 @@ public abstract class Enemy {
     public void setY(float newPos) {
         this.Y = newPos;
     }
-    
+
     public void setAttackDamage(float newAttackDamage) {
         attackDamage = newAttackDamage;
     }
@@ -76,17 +76,6 @@ public abstract class Enemy {
 
     public void removeHealth(float damage) {
         this.health -= damage;
-    }
-
-    /**
-    * Method enabling enemies to do tilechecks, getting information about specific tiles based on XY-coordinates
-    * 
-    * @param xPos Tile X-coordinate
-    * @param yPos Tile Y-coordinate
-    */
-    public Tower tileCheck(float xPos, float yPos) {
-        Tower tileInfo = GameModel.getTileMap().getTileValue((int)Math.floor(xPos), (int)Math.floor(yPos));
-        return tileInfo;
     }
 
 }

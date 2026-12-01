@@ -4,10 +4,6 @@ import com.badlogic.gdx.Gdx;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
-import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
-import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 public class GameModel {
     Player player;
