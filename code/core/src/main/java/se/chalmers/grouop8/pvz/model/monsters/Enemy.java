@@ -5,8 +5,6 @@ import se.chalmers.grouop8.pvz.model.plants.Tower;
 // Basic documentation, this comment is to highlight that it is subject to change and adaption
 
 import com.badlogic.gdx.math.Rectangle;
-
-
 /**
  * Abstract class for monsters to extend from.
  *

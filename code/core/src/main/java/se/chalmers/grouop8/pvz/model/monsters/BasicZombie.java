@@ -48,6 +48,11 @@ public class BasicZombie extends Enemy {
         float newXPos = (currentXPos + movementSpeed * (delta * -1));
         setX(newXPos);
         colRect.setX(newXPos);
+        if (newXPos <= -1) {
+            System.out.println("YOU LOST");
+            Gdx.app.exit();
+            System.exit(0);
+        }
     }
 
 
