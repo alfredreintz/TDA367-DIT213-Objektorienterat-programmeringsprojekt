@@ -18,7 +18,7 @@ import java.util.ArrayList;
  */
 public class Player {
     private int resources;
-    private final int resourceTick = 10;
+    private final int resourceTick = 25;
     private ArrayList<PlayerListener> listeners;
 
     // Attributes connected to the time

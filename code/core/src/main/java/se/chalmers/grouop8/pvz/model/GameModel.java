@@ -4,10 +4,6 @@ import com.badlogic.gdx.Gdx;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
-import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
-import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 public class GameModel {
     Player player;
@@ -17,7 +13,7 @@ public class GameModel {
     static final float spawnTimerThreshold = 15f;
 
     public GameModel(int columns, int rows) {
-        player = new Player(0);
+        player = new Player(100);
         tileMap = new TileMap(8, 6);
         enemyFact = new EnemyFactory();
         tileMap.create();
@@ -25,16 +21,16 @@ public class GameModel {
         // enemyFact.createEnemy(EnemyType.BASICZOMBIE, 3, 2);
         // enemyFact.createEnemy(EnemyType.BASICZOMBIE, 5, 2);
     }
-    
+
     public static TileMap getTileMap() {
         // System.out.println(tileMap);
         return tileMap;
     }
-    
+
     public Player getPlayer(){
         return player;
     }
-    
+
     public void update() {
         float delta = Gdx.graphics.getDeltaTime();
         player.update(delta);

@@ -40,6 +40,4 @@ public class GameView {
         tileView.render();
         enemyView.render();
     }
-
-
 }

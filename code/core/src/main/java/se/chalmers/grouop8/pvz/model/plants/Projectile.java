@@ -12,7 +12,7 @@ public abstract class Projectile extends Positionable {
     public Projectile(float row, float column, float damage, float moveSpeed) {
         super(row, column);
 
-        hitBox = new Rectangle(row, column, 0.15f, 0.15f);
+        hitBox = new Rectangle(row + 0.4f, column + 0.4f, 0.15f, 0.15f);
 
         this.damage = damage;
         this.moveSpeed = moveSpeed;

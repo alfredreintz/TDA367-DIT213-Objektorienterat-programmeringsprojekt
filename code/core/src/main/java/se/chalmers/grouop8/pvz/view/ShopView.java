@@ -32,7 +32,7 @@ public class ShopView implements PlayerListener {
 //    private float[] shopSquaresPosDimensions = {0.1f, 5.1f, 0.8f, 0.8f};
     private float[] resourcesPosDimension = {0f, 5.5f, 1.3f, 0.5f};
     private float[] resourceTextPos = {0.2f, 5.8f};
-    private int playerResources = 0;
+    private int playerResources = 100;
 
     public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont) {
         this.shapeRenderer = shapeRenderer;
@@ -80,6 +80,5 @@ public class ShopView implements PlayerListener {
     @Override
     public void resourceUpdate(int resources) {
         playerResources = resources;
-        System.out.println("Ny amount är " + playerResources );
     }
 }
