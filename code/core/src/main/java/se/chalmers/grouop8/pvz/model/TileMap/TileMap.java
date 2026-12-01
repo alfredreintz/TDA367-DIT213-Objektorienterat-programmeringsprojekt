@@ -16,7 +16,7 @@ public class TileMap implements TowerDeathListener {
     private int rows;
     private int columns;
 
-    private TowerHandler towerHandler = new TowerHandler();
+    private final TowerHandler towerHandler = new TowerHandler();
 
     public TileMap(int columns, int rows) {
         this.columns = columns;

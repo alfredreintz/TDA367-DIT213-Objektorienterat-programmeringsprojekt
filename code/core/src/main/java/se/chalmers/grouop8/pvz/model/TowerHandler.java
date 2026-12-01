@@ -17,13 +17,15 @@ public class TowerHandler {
      * @param monsters list of all the monsters on the board
      */
     public void update(float delta, ArrayList<Tower> towers, List<Enemy> monsters) {
+        ArrayList<Projectile> projectilesToBeRemoved = new ArrayList<>();
         for (Tower tower : towers) {
             for (Enemy monster : monsters) {
+                System.out.println(tower.getHitBox() + " " + monster.getHitBox());
                 if (monster.getHitBox().overlaps(tower.getHitBox())) {
                     monster.attackTower(delta, tower);
                 }
 
-                if (tower.getType() == TowerType.ShootingTower && tower.getTargetHitBox().overlaps(monster.getHitBox())) {
+                if (tower.getType() == TowerType.ShootingTower) {
                     tower.update(delta);
                 }
 
@@ -31,8 +33,11 @@ public class TowerHandler {
                     for (Projectile proj : tower.getProjectiles()) {
                         if (proj.getHitBox().overlaps(monster.getHitBox())) {
                             monster.removeHealth(proj.getDamage());
-                            tower.removeProjectile(proj);
+                            projectilesToBeRemoved.add(proj);
                         }
+                    }
+                    for (Projectile proj : projectilesToBeRemoved) {
+                        tower.removeProjectile(proj);
                     }
                 }
             }

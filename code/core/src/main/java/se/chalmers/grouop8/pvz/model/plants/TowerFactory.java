@@ -12,7 +12,7 @@ public class TowerFactory {
      * @param type of plant
      * @param column position on the grid
      * @param row position on the grid
-     * @return Plant
+     * @return Towers
      * @throws IllegalArgumentException if non specified enum is used.
      */
     public static Tower CreateTower(TowerType type, float row, float column) {
