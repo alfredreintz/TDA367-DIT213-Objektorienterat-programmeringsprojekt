@@ -14,7 +14,7 @@ public class GameModel {
 
     public GameModel(int columns, int rows) {
         player = new Player(100);
-        tileMap = new TileMap(8, 6);
+        tileMap = new TileMap(ModelConfig.WIDTH_COLUMNS, ModelConfig.SPAWN_HEIGHT_COLUMNS);
         enemyFact = new EnemyFactory();
         tileMap.create();
         // enemyFact.createEnemy(EnemyType.BASICZOMBIE); // Initial zombie spawn, can be removed when a pattern or update() based spawn is implemented
