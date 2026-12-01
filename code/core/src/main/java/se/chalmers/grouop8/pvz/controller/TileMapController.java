@@ -56,7 +56,7 @@ public class TileMapController extends InputAdapter {
                 int mouseIntY = flooredCoordinates[1];
 
                 // Gör genom att först kolla om ett turret går att sätta ner, sedan dra pengarna istället
-                if (player.getResources() > 0){
+                if (player.getResources() > shootingTower.getCost()){
                     if (tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreateTower(TowerType.ShootingTower, mouseIntX, mouseIntY))) {
                         player.removeResources(shootingTower.getCost());
                     }
