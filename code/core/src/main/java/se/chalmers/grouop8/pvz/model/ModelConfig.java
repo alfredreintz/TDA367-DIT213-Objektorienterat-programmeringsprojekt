@@ -8,4 +8,5 @@ public class ModelConfig {
 
     public static final int WIDTH_COLUMNS = 8;
     public static final int HEIGHT_COLUMNS = 6;
+    public static final int SPAWN_HEIGHT_COLUMNS = 5;
 }
