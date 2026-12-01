@@ -32,7 +32,7 @@ public class EnemyFactory {
             case BASICZOMBIE:
                 // Spawn a basic zombie in a random row (between 0 and the HEIGHT_COLUMNS variable) and in the column outside of the bounds that we see
                 // This is to make the zombie walk into the map instead of spawning directly on it 
-                enemy = new BasicZombie(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.HEIGHT_COLUMNS));
+                enemy = new BasicZombie(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.HEIGHT_COLUMNS - 1f));
                 break;
         }
         spawnedEnemies.add(enemy);
