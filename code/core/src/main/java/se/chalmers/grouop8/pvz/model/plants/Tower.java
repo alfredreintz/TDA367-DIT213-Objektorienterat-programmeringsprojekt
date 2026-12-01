@@ -1,5 +1,7 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import se.chalmers.grouop8.pvz.model.Positionable;
 import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
@@ -27,7 +29,8 @@ public abstract class Tower extends Positionable implements Purchaseable, HasTyp
         targetHitBox = new Rectangle(row + 0.25f, column + 0.25f, 8f, 0.5f);
     }
 
-    public void update(float delta) {}
+    public void update(float delta) {
+    }
 
     public void updateBullets(float delta) {
         for (Projectile proj : projectileList) {

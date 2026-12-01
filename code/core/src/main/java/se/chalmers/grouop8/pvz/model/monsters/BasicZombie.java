@@ -19,7 +19,6 @@ public class BasicZombie extends Enemy {
     // Attributes below are to be improved, works for now but don't like it that much
     final float baseMovementSpeed = 0.2f;
     float attackTimer = 0f;
-    Tower currentTower;
     /**
      * Constructor for a basic zombie
      *
@@ -45,13 +44,6 @@ public class BasicZombie extends Enemy {
     public void update(float delta) {
         float currentXPos = getX();
 
-        // Not that good of a solution to making the enemies move after a tower they attacked is dead
-        // Basically checking every update if the last attacked tower is gone or not, if it is, it starts moving at the baseMovementSpeed again
-        if (currentTower != null && tileCheck(currentTower.getColumn(), currentTower.getRow()) == null) {
-                movementSpeed = baseMovementSpeed;
-                currentTower = null;
-            }
-
         // Zombie moving, currently from right to left
         float newXPos = (currentXPos + movementSpeed * (delta * -1));
         setX(newXPos);
@@ -61,18 +53,20 @@ public class BasicZombie extends Enemy {
 
     /**
     * Method for basic zombies to attack a tower and apply its damage to
-    * 
+    *
     * @param delta Global time keeping for comparisons
     * @param tower Current tower that the method takes in to apply damage to and attack
     */
     public void attackTower(float delta, Tower tower) {
         if (tower != null) {
-            currentTower = tower;
             movementSpeed = 0f;
             attackTimer += delta;
             if (attackTimer >= attackCooldown) {
                 tower.removeHealth(attackDamage);
                 attackTimer = 0f;
+                if (tower.isDead()) {
+                    movementSpeed = baseMovementSpeed;
+                }
             }
         }
     }
