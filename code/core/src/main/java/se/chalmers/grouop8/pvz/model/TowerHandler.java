@@ -20,7 +20,6 @@ public class TowerHandler {
         ArrayList<Projectile> projectilesToBeRemoved = new ArrayList<>();
         for (Tower tower : towers) {
             for (Enemy monster : monsters) {
-                System.out.println(tower.getHitBox() + " " + monster.getHitBox());
                 if (monster.getHitBox().overlaps(tower.getHitBox())) {
                     monster.attackTower(delta, tower);
                 }
