@@ -59,20 +59,15 @@ public class EnemyFactory {
     }
 
     /**
-    * Method for applying the update() method on all currently spawned/existing enemies
+    * Method for applying the update() method on all currently spawned/existing enemies and cleaning up any enemies that have died (0 or less health)
     */
-    // Interface for factory to update position/status of all enemies
     public void updateEnemies() {
-        for (Enemy enemies : spawnedEnemies) {
-            enemies.update(Gdx.graphics.getDeltaTime());
-
-            // Only do collision checks while enemies are on the board, avoids out-of-bounds exceptions with the tilemap check
-            // if (enemies.getX() < ModelConfig.WIDTH_COLUMNS && enemies.getY() < ModelConfig.HEIGHT_COLUMNS
-                // && enemies.getX() >= 0) {
-                // TODO: Add logic that ensures that enemies attack if an appropriate collision is detected
-                // collisionCheck(enemies);
-                // tileCheck(enemies);
-            // }
+        for (int index = spawnedEnemies.size() - 1; index >= 0; index--) {
+            if (spawnedEnemies.get(index).isDead) {
+                spawnedEnemies.remove(spawnedEnemies.get(index));
+                continue;
+            }
+            spawnedEnemies.get(index).update(Gdx.graphics.getDeltaTime());
         }
     }
 }

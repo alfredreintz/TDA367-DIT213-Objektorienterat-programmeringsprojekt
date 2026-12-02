@@ -7,7 +7,7 @@ import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
 
 public class GameModel {
     Player player;
-    static TileMap tileMap; // TODO: Check if this can be static, currently changed for accessing tileinfo in EnemyFactory
+    static TileMap tileMap;
     EnemyFactory enemyFact;
     float spawnTimerCount = 10f;
     static final float spawnTimerThreshold = 15f;
@@ -17,13 +17,9 @@ public class GameModel {
         tileMap = new TileMap(ModelConfig.WIDTH_COLUMNS, ModelConfig.SPAWN_HEIGHT);
         enemyFact = new EnemyFactory();
         tileMap.create();
-        // enemyFact.createEnemy(EnemyType.BASICZOMBIE); // Initial zombie spawn, can be removed when a pattern or update() based spawn is implemented
-        // enemyFact.createEnemy(EnemyType.BASICZOMBIE, 1, 2);
-        // enemyFact.createEnemy(EnemyType.BASICZOMBIE, 5, 2);
     }
 
     public static TileMap getTileMap() {
-        // System.out.println(tileMap);
         return tileMap;
     }
 
@@ -35,7 +31,6 @@ public class GameModel {
         float delta = Gdx.graphics.getDeltaTime();
         player.update(delta);
         tileMap.update(delta);
-        // TODO: Add enemy spawning based on delta time OR design a pattern of enemy spawning
         spawnTimerCount += delta;
         if (spawnTimerCount >= spawnTimerThreshold) {
             enemyFact.createEnemy(EnemyType.BASICZOMBIE);

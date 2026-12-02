@@ -25,11 +25,12 @@ public class BasicZombie extends Enemy {
      */
     public BasicZombie(float X, float Y) {
         super(X, Y);
-        this.attackDamage = 10f;
-        this.health = 10f;
-        this.movementSpeed = 0.2f;
-        this.attackCooldown = 1f;
-        this.colRect = new Rectangle(X, Y, 0.7f,0.7f);
+        attackDamage = 10f;
+        health = 10f;
+        movementSpeed = 0.2f;
+        attackCooldown = 1f;
+        colRect = new Rectangle(X, Y, 0.7f,0.7f);
+        isDead = false;
     }
 
     public String getName() {
@@ -48,13 +49,13 @@ public class BasicZombie extends Enemy {
         float newXPos = (currentXPos + movementSpeed * (delta * -1));
         setX(newXPos);
         colRect.setX(newXPos);
+        // Lose state, does not include any kind of "you lost"-screen or the like
         if (newXPos <= -1) {
             System.out.println("YOU LOST");
             Gdx.app.exit();
             System.exit(0);
         }
     }
-
 
     /**
     * Method for basic zombies to attack a tower and apply its damage to
@@ -68,6 +69,7 @@ public class BasicZombie extends Enemy {
             attackTimer += delta;
             if (attackTimer >= attackCooldown) {
                 tower.removeHealth(attackDamage);
+                removeHealth(5f);
                 attackTimer = 0f;
                 if (tower.isDead()) {
                     movementSpeed = baseMovementSpeed;
