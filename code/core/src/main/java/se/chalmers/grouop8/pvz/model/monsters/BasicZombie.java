@@ -29,7 +29,9 @@ public class BasicZombie extends Enemy {
         health = 10f;
         movementSpeed = 0.2f;
         attackCooldown = 1f;
-        colRect = new Rectangle(X, Y, 0.7f,0.7f);
+        height = 0.7f;
+        width = 0.7f;
+        colRect = new Rectangle(X, Y, width, height);
         isDead = false;
     }
 
@@ -69,6 +71,7 @@ public class BasicZombie extends Enemy {
             attackTimer += delta;
             if (attackTimer >= attackCooldown) {
                 tower.removeHealth(attackDamage);
+                removeHealth(5f);
                 attackTimer = 0f;
                 if (tower.isDead()) {
                     movementSpeed = baseMovementSpeed;

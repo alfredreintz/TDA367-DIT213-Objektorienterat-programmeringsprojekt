@@ -19,7 +19,8 @@ public class EnemyView {
         shapeRenderer.begin();
         for (Enemy enemy : EnemyFactory.getSpawnedEnemies()) {
             shapeRenderer.setColor(Color.ORANGE);
-            shapeRenderer.rect((float)(enemy.getX()), (float)(enemy.getY() + 0.15f), 0.7f, 0.7f); // TODO: discuss appropriate getY() + offset value for centering
+            shapeRenderer.rect((float)(enemy.getX()), (float)(enemy.getY()), enemy.getWidth(), enemy.getHeight()); // TODO: discuss appropriate getY() + offset value for centering
+            
         }
         shapeRenderer.end();
     }
