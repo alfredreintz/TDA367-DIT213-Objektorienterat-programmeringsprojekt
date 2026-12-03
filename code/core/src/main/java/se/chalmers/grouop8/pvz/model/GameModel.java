@@ -33,7 +33,7 @@ public class GameModel {
         tileMap.update(delta);
         spawnTimerCount += delta;
         if (spawnTimerCount >= spawnTimerThreshold) {
-            enemyFact.createEnemy(EnemyType.BASICZOMBIE);
+            enemyFact.createEnemy(EnemyType.BASICSLIME);
             spawnTimerCount = 0f;
         }
         enemyFact.updateEnemies();
