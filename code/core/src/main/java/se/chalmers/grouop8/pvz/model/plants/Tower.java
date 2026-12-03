@@ -20,13 +20,13 @@ public abstract class Tower extends Positionable implements Purchaseable, HasTyp
 
     private ArrayList<Projectile> projectileList = new ArrayList<>();
 
-    public Tower(float row, float column, int health) {
-        super(row, column);
+    public Tower(float column, float row, int health) {
+        super(column, row);
 
         this.health = health;
 
-        hitBox = new Rectangle(row + 0.25f, column + 0.25f, 0.5f, 0.5f);
-        targetHitBox = new Rectangle(row + 0.25f, column + 0.25f, 8f, 0.5f);
+        hitBox = new Rectangle(column + 0.25f, row + 0.25f, 0.5f, 0.5f);
+        targetHitBox = new Rectangle(column + 0.25f, row + 0.25f, 8f, 0.5f);
     }
 
     public void update(float delta) {
@@ -43,7 +43,7 @@ public abstract class Tower extends Positionable implements Purchaseable, HasTyp
     }
 
     public Rectangle getTargetHitBox() {
-        return hitBox;
+        return targetHitBox;
     }
 
     public boolean hasProjectile() {

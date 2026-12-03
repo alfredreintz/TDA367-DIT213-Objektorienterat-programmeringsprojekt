@@ -1,10 +1,15 @@
 package se.chalmers.grouop8.pvz.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import se.chalmers.grouop8.pvz.controller.RenderData;
+import se.chalmers.grouop8.pvz.controller.RenderEntity;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 
 
 /**
@@ -17,27 +22,58 @@ public class GameView {
     private Viewport viewport;
     private TileView tileView;
     private EnemyView enemyView;
+    private TowerView towerView;
+    private ProjectileView projectileView;
 
     private final SpriteBatch batch = new SpriteBatch();
-    private final BitmapFont hudFont = new BitmapFont();
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
+
+    private FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("Roboto-Regular.ttf"));
+    private FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+    private BitmapFont hudFont;
+
+    private final ShopView shopView;
+
+    public GameView(Viewport viewport, int Cols, int Rows) {
+        parameter.size = 28;
+        hudFont = generator.generateFont(parameter);
+        hudFont.getData().setScale(0.05f);
+        generator.dispose();
+
+        shopView = new ShopView(shapeRenderer, batch, hudFont);
+
+        this.viewport = viewport;
+        this.tileView = new TileView(shapeRenderer, Cols, Rows);
+        this.enemyView = new EnemyView(batch);
+        this.towerView = new TowerView(batch);
+        this.projectileView = new ProjectileView(batch);
+    }
 
     public ShopView getShopView() {
         return shopView;
     }
 
-    private final ShopView shopView = new ShopView(shapeRenderer, batch, hudFont);
-
-    public GameView(Viewport viewport, TileMap tileMap, EnemyView enemyView) {
-        this.viewport = viewport;
-        this.tileView = new TileView(shapeRenderer, tileMap);
-        this.enemyView = new EnemyView(shapeRenderer);
-    }
-
-    public void render() {
+    public void render(RenderData renderData) {
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);   // ← nyckelraden
-        shopView.render();
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+
         tileView.render();
-        enemyView.render();
+        shopView.render();
+
+        for (RenderEntity entity : renderData.getEntities()) {
+            switch (entity.getType()) {
+                case MONSTER:
+                    enemyView.render(entity);
+                    break;
+
+                case SHOOTINGTOWER:
+                    towerView.render(entity);
+                    break;
+
+                case PROJECTILE:
+                    projectileView.render(entity);
+                    break;
+            }
+        }
     }
 }

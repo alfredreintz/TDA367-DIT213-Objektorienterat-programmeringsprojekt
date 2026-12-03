@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.Player;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
+import se.chalmers.grouop8.pvz.view.GameView;
 
 /**
  * Main controller class for the game
@@ -21,4 +22,7 @@ public class GameController {
         Gdx.input.setInputProcessor(tileMapController);
     }
 
+    public RenderData getRenderData() {
+        return tileMapController.getRenderData();
+    }
 }

@@ -17,15 +17,17 @@ public class TowerHandler {
      * @param monsters list of all the monsters on the board
      */
     public void update(float delta, ArrayList<Tower> towers, List<Enemy> monsters) {
-        ArrayList<Projectile> projectilesToBeRemoved = new ArrayList<>();
+        ArrayList<Tower> towersToUpdate = new ArrayList<>();
         for (Tower tower : towers) {
+            ArrayList<Projectile> projectilesToBeRemoved = new ArrayList<>();
+
             for (Enemy monster : monsters) {
                 if (monster.getHitBox().overlaps(tower.getHitBox())) {
                     monster.attackTower(delta, tower);
                 }
 
-                if (tower.getType() == TowerType.ShootingTower) {
-                    tower.update(delta);
+                if (tower.getType() == TowerType.ShootingTower && monster.getHitBox().overlaps(tower.getTargetHitBox()) && !towersToUpdate.contains(tower)) {
+                    towersToUpdate.add(tower);
                 }
 
                 if (tower.hasProjectile()) {
@@ -35,18 +37,22 @@ public class TowerHandler {
                             projectilesToBeRemoved.add(proj);
                         }
                     }
-                    for (Projectile proj : projectilesToBeRemoved) {
-                        tower.removeProjectile(proj);
-                    }
                 }
             }
+            for (Projectile proj : projectilesToBeRemoved) {
+                tower.removeProjectile(proj);
+            }
+
             if (tower.getType() == TowerType.ShootingTower && tower.hasProjectile()) {
                 tower.updateBullets(delta);
             }
 
             if (tower.getType() == TowerType.ProductionTower) {
-                tower.update(delta);
+                towersToUpdate.add(tower);
             }
+        }
+        for (Tower tower : towersToUpdate) {
+            tower.update(delta);
         }
     }
 }

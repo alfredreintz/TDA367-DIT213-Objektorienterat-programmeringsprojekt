@@ -4,7 +4,7 @@ public abstract class Positionable {
     private float row;
     private float column;
 
-    public Positionable(float row, float column) {
+    public Positionable(float column, float row) {
         this.row = row;
         this.column = column;
     }
@@ -17,7 +17,7 @@ public abstract class Positionable {
         return column;
     }
 
-    public void setPos(float row, float column) {
+    public void setPos(float column, float row) {
         this.row = row;
         this.column = column;
     }

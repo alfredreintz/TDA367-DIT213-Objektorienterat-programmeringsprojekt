@@ -15,10 +15,10 @@ public class TowerFactory {
      * @return Towers
      * @throws IllegalArgumentException if non specified enum is used.
      */
-    public static Tower CreateTower(TowerType type, float row, float column) {
+    public static Tower CreateTower(TowerType type, float column, float row) {
         switch (type) {
             case ShootingTower:
-                return new ShootingTower(row, column, standardHealth);
+                return new ShootingTower(column, row, standardHealth);
             default:
                 throw new IllegalArgumentException("This is not a correct plant type");
         }
