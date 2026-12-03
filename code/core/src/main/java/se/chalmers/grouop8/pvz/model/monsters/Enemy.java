@@ -1,10 +1,7 @@
 package se.chalmers.grouop8.pvz.model.monsters;
-import se.chalmers.grouop8.pvz.model.GameModel;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
-
-// Basic documentation, this comment is to highlight that it is subject to change and adaption
-
 import com.badlogic.gdx.math.Rectangle;
+
+import se.chalmers.grouop8.pvz.model.plants.Tower;
 /**
  * Abstract class for monsters to extend from.
  *
@@ -16,10 +13,13 @@ import com.badlogic.gdx.math.Rectangle;
 public abstract class Enemy {
     private float Y; // Y-coordinate
     private float X; // X-coordinate
+    float width;
+    float height;
     float attackDamage;
     float health;
     float movementSpeed;
     float attackCooldown;
+    boolean isDead;
     // TODO: Doublecheck if protected is right here
     protected Rectangle colRect; // Collision rectangle, not in constructor as it is supposed to be a constant for the inheritors
 
@@ -38,6 +38,14 @@ public abstract class Enemy {
 
     public float getX() {
         return X;
+    }
+
+    public float getHeight() {
+        return height;
+    }
+
+    public float getWidth() {
+        return width;
     }
 
     public void setX(float newPos) {
@@ -73,7 +81,11 @@ public abstract class Enemy {
     }
 
     public void removeHealth(float damage) {
-        this.health -= damage;
+        health -= damage;
+        if (health <= 0) {
+            isDead = true;
+            movementSpeed = 0f;
+        }
     }
 
 }

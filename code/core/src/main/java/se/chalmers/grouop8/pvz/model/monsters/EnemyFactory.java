@@ -29,10 +29,10 @@ public class EnemyFactory {
     public Enemy createEnemy(EnemyType type) {
         // TODO: Add appropriate error handling, especially if enemy wave patterns are not implemented
         switch (type) {
-            case BASICZOMBIE:
-                // Spawn a basic zombie in a random row (between 0 and the HEIGHT_COLUMNS variable) and in the column outside of the bounds that we see
-                // This is to make the zombie walk into the map instead of spawning directly on it 
-                enemy = new BasicZombie(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
+            case BASICSLIME:
+                // Spawn a basic slime in a random row (between 0 and the HEIGHT_COLUMNS variable) and in the column outside of the bounds that we see
+                // This is to make the slime walk into the map instead of spawning directly on it 
+                enemy = new BasicSlime(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
                 break;
         }
         spawnedEnemies.add(enemy);
@@ -47,11 +47,11 @@ public class EnemyFactory {
     * @param yPos Tile Y-coordinate to spawn enemy on 
     */
     public Enemy createEnemy(EnemyType type, float xPos, float yPos) {
-        // Overloaded method if one wants to spawn zombie at specific location
+        // Overloaded method if one wants to spawn slime at specific location
         // TODO: Add error handling for out of bounds spawns
         switch (type) {
-            case BASICZOMBIE:
-                enemy = new BasicZombie(xPos, yPos);
+            case BASICSLIME:
+                enemy = new BasicSlime(xPos, yPos);
                 break;
         }
         spawnedEnemies.add(enemy);
@@ -59,20 +59,15 @@ public class EnemyFactory {
     }
 
     /**
-    * Method for applying the update() method on all currently spawned/existing enemies
+    * Method for applying the update() method on all currently spawned/existing enemies and cleaning up any enemies that have died (0 or less health)
     */
-    // Interface for factory to update position/status of all enemies
     public void updateEnemies() {
-        for (Enemy enemies : spawnedEnemies) {
-            enemies.update(Gdx.graphics.getDeltaTime());
-
-            // Only do collision checks while enemies are on the board, avoids out-of-bounds exceptions with the tilemap check
-            // if (enemies.getX() < ModelConfig.WIDTH_COLUMNS && enemies.getY() < ModelConfig.HEIGHT_COLUMNS
-                // && enemies.getX() >= 0) {
-                // TODO: Add logic that ensures that enemies attack if an appropriate collision is detected
-                // collisionCheck(enemies);
-                // tileCheck(enemies);
-            // }
+        for (int index = spawnedEnemies.size() - 1; index >= 0; index--) {
+            if (spawnedEnemies.get(index).isDead) {
+                spawnedEnemies.remove(spawnedEnemies.get(index));
+                continue;
+            }
+            spawnedEnemies.get(index).update(Gdx.graphics.getDeltaTime());
         }
     }
 }

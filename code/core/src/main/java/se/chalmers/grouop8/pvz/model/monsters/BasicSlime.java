@@ -6,30 +6,33 @@ import com.badlogic.gdx.math.Rectangle;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 /**
- * Implemented class BasicZombie, extends the Enemy abstract class and serves as the basic zombie enemy in the game.
+ * Implemented class BasicSlime, extends the Enemy abstract class and serves as the basic slime enemy in the game.
  *
  * <p>
  * Serves as the basic enemy, as such it is meant to be basic. Medium movement speed, medium health and medium attack.
  * </p>
  *
  */
-public class BasicZombie extends Enemy {
+public class BasicSlime extends Enemy {
 
-    private static final String name = "Zombie";
+    private static final String name = "Slime";
     // Attributes below are to be improved, works for now but don't like it that much
     final float baseMovementSpeed = 0.2f;
     float attackTimer = 0f;
     /**
-     * Constructor for a basic zombie
+     * Constructor for a basic slime
      *
      */
-    public BasicZombie(float X, float Y) {
+    public BasicSlime(float X, float Y) {
         super(X, Y);
-        this.attackDamage = 10f;
-        this.health = 10f;
-        this.movementSpeed = 0.2f;
-        this.attackCooldown = 1f;
-        this.colRect = new Rectangle(X, Y, 0.7f,0.7f);
+        attackDamage = 10f;
+        health = 50f;
+        movementSpeed = 0.2f;
+        attackCooldown = 1f;
+        height = 0.7f;
+        width = 0.7f;
+        colRect = new Rectangle(X, Y, width, height);
+        isDead = false;
     }
 
     public String getName() {
@@ -37,17 +40,18 @@ public class BasicZombie extends Enemy {
     }
 
     /**
-     * Update method for basic zombies, the general behaviour that is to be applied each tick
+     * Update method for basic slimes, the general behaviour that is to be applied each tick
      *
-     * @param delta Variable used for global syncing, here used to appropriately apply the movement to each basic zombie
+     * @param delta Variable used for global syncing, here used to appropriately apply the movement to each basic slime
      */
     public void update(float delta) {
         float currentXPos = getX();
 
-        // Zombie moving, currently from right to left
+        // Slime moving, currently from right to left
         float newXPos = (currentXPos + movementSpeed * (delta * -1));
         setX(newXPos);
         colRect.setX(newXPos);
+        // Lose state, does not include any kind of "you lost"-screen or the like
         if (newXPos <= -1) {
             System.out.println("YOU LOST");
             Gdx.app.exit();
@@ -55,9 +59,8 @@ public class BasicZombie extends Enemy {
         }
     }
 
-
     /**
-    * Method for basic zombies to attack a tower and apply its damage to
+    * Method for basic slimes to attack a tower and apply its damage to
     *
     * @param delta Global time keeping for comparisons
     * @param tower Current tower that the method takes in to apply damage to and attack
