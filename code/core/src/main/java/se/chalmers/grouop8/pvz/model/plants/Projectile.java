@@ -9,10 +9,10 @@ public abstract class Projectile extends Positionable {
     private float damage;
     private float moveSpeed;
 
-    public Projectile(float row, float column, float damage, float moveSpeed) {
-        super(row, column);
+    public Projectile(float column, float row, float damage, float moveSpeed) {
+        super(column, row);
 
-        hitBox = new Rectangle(row + 0.4f, column + 0.4f, 0.15f, 0.15f);
+        hitBox = new Rectangle(column + 0.4f, row + 0.4f, 0.15f, 0.15f);
 
         this.damage = damage;
         this.moveSpeed = moveSpeed;
@@ -27,9 +27,10 @@ public abstract class Projectile extends Positionable {
      * @param delta update time
      */
     public void update(float delta) {
-        float currentXPos = getRow();
+        float currentXPos = getColumn();
         float newXPos = (currentXPos + moveSpeed * (delta));
-        setPos(newXPos, getColumn());
+        hitBox.setX(newXPos);
+        setPos(newXPos, getRow());
     }
 
     public Rectangle getHitBox() {

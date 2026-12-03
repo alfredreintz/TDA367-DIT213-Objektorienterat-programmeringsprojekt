@@ -12,8 +12,8 @@ public class ShootingTower extends Tower {
     private TowerType towerType;
     private ProjectileFactory projectileFactory;
 
-    public ShootingTower(float row, float column, int health) {
-        super(row, column, health);
+    public ShootingTower(float column, float row, int health) {
+        super(column, row, health);
         towerType = TowerType.ShootingTower;
         projectileFactory = new ProjectileFactory();
     }
@@ -27,7 +27,7 @@ public class ShootingTower extends Tower {
         shootTimer += delta;
         if (shootTimer >= shootCooldown) {
             shootTimer -= shootCooldown;
-            Projectile newBullet = projectileFactory.createProjectile(ProjectileType.Bullet, getRow(), getColumn());
+            Projectile newBullet = projectileFactory.createProjectile(ProjectileType.Bullet, getColumn(), getRow());
             addProjectile(newBullet);
         }
     }

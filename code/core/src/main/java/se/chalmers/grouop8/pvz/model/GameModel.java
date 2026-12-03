@@ -22,7 +22,7 @@ public class GameModel {
         // enemyFact.createEnemy(EnemyType.BASICZOMBIE, 5, 2);
     }
 
-    public static TileMap getTileMap() {
+    public TileMap getTileMap() {
         // System.out.println(tileMap);
         return tileMap;
     }

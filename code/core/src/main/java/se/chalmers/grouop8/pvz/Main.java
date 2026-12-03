@@ -24,8 +24,8 @@ public class Main extends ApplicationAdapter {
     public void create() {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        model.getTileMap().placeTower(2, 2, TowerFactory.CreateTower(TowerType.ShootingTower, 2, 2));
-        gameView = new GameView(viewport, model.getTileMap(), enemyView);
+        // model.getTileMap().placeTower(2, 2, TowerFactory.CreateTower(TowerType.ShootingTower, 2, 2));
+        gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         gameController = new GameController(viewport, model.getTileMap(), model.getPlayer());
 
         //Observer patterns
@@ -36,7 +36,7 @@ public class Main extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
-        gameView.render();
+        gameView.render(gameController.getRenderData());
         model.update();
     }
 

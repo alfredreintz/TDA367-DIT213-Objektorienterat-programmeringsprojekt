@@ -73,7 +73,7 @@ public class ShopView implements PlayerListener {
         shapeRenderer.end();
 
         batch.begin();
-        hudFont.draw(batch, "Resources: " + playerResources, 100 * resourceTextPos[0], 100 * resourceTextPos[1]);
+        hudFont.draw(batch, "Resources: " + playerResources,  resourceTextPos[0], resourceTextPos[1]);
         batch.end();
     }
 

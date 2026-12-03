@@ -5,39 +5,33 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 
 public class TileView {
-    TileMap tileMap;
     ShapeRenderer shapeRenderer;
-    TowerView towerView;
 
-    public TileView(ShapeRenderer shapeRenderer, TileMap tileMap ) {
-        this.tileMap = tileMap;
+    private int numCols;
+    private int numRows;
+
+    public TileView(ShapeRenderer shapeRenderer, int numCols, int numRows) {
         this.shapeRenderer = shapeRenderer;
-        this.towerView = new TowerView(shapeRenderer);
+        this.numCols = numCols;
+        this.numRows = numRows;
     }
 
     public void render() {
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-        for (int i = 0; i < tileMap.getColumns(); i++) {
-            for (int j = 0; j < tileMap.getRows(); j++) {
-                if (tileMap.getTileValue(i, j) != null) {
-                    // Here (x, y) = (i, j)
-                    towerView.render(i, j);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+
+        for (int i = 0; i < numCols; i++) {
+            for (int j = 0; j < numRows - 1; j++) {
+                if ((i + j) % 2 == 0) {
+                    shapeRenderer.setColor(Color.GREEN);
+                } else {
+                    shapeRenderer.setColor(Color.LIME);
                 }
+                shapeRenderer.rect(i, j, 1, 1);
             }
         }
-        shapeRenderer.end();
-
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-        shapeRenderer.setColor(Color.RED);
-
-        int numCols = tileMap.getColumns();
-        int numRows = tileMap.getRows();
-
-        for (int i = 0; i <= numCols; i++) {
-            shapeRenderer.line(i, 0,i, numRows);
-        }
-        for (int i = 0; i <= numRows; i++) {
-            shapeRenderer.line(0,  i, numCols, i);
+        shapeRenderer.setColor(Color.SKY);
+        for (int i = 0; i < numCols; i++) {
+            shapeRenderer.rect(i, numRows - 1, 1, 1);
         }
         shapeRenderer.end();
     }

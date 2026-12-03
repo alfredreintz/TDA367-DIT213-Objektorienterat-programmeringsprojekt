@@ -7,9 +7,11 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Player;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
-import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
+import se.chalmers.grouop8.pvz.model.monsters.Enemy;
+import se.chalmers.grouop8.pvz.model.plants.*;
+import se.chalmers.grouop8.pvz.view.GameView;
+
+import java.util.ArrayList;
 
 public class TileMapController extends InputAdapter {
     private final Viewport viewport;
@@ -22,13 +24,31 @@ public class TileMapController extends InputAdapter {
     private Player player;
     private ShootingTower shootingTower;
 
-
     public TileMapController(Viewport viewport, TileMap tileMap, Player player){
         this.viewport = viewport;
         this.mouseVec = new Vector2();
         this.tileMap = tileMap;
         this.player = player;
         this.shootingTower = new ShootingTower(0,0, 0);
+    }
+
+    public RenderData getRenderData() {
+        ArrayList<RenderEntity> entities = new ArrayList<>();
+
+        for (Enemy enemy : tileMap.getEnemies()) {
+            entities.add(new RenderEntity(enemy.getX(), enemy.getY(), RenderType.MONSTER));
+        }
+
+        for (Tower tower : tileMap.getTowers()) {
+            entities.add(new RenderEntity(tower.getColumn(), tower.getRow(), RenderType.SHOOTINGTOWER));
+            if (tower.hasProjectile()) {
+                for (Projectile proj : tower.getProjectiles()) {
+                    entities.add(new RenderEntity(proj.getColumn(), proj.getRow(), RenderType.PROJECTILE));
+                }
+            }
+        }
+
+        return new RenderData(entities);
     }
 
     /**

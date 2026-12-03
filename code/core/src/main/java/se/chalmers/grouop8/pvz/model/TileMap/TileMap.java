@@ -3,10 +3,12 @@ package se.chalmers.grouop8.pvz.model.TileMap;
 import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
 import se.chalmers.grouop8.pvz.model.TowerDeathListener;
 import se.chalmers.grouop8.pvz.model.TowerHandler;
+import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static com.badlogic.gdx.math.MathUtils.floor;
 
@@ -17,6 +19,8 @@ public class TileMap implements TowerDeathListener {
     private int columns;
 
     private final TowerHandler towerHandler = new TowerHandler();
+
+    ArrayList<Tower> towerList = new ArrayList<>();
 
     public TileMap(int columns, int rows) {
         this.columns = columns;
@@ -112,7 +116,7 @@ public class TileMap implements TowerDeathListener {
     }
 
     public void update(float delta) {
-        ArrayList<Tower> towerList = new ArrayList<>();
+        towerList = new ArrayList<>();
 
         for (int i = 0; i < columns - 1; i++) {
             for (int j = 0; j < rows - 1; j++) {
@@ -123,5 +127,13 @@ public class TileMap implements TowerDeathListener {
         }
 
         towerHandler.update(delta, towerList, EnemyFactory.getSpawnedEnemies());
+    }
+
+    public ArrayList<Tower> getTowers() {
+        return towerList;
+    }
+
+    public List<Enemy> getEnemies() {
+        return EnemyFactory.getSpawnedEnemies();
     }
 }
