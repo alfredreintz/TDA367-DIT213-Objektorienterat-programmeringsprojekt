@@ -69,7 +69,6 @@ public class BasicZombie extends Enemy {
             attackTimer += delta;
             if (attackTimer >= attackCooldown) {
                 tower.removeHealth(attackDamage);
-                removeHealth(5f);
                 attackTimer = 0f;
                 if (tower.isDead()) {
                     movementSpeed = baseMovementSpeed;
