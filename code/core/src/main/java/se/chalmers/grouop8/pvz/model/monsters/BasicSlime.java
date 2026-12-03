@@ -26,7 +26,7 @@ public class BasicSlime extends Enemy {
     public BasicSlime(float X, float Y) {
         super(X, Y);
         attackDamage = 10f;
-        health = 10f;
+        health = 50f;
         movementSpeed = 0.2f;
         attackCooldown = 1f;
         height = 0.7f;
