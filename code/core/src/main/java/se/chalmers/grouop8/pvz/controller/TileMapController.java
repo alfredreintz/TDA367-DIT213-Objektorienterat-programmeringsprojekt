@@ -9,7 +9,6 @@ import se.chalmers.grouop8.pvz.model.Player;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.plants.*;
-import se.chalmers.grouop8.pvz.view.GameView;
 
 import java.util.ArrayList;
 

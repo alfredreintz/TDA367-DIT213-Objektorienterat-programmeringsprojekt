@@ -8,7 +8,6 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import se.chalmers.grouop8.pvz.controller.RenderData;
 import se.chalmers.grouop8.pvz.controller.RenderEntity;
-import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 
 
@@ -35,7 +34,7 @@ public class GameView {
     private final ShopView shopView;
 
     public GameView(Viewport viewport, int Cols, int Rows) {
-        parameter.size = 28;
+        parameter.size = 20;
         hudFont = generator.generateFont(parameter);
         hudFont.getData().setScale(0.05f);
         generator.dispose();
@@ -55,11 +54,15 @@ public class GameView {
 
     public void render(RenderData renderData) {
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);   // ← nyckelraden
+        Matrix4 originalMatrix = batch.getProjectionMatrix().cpy();
         batch.setProjectionMatrix(viewport.getCamera().combined);
 
         tileView.render();
-        shopView.render();
 
+        batch.setProjectionMatrix(originalMatrix.cpy());
+        shopView.render(originalMatrix);
+
+        batch.setProjectionMatrix(viewport.getCamera().combined);
         for (RenderEntity entity : renderData.getEntities()) {
             switch (entity.getType()) {
                 case MONSTER:

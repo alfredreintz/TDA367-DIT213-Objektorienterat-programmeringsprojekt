@@ -100,7 +100,7 @@ public class TileMap implements TowerDeathListener {
         int row = floor(deadTower.getRow());
         int column = floor(deadTower.getColumn());
 
-        removeTower(row, column);
+        removeTower(column, row);
     }
 
     /**
@@ -118,10 +118,11 @@ public class TileMap implements TowerDeathListener {
     public void update(float delta) {
         towerList = new ArrayList<>();
 
-        for (int i = 0; i < columns - 1; i++) {
-            for (int j = 0; j < rows - 1; j++) {
+        for (int i = 0; i < columns; i++) {
+            for (int j = 0; j < rows; j++) {
                 if (tiles[i][j] != null) {
                     towerList.add(tiles[i][j]);
+
                 }
             }
         }

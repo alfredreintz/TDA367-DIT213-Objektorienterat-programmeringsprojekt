@@ -1,20 +1,13 @@
 package se.chalmers.grouop8.pvz.view;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.sun.org.apache.xpath.internal.operations.Mod;
-import se.chalmers.grouop8.pvz.model.ModelConfig;
-import com.badlogic.gdx.math.Rectangle;
-import se.chalmers.grouop8.pvz.model.Player;
+import com.badlogic.gdx.math.Matrix4;
 import se.chalmers.grouop8.pvz.model.PlayerListener;
 
-import javax.swing.text.View;
 import java.awt.*;
-import java.util.ArrayList;
 
 /**
  * Visual representation of the {@link se.chalmers.grouop8.pvz.model.Shop}
@@ -45,7 +38,7 @@ public class ShopView implements PlayerListener {
      *
      * Draws the visual objects that the shop consists of
      */
-    void render() {
+    void render(Matrix4 matrix) {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         shapeRenderer.setColor(Color.WHITE);
 

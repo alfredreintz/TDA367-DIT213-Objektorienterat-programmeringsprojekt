@@ -26,7 +26,7 @@ public abstract class Tower extends Positionable implements Purchaseable, HasTyp
         this.health = health;
 
         hitBox = new Rectangle(column + 0.25f, row + 0.25f, 0.5f, 0.5f);
-        targetHitBox = new Rectangle(column + 0.25f, row + 0.25f, 8f, 0.5f);
+        targetHitBox = new Rectangle(column + 0.25f, row + 0.25f, 8f - column, 0.5f);
     }
 
     public void update(float delta) {

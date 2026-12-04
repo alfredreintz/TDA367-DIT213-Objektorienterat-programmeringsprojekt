@@ -25,10 +25,10 @@ public class BasicSlime extends Enemy {
      */
     public BasicSlime(float X, float Y) {
         super(X, Y);
-        attackDamage = 10f;
+        attackDamage = 25f;
         health = 50f;
         movementSpeed = 0.2f;
-        attackCooldown = 1f;
+        attackCooldown = 0.7f;
         height = 0.7f;
         width = 0.7f;
         colRect = new Rectangle(X, Y, width, height);
