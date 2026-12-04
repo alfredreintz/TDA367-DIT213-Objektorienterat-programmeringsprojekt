@@ -34,9 +34,11 @@ public class GameView {
     private final ShopView shopView;
 
     public GameView(Viewport viewport, int Cols, int Rows) {
-        parameter.size = 20;
+        parameter.size = 120;
         hudFont = generator.generateFont(parameter);
-        hudFont.getData().setScale(0.05f);
+        hudFont.setUseIntegerPositions(false);
+        // hudFont = new BitmapFont();
+        hudFont.getData().setScale(1f / 100f);
         generator.dispose();
 
         shopView = new ShopView(shapeRenderer, batch, hudFont);
@@ -54,13 +56,12 @@ public class GameView {
 
     public void render(RenderData renderData) {
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);   // ← nyckelraden
-        Matrix4 originalMatrix = batch.getProjectionMatrix().cpy();
+        Matrix4 matrix = batch.getProjectionMatrix().cpy();
         batch.setProjectionMatrix(viewport.getCamera().combined);
 
         tileView.render();
-
-        batch.setProjectionMatrix(originalMatrix.cpy());
-        shopView.render(originalMatrix);
+        batch.setProjectionMatrix(matrix.cpy().scale(0.2f, 0.2f, 1));
+        shopView.render();
 
         batch.setProjectionMatrix(viewport.getCamera().combined);
         for (RenderEntity entity : renderData.getEntities()) {

@@ -23,8 +23,8 @@ public class ShopView implements PlayerListener {
     // Commented out because we have temporarily removed the idea of a shop in the top left corner
 //    private float[] shopPosDimensions = {0f, 5f, 5f, 1f};
 //    private float[] shopSquaresPosDimensions = {0.1f, 5.1f, 0.8f, 0.8f};
-    private float[] resourcesPosDimension = {0f, 5.5f, 1.3f, 0.5f};
-    private float[] resourceTextPos = {0.2f, 5.8f};
+    private float[] resourcesPosDimension = {0f, 5.5f, 1.8f, 0.5f};
+    private float[] resourceTextPos = {0.2f, 29.2f};
     private int playerResources = 100;
 
     public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont) {
@@ -38,7 +38,7 @@ public class ShopView implements PlayerListener {
      *
      * Draws the visual objects that the shop consists of
      */
-    void render(Matrix4 matrix) {
+    void render() {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         shapeRenderer.setColor(Color.WHITE);
 
