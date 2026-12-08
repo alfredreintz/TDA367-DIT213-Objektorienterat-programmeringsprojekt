@@ -81,6 +81,10 @@ public class ShopView implements ShopListener {
 
     @Override
     public void updateResources(int resourceAmount) {
+        /**
+         * OBS ENLIGT ROBIN ADAMS SÅ ÄR DETTA EN CODE SMELL, OM MÖJLIGT KOLLA OM DET FINNS ETT SÄTT
+         * ATT INTE BEHÖVA SPARA RESOURCES LOKALT (kallas data-duplication)
+         */
         playerResources = resourceAmount;
     }
 }
