@@ -1,6 +1,5 @@
 package se.chalmers.grouop8.pvz.view;
 
-import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -10,8 +9,6 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.PlayerListener;
-
-import java.awt.*;
 
 /**
  * Visual representation of the {@link se.chalmers.grouop8.pvz.model.Shop}
@@ -82,3 +79,4 @@ public class ShopView implements PlayerListener {
         playerResources = resources;
     }
 }
+

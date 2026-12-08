@@ -1,8 +1,5 @@
 package se.chalmers.grouop8.pvz.model;
 
-import com.badlogic.gdx.Application;
-import com.badlogic.gdx.Gdx;
-
 import java.util.ArrayList;
 
 

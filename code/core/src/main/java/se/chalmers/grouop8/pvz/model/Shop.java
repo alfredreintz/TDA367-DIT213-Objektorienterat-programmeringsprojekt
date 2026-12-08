@@ -1,6 +1,7 @@
 package se.chalmers.grouop8.pvz.model;
 
 import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 import java.util.ArrayList;
 
@@ -12,11 +13,16 @@ import java.util.ArrayList;
  * {@link PlayerListener}
  */
 public class Shop implements PlayerListener {
-    ArrayList<Tower> availableTowers = new ArrayList<>(5);
+    private ArrayList<Tower> availableTowers;
+    private boolean shopOpen;
+    private ArrayList<ShopListener> listeners;
 
     int resourceAmount = 0;
 
-    public Shop() {
+    public Shop(ArrayList<Tower> towers) {
+        this.availableTowers = towers;
+        this.shopOpen = false;
+        listeners = new ArrayList<>();
     }
 
     public ArrayList<Tower> getAvailablePlants() {
@@ -27,8 +33,55 @@ public class Shop implements PlayerListener {
         return resourceAmount;
     }
 
-    void addPlant(Tower tower) {
-        availableTowers.add(tower);
+    /**
+     *
+     * @param column the column associated with the shop
+     * @param row the row associated with the shop
+     * */
+    public void openShop(int column, int row){
+        // In order to open the shop in a tile top above to the right of the clicked square
+        column++;
+        row++;
+
+        shopStageUpdate(column, row, true);
+    }
+
+    public void closeShop(){
+        shopStageUpdate(0, 0, false);
+    }
+
+    /**
+     * Registers a listener that wants to be notified when the shop
+     * is open.
+     *
+     * @param listener the listener to add
+     * @see #unsubscribe(ShopListener)
+     */
+    public void subscribe(ShopListener listener) {
+        this.listeners.add(listener);
+    }
+
+    /**
+     * Removes a previously registered listener so that it no longer
+     * receives resource updates.
+     *
+     * @param listener the listener to remove
+     */
+    public void unsubscribe(ShopListener listener) {
+        this.listeners.remove(listener);
+    }
+
+    /**
+     * Notifies all subscribed listeners about the new resource amount.
+     *
+     * @param targetColumn the column corresponding to the TileMap
+     * @param targetRow the column corresponding to the TileMap
+     * @param open whether the shop is open or closed
+     */
+    private void shopStageUpdate(int targetColumn, int targetRow, boolean open) {
+        for (ShopListener listener : this.listeners) {
+            listener.updateShop(targetColumn, targetRow, open);
+        }
     }
 
     /**
@@ -38,13 +91,13 @@ public class Shop implements PlayerListener {
      *         {@code false} if not enough resources
      * @throws IndexOutOfBoundsException if {@code indexOfPlant} is larger than the last index of the shop list
      */
-    public boolean buyPlant(int indexOfPlant) {
+    public boolean buyTower(int indexOfPlant) {
         System.out.println("Reacted on input");
         if (indexOfPlant > availableTowers.size()-1) {
             throw new IndexOutOfBoundsException("Index of plant does not exist, the maximum index is " + availableTowers.size());
         }
 
-        int costOfPlant = 0; // availablePlants.get(indexOfPlant).geetCost()
+        int costOfPlant = 0; // availablePlants.get(indexOfPlant).getCost()
         if (costOfPlant <= resourceAmount) {
             resourceAmount -= costOfPlant;
             removePlant(indexOfPlant);
