@@ -1,6 +1,7 @@
 package se.chalmers.grouop8.pvz.model;
 
 import com.badlogic.gdx.Gdx;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
@@ -12,7 +13,7 @@ public class GameModel {
     float spawnTimerCount = 10f;
     static final float spawnTimerThreshold = 15f;
 
-    public GameModel(int columns, int rows) {
+    public GameModel() {
         player = new Player(100);
         tileMap = new TileMap(ModelConfig.WIDTH_COLUMNS, ModelConfig.SPAWN_HEIGHT);
         enemyFact = new EnemyFactory();

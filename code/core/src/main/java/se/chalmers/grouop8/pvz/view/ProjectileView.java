@@ -1,10 +1,8 @@
 package se.chalmers.grouop8.pvz.view;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import se.chalmers.grouop8.pvz.controller.RenderEntity;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
 public class ProjectileView {
     SpriteBatch batch;

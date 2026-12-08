@@ -31,25 +31,6 @@ public class TileMapController extends InputAdapter {
         this.shootingTower = new ShootingTower(0,0, 0);
     }
 
-    public RenderData getRenderData() {
-        ArrayList<RenderEntity> entities = new ArrayList<>();
-
-        for (Enemy enemy : tileMap.getEnemies()) {
-            entities.add(new RenderEntity(enemy.getX(), enemy.getY(), RenderType.MONSTER));
-        }
-
-        for (Tower tower : tileMap.getTowers()) {
-            entities.add(new RenderEntity(tower.getColumn(), tower.getRow(), RenderType.SHOOTINGTOWER));
-            if (tower.hasProjectile()) {
-                for (Projectile proj : tower.getProjectiles()) {
-                    entities.add(new RenderEntity(proj.getColumn(), proj.getRow(), RenderType.PROJECTILE));
-                }
-            }
-        }
-
-        return new RenderData(entities);
-    }
-
     /**
      *
      * @param screenX

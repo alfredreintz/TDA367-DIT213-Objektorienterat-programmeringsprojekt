@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.controller;
+package se.chalmers.grouop8.pvz.model.TileMap;
 
 import java.util.ArrayList;
 

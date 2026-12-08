@@ -6,8 +6,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import se.chalmers.grouop8.pvz.controller.RenderData;
-import se.chalmers.grouop8.pvz.controller.RenderEntity;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 
 
@@ -70,7 +70,7 @@ public class GameView {
                     enemyView.render(entity);
                     break;
 
-                case SHOOTINGTOWER:
+                case TOWER:
                     towerView.render(entity);
                     break;
 

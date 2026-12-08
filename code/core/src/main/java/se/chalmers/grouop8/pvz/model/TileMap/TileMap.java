@@ -5,6 +5,7 @@ import se.chalmers.grouop8.pvz.model.TowerDeathListener;
 import se.chalmers.grouop8.pvz.model.TowerHandler;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
+import se.chalmers.grouop8.pvz.model.plants.Projectile;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ public class TileMap implements TowerDeathListener {
     private int columns;
 
     private final TowerHandler towerHandler = new TowerHandler();
+    private final TowerRenderMapper towerMapper = new TowerRenderMapper();
 
     ArrayList<Tower> towerList = new ArrayList<>();
 
@@ -130,11 +132,22 @@ public class TileMap implements TowerDeathListener {
         towerHandler.update(delta, towerList, EnemyFactory.getSpawnedEnemies());
     }
 
-    public ArrayList<Tower> getTowers() {
-        return towerList;
-    }
+    public RenderData createRenderData() {
+        ArrayList<RenderEntity> entities = new ArrayList<>();
 
-    public List<Enemy> getEnemies() {
-        return EnemyFactory.getSpawnedEnemies();
+        for (Enemy enemy : EnemyFactory.getSpawnedEnemies()) {
+            entities.add(new RenderEntity(enemy.getX(), enemy.getY(), RenderType.MONSTER, new String[]{"slime_idle1", "slime_idle2"}));
+        }
+
+        for (Tower tower : towerList) {
+            entities.add(towerMapper.createEntity(tower));
+            if (tower.hasProjectile()) {
+                for (Projectile proj : tower.getProjectiles()) {
+                    entities.add(new RenderEntity(proj.getColumn(), proj.getRow(), RenderType.PROJECTILE, new String[]{"tower_crossbow_projectile"}));
+                }
+            }
+        }
+
+        return new RenderData(entities);
     }
 }

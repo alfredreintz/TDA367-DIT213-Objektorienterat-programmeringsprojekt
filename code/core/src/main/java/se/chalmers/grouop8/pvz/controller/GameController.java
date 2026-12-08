@@ -3,6 +3,7 @@ package se.chalmers.grouop8.pvz.controller;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.Player;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 
 /**
@@ -19,9 +20,5 @@ public class GameController {
         this.tileMap = tileMap;
         this.tileMapController = new TileMapController(viewport, tileMap, player);
         Gdx.input.setInputProcessor(tileMapController);
-    }
-
-    public RenderData getRenderData() {
-        return tileMapController.getRenderData();
     }
 }

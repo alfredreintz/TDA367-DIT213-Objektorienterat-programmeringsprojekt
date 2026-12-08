@@ -1,13 +1,9 @@
 package se.chalmers.grouop8.pvz.view;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import se.chalmers.grouop8.pvz.controller.RenderEntity;
-import se.chalmers.grouop8.pvz.model.monsters.Enemy;
-import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
 // Enemy rendering, works by reading of an enemy storage in EnemyFactory and rendering all enemies inside it
 public class EnemyView {

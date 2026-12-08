@@ -20,7 +20,7 @@ public class Main extends ApplicationAdapter {
     @Override
     public void create() {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+        model = new GameModel();
         gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         gameController = new GameController(viewport, GameModel.getTileMap(), model.getPlayer());
 
@@ -32,7 +32,7 @@ public class Main extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
-        gameView.render(gameController.getRenderData());
+        gameView.render(GameModel.getTileMap().createRenderData());
         model.update();
     }
 

@@ -10,7 +10,7 @@ public class ProductionTower extends Tower {
 
     private TowerType towerType = TowerType.ProductionTower;
 
-    public ProductionTower(int column, int row, int health) {
+    public ProductionTower(float column, float row, int health) {
         super(column, row, health);
     }
 

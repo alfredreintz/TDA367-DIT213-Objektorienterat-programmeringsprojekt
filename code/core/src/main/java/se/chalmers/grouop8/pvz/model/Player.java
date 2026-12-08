@@ -16,7 +16,7 @@ import java.util.ArrayList;
  * </p>
  *
  */
-public class Player {
+public class Player implements CurrencyListener {
     private int resources;
     private final int resourceTick = 25;
     private ArrayList<PlayerListener> listeners;
