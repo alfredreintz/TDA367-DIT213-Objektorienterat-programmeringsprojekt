@@ -30,6 +30,10 @@ public class Shop {
     /** The bank holding the player's resources. */
     private Bank bank;
 
+    public boolean isShopOpen() {
+        return shopOpen;
+    }
+
     /**
      * Creates a new shop. The shop is closed when created.
      *
@@ -79,7 +83,20 @@ public class Shop {
         column++;
         row++;
 
+        System.out.println("SHOP HAS BEEN OPENED AT: (" + column + "," + row + ")" );
+        shopOpen = true;
         shopStageUpdate(column, row, true);
+    }
+
+    /**
+     * Closes the shop and notifies all listeners.
+     *
+     * @see ShopListener#toggleShop(int, int, boolean)
+     */
+    public void closeShop() {
+        System.out.println("SHOP HAS BEEN CLOSED AND MOVED TO: (0,0)" );
+        shopOpen = false;
+        shopStageUpdate(0, 0, false);
     }
 
     /**
@@ -96,14 +113,8 @@ public class Shop {
         }
     }
 
-    /**
-     * Closes the shop and notifies all listeners.
-     *
-     * @see ShopListener#toggleShop(int, int, boolean)
-     */
-    public void closeShop() {
-        shopStageUpdate(0, 0, false);
-    }
+
+
 
     /**
      * Registers a listener that wants to be notified when the shop is

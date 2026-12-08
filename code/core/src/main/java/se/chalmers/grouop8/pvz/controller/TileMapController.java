@@ -67,16 +67,28 @@ public class TileMapController extends InputAdapter {
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
 
-            if (mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
+            if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
                 int mouseIntX = flooredCoordinates[0];
                 int mouseIntY = flooredCoordinates[1];
 
+                shop.openShop(mouseIntX, mouseIntY);
+
+                /*
+                This is removed because it's not the way it's supposed to work, uncomment to
+                place towers when you click on a tile.
+
                 if (shop.buyTower(TowerType.ShootingTower)){
                     tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreateTower(TowerType.ShootingTower, mouseIntX, mouseIntY));
                 }
+
+                 */
             }
+            else{
+                shop.closeShop();
+            }
+
             return true;
         }
         return false;
