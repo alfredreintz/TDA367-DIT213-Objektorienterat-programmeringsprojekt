@@ -28,7 +28,6 @@ public class TileMapController extends InputAdapter {
         this.mouseVec = new Vector2();
         this.tileMap = tileMap;
         this.player = player;
-        this.shootingTower = new ShootingTower(0,0, 0);
     }
 
     public RenderData getRenderData() {
@@ -74,9 +73,9 @@ public class TileMapController extends InputAdapter {
                 int mouseIntY = flooredCoordinates[1];
 
                 // Gör genom att först kolla om ett turret går att sätta ner, sedan dra pengarna istället
-                if (player.getResources() >= shootingTower.getCost()){
+                if (player.getResources() >= TowerType.ShootingTower.getCost()){
                     if (tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreateTower(TowerType.ShootingTower, mouseIntX, mouseIntY))) {
-                        player.removeResources(shootingTower.getCost());
+                        player.removeResources(TowerType.ShootingTower.getCost());
                     }
                 }
             }
