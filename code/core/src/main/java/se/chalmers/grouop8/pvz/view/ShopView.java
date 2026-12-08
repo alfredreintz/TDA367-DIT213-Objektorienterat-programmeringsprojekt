@@ -1,10 +1,14 @@
 package se.chalmers.grouop8.pvz.view;
 
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Matrix4;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.PlayerListener;
 
 import java.awt.*;
@@ -27,10 +31,22 @@ public class ShopView implements PlayerListener {
     private float[] resourceTextPos = {0.2f, 29.2f};
     private int playerResources = 100;
 
-    public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont) {
+    private Texture shopBox;
+    private Sprite shopSprite;
+//    private float scale;
+//    private float width;
+//    private float height;
+    private Viewport viewport;
+
+    public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont, Viewport viewport) {
         this.shapeRenderer = shapeRenderer;
         this.batch = batch;
         this.hudFont = hudFont;
+        this.viewport = viewport;
+
+        this.shopBox = new Texture("shop_box.png");
+        shopSprite = new Sprite(shopBox);
+        shopSprite.setSize(1.0f, 1.0f);
     }
 
 
@@ -42,21 +58,6 @@ public class ShopView implements PlayerListener {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         shapeRenderer.setColor(Color.WHITE);
 
-        // Commented out because we have temporarily removed the idea of a shop in the top left corner
-//        shapeRenderer.rect(
-//            shopPosDimensions[0],
-//            shopPosDimensions[1],
-//            shopPosDimensions[2],
-//            shopPosDimensions[3]
-//        );
-//        for (int i = 0; i < 5; i++) {
-//            // Hard coded values, only for MVP
-//            shapeRenderer.rect(i + shopSquaresPosDimensions[0],
-//                shopSquaresPosDimensions[1],
-//                shopSquaresPosDimensions[2],
-//                shopSquaresPosDimensions[3]);
-//        }
-//
         shapeRenderer.rect(
             resourcesPosDimension[0],
             resourcesPosDimension[1],
@@ -66,7 +67,13 @@ public class ShopView implements PlayerListener {
         shapeRenderer.end();
 
         batch.begin();
+
         hudFont.draw(batch, "Resources: " + playerResources,  resourceTextPos[0], resourceTextPos[1]);
+
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+        shopSprite.setX(1);
+        shopSprite.setY(1);
+        shopSprite.draw(batch);
         batch.end();
     }
 

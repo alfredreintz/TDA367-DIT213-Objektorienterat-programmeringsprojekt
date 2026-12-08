@@ -41,7 +41,7 @@ public class GameView {
         hudFont.getData().setScale(1f / 100f);
         generator.dispose();
 
-        shopView = new ShopView(shapeRenderer, batch, hudFont);
+        shopView = new ShopView(shapeRenderer, batch, hudFont, viewport);
 
         this.viewport = viewport;
         this.tileView = new TileView(shapeRenderer, Cols, Rows);
