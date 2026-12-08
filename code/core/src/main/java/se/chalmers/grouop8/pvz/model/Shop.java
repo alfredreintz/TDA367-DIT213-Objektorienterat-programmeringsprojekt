@@ -174,4 +174,28 @@ public class Shop {
         return false;
     }
 
+
+    /**
+     * Returns the tower types that the player can currently afford.
+     * <p>
+     * A tower type is considered buyable if its cost is less than or equal to
+     * the amount of resources currently in the bank. The returned list is a new
+     * list, so modifying it does not affect the shop's available towers.
+     *
+     * @return a new list containing every available tower type whose cost does
+     *         not exceed the current resource amount, or an empty list if the
+     *         player cannot afford any of them
+     * @see #getAvailableTowers()
+     * @see #getResourceAmount()
+     */
+    public ArrayList<TowerType> getBuyableTowers(){
+        ArrayList<TowerType> buyableTowers = new ArrayList<>();
+        for (TowerType i : getAvailableTowers()){
+            if (i.getCost() <= getResourceAmount()){
+                buyableTowers.add(i);
+            }
+        }
+        return buyableTowers;
+    }
+
 }
