@@ -16,14 +16,13 @@ public class Shop {
     private ArrayList<ShopListener> listeners;
     private Bank bank;
 
-    private int resourceAmount = 0;
 
     public Shop(ArrayList<TowerType> towers, Bank bank) {
         this.availableTowers = towers;
         this.bank = bank;
         this.shopOpen = false;
 
-        listeners = new ArrayList<>();
+        this.listeners = new ArrayList<>();
     }
 
     public ArrayList<TowerType> getAvailableTowers() {
