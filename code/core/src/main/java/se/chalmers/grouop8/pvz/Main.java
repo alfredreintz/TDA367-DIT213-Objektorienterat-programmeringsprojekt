@@ -22,10 +22,10 @@ public class Main extends ApplicationAdapter {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        gameController = new GameController(viewport, GameModel.getTileMap(), model.getPlayer());
+        gameController = new GameController(viewport, GameModel.getTileMap(), model.getShop());
 
         //Observer patterns
-        model.getPlayer().subscribe(gameView.getShopView());
+        model.getShop().subscribe(gameView.getShopView());
     }
 
     @Override

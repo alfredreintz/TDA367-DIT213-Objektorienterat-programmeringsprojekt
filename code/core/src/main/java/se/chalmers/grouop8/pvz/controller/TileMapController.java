@@ -5,7 +5,8 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
-import se.chalmers.grouop8.pvz.model.Player;
+import se.chalmers.grouop8.pvz.model.Bank;
+import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.plants.*;
@@ -20,14 +21,14 @@ public class TileMapController extends InputAdapter {
     private float mouseY;
 
     private TileMap tileMap;
-    private Player player;
+    private Shop shop;
     private ShootingTower shootingTower;
 
-    public TileMapController(Viewport viewport, TileMap tileMap, Player player){
+    public TileMapController(Viewport viewport, TileMap tileMap, Shop shop){
         this.viewport = viewport;
         this.mouseVec = new Vector2();
         this.tileMap = tileMap;
-        this.player = player;
+        this.shop = shop;
     }
 
     public RenderData getRenderData() {
@@ -72,11 +73,8 @@ public class TileMapController extends InputAdapter {
                 int mouseIntX = flooredCoordinates[0];
                 int mouseIntY = flooredCoordinates[1];
 
-                // Gör genom att först kolla om ett turret går att sätta ner, sedan dra pengarna istället
-                if (player.getResources() >= TowerType.ShootingTower.getCost()){
-                    if (tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreateTower(TowerType.ShootingTower, mouseIntX, mouseIntY))) {
-                        player.removeResources(TowerType.ShootingTower.getCost());
-                    }
+                if (shop.buyTower(TowerType.ShootingTower)){
+                    tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreateTower(TowerType.ShootingTower, mouseIntX, mouseIntY));
                 }
             }
             return true;

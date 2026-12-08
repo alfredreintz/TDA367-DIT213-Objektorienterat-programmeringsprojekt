@@ -9,28 +9,29 @@ import java.util.ArrayList;
  * The logic of the shop
  * <p>
  * Used to make it possible for a player to buy towers with resources
- * Registered as
- * {@link PlayerListener}
  */
-public class Shop implements PlayerListener {
-    private ArrayList<Tower> availableTowers;
+public class Shop {
+    private ArrayList<TowerType> availableTowers;
     private boolean shopOpen;
     private ArrayList<ShopListener> listeners;
+    private Bank bank;
 
-    int resourceAmount = 0;
+    private int resourceAmount = 0;
 
-    public Shop(ArrayList<Tower> towers) {
+    public Shop(ArrayList<TowerType> towers, Bank bank) {
         this.availableTowers = towers;
+        this.bank = bank;
         this.shopOpen = false;
+
         listeners = new ArrayList<>();
     }
 
-    public ArrayList<Tower> getAvailablePlants() {
+    public ArrayList<TowerType> getAvailableTowers() {
         return availableTowers;
     }
 
     public int getResourceAmount() {
-        return resourceAmount;
+        return bank.getResources();
     }
 
     /**
@@ -44,6 +45,12 @@ public class Shop implements PlayerListener {
         row++;
 
         shopStageUpdate(column, row, true);
+    }
+
+    public void update(float delta){
+        if (bank.update(delta)){
+            updateResourceListeners(bank.getResources());
+        }
     }
 
     public void closeShop(){
@@ -80,38 +87,32 @@ public class Shop implements PlayerListener {
      */
     private void shopStageUpdate(int targetColumn, int targetRow, boolean open) {
         for (ShopListener listener : this.listeners) {
-            listener.updateShop(targetColumn, targetRow, open);
+            listener.toggleShop(targetColumn, targetRow, open);
         }
     }
 
-    /**
-     * Return true if a plant was successfully bought in the shop, otherwise, return false
-     * @param indexOfPlant index of the element selected in the shop
-     * @return {@code true} if an item was removed from the shop list
-     *         {@code false} if not enough resources
-     * @throws IndexOutOfBoundsException if {@code indexOfPlant} is larger than the last index of the shop list
-     */
-    public boolean buyTower(int indexOfPlant) {
-        System.out.println("Reacted on input");
-        if (indexOfPlant > availableTowers.size()-1) {
-            throw new IndexOutOfBoundsException("Index of plant does not exist, the maximum index is " + availableTowers.size());
+    private void updateResourceListeners(int resourceAmount){
+        for (ShopListener listener : this.listeners) {
+            listener.updateResources(resourceAmount);
         }
+    }
 
-        int costOfPlant = 0; // availablePlants.get(indexOfPlant).getCost()
-        if (costOfPlant <= resourceAmount) {
-            resourceAmount -= costOfPlant;
-            removePlant(indexOfPlant);
+
+
+
+    /**
+     *
+     * @param towerType specified tower to buy
+     * @return true if tower has been bought, false otherwise
+     */
+    public boolean buyTower(TowerType towerType) {
+        int cost = towerType.getCost();
+        if(bank.getResources() >= cost){
+            bank.removeResources(cost);
+            updateResourceListeners(bank.getResources());
             return true;
         }
         return false;
     }
 
-    void removePlant(int indexOfPlant) {
-        availableTowers.remove(indexOfPlant);
-    }
-
-    @Override
-    public void resourceUpdate(int resources) {
-        resourceAmount = resources;
-    }
 }

@@ -6,9 +6,8 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import se.chalmers.grouop8.pvz.model.PlayerListener;
+import se.chalmers.grouop8.pvz.model.ShopListener;
 
 /**
  * Visual representation of the {@link se.chalmers.grouop8.pvz.model.Shop}
@@ -16,7 +15,7 @@ import se.chalmers.grouop8.pvz.model.PlayerListener;
  *     No logic for the shop is found in this class
  * </p>
  */
-public class ShopView implements PlayerListener {
+public class ShopView implements ShopListener {
     private ShapeRenderer shapeRenderer;
     private final SpriteBatch batch;
     private final BitmapFont hudFont;
@@ -74,9 +73,15 @@ public class ShopView implements PlayerListener {
         batch.end();
     }
 
+
     @Override
-    public void resourceUpdate(int resources) {
-        playerResources = resources;
+    public void toggleShop(int column, int row, boolean open) {
+        //TODO - IMPLEMENT THIS
+    }
+
+    @Override
+    public void updateResources(int resourceAmount) {
+        playerResources = resourceAmount;
     }
 }
 
