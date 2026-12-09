@@ -1,52 +1,81 @@
 package se.chalmers.grouop8.pvz.model;
 
-import se.chalmers.grouop8.pvz.model.plants.Tower;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 import java.util.ArrayList;
 
 /**
- * The logic of the shop.
+ * Represents the model logic for the in-game tower shop.
  * <p>
- * Used to make it possible for a player to buy towers with resources.
- * The shop keeps track of which towers are available for purchase, whether
- * the shop is currently open, and notifies registered {@link ShopListener}s
- * when the shop is toggled or when the player's resource amount changes.
- *
- * @see Bank
- * @see ShopListener
- * @see TowerType
+ * Tracks which {@link TowerType} entries can be purchased, whether the shop is
+ * currently open, its grid coordinates, and delegates resource checks, spending,
+ * and time-based updates to the underlying {@link Bank}.
  */
 public class Shop {
-    /** The tower types that can be bought in the shop. */
+    /**
+     * The tower types that can be bought in this shop.
+     */
     private ArrayList<TowerType> availableTowers;
 
-    /** Whether the shop is currently open. */
+    /**
+     * Whether the shop is currently open.
+     */
     private boolean shopOpen;
 
-    /** Listeners that are notified about shop and resource changes. */
-    private ArrayList<ShopListener> listeners;
-
-    /** The bank holding the player's resources. */
+    /**
+     * The bank holding the player's resources.
+     */
     private Bank bank;
 
-    public boolean isShopOpen() {
-        return shopOpen;
-    }
+    /**
+     * The grid column where the shop is positioned.
+     */
+    private int shopColumn;
 
     /**
-     * Creates a new shop. The shop is closed when created.
+     * The grid row where the shop is positioned.
+     */
+    private int shopRow;
+
+    /**
+     * Creates a new shop. The shop starts closed at grid position {@code (0, 0)}.
      *
-     * @param towers the tower types available for purchase
-     * @param bank   the bank used to pay for towers and to read the
-     *               current resource amount
+     * @param towers the list of tower types available for purchase
+     * @param bank   the bank used to check and spend resources and advance resource generation
      */
     public Shop(ArrayList<TowerType> towers, Bank bank) {
         this.availableTowers = towers;
         this.bank = bank;
         this.shopOpen = false;
+        this.shopColumn = 0;
+        this.shopRow = 0;
+    }
 
-        this.listeners = new ArrayList<>();
+    /**
+     * Returns whether the shop is currently open.
+     *
+     * @return {@code true} if the shop is open, {@code false} otherwise
+     */
+    public boolean isShopOpen() {
+        return shopOpen;
+    }
+
+    /**
+     * Sets the grid column for the shop position.
+     *
+     * @param shopColumn the new column index
+     */
+    public void setShopColumn(int shopColumn) {
+        this.shopColumn = shopColumn;
+    }
+
+    /**
+     * Sets the grid row for the shop position.
+     *
+     * @param shopRow the new row index
+     */
+    public void setShopRow(int shopRow) {
+        this.shopRow = shopRow;
     }
 
     /**
@@ -68,145 +97,77 @@ public class Shop {
     }
 
     /**
-     * Opens the shop at the position next to the given tile and notifies
-     * all listeners.
-     * <p>
-     * The shop is placed one column and one row away from the given tile
-     * (above and to the right of the clicked square).
+     * Opens the shop at the tile shifted one column right and one row up
+     * from the specified grid square.
      *
-     * @param column the column of the clicked tile associated with the shop
-     * @param row    the row of the clicked tile associated with the shop
-     * @see ShopListener#toggleShop(int, int, boolean)
+     * @param column the base grid column clicked by the player
+     * @param row    the base grid row clicked by the player
      */
     public void openShop(int column, int row) {
-        // In order to open the shop in a tile top above to the right of the clicked square
+        // Shift one tile right and one tile up relative to the clicked square
         column++;
         row++;
 
-        System.out.println("SHOP HAS BEEN OPENED AT: (" + column + "," + row + ")" );
+        System.out.println("SHOP HAS BEEN OPENED AT: (" + column + "," + row + ")");
         shopOpen = true;
-        shopStageUpdate(column, row, true);
     }
 
     /**
-     * Closes the shop and notifies all listeners.
-     *
-     * @see ShopListener#toggleShop(int, int, boolean)
+     * Closes the shop.
      */
     public void closeShop() {
-        System.out.println("SHOP HAS BEEN CLOSED AND MOVED TO: (0,0)" );
+        System.out.println("SHOP HAS BEEN CLOSED");
         shopOpen = false;
-        shopStageUpdate(0, 0, false);
     }
 
     /**
-     * Updates the shop's underlying bank. If the bank's resources have
-     * changed as a result of the update, all listeners are notified of the
-     * new resource amount.
+     * Advances shop-related state by updating the underlying {@link Bank}.
      *
-     * @param delta the time in seconds since the last update
-     * @see ShopListener#updateResources(int)
+     * @param delta the time elapsed since the last update, in seconds
      */
     public void update(float delta) {
-        if (bank.update(delta)) {
-            updateResourceListeners(bank.getResources());
-        }
-    }
-
-
-
-
-    /**
-     * Registers a listener that wants to be notified when the shop is
-     * opened or closed, and when the resource amount changes.
-     *
-     * @param listener the listener to add
-     * @see #unsubscribe(ShopListener)
-     */
-    public void subscribe(ShopListener listener) {
-        this.listeners.add(listener);
-    }
-
-    /**
-     * Removes a previously registered listener so that it no longer
-     * receives shop or resource updates.
-     *
-     * @param listener the listener to remove
-     * @see #subscribe(ShopListener)
-     */
-    public void unsubscribe(ShopListener listener) {
-        this.listeners.remove(listener);
-    }
-
-    /**
-     * Notifies all subscribed listeners that the shop has been opened or
-     * closed.
-     *
-     * @param targetColumn the column corresponding to the TileMap
-     * @param targetRow    the row corresponding to the TileMap
-     * @param open         {@code true} if the shop is opened,
-     *                     {@code false} if it is closed
-     */
-    private void shopStageUpdate(int targetColumn, int targetRow, boolean open) {
-        for (ShopListener listener : this.listeners) {
-            listener.toggleShop(targetColumn, targetRow, open);
-        }
-    }
-
-    /**
-     * Notifies all subscribed listeners about the new resource amount.
-     *
-     * @param resourceAmount the new amount of resources
-     */
-    private void updateResourceListeners(int resourceAmount) {
-        for (ShopListener listener : this.listeners) {
-            listener.updateResources(resourceAmount);
-        }
+        bank.update(delta);
     }
 
     /**
      * Attempts to buy a tower of the given type.
      * <p>
-     * If the player has enough resources, the cost of the tower is removed
-     * from the bank and all listeners are notified of the new resource
-     * amount. Otherwise nothing happens.
+     * If the player has enough resources in the bank, the tower's cost is deducted
+     * and the purchase succeeds. Otherwise, no resources are removed and the
+     * purchase fails.
      *
      * @param towerType the type of tower to buy
-     * @return {@code true} if the tower was bought, {@code false} if the
-     *         player could not afford it
+     * @return {@code true} if the tower was purchased, {@code false} if the
+     * player could not afford it
      */
     public boolean buyTower(TowerType towerType) {
         int cost = towerType.getCost();
         if (bank.getResources() >= cost) {
             bank.removeResources(cost);
-            updateResourceListeners(bank.getResources());
             return true;
         }
         return false;
     }
 
-
     /**
      * Returns the tower types that the player can currently afford.
      * <p>
-     * A tower type is considered buyable if its cost is less than or equal to
-     * the amount of resources currently in the bank. The returned list is a new
-     * list, so modifying it does not affect the shop's available towers.
+     * A tower type is included if its cost is less than or equal to the current
+     * resource amount in the bank. The returned list is a new {@link ArrayList},
+     * so modifying it does not affect {@link #getAvailableTowers()}.
      *
-     * @return a new list containing every available tower type whose cost does
-     *         not exceed the current resource amount, or an empty list if the
-     *         player cannot afford any of them
+     * @return a new list of affordable {@link TowerType} entries, or an empty
+     * list if none can be afforded
      * @see #getAvailableTowers()
      * @see #getResourceAmount()
      */
-    public ArrayList<TowerType> getBuyableTowers(){
+    public ArrayList<TowerType> getBuyableTowers() {
         ArrayList<TowerType> buyableTowers = new ArrayList<>();
-        for (TowerType i : getAvailableTowers()){
-            if (i.getCost() <= getResourceAmount()){
+        for (TowerType i : getAvailableTowers()) {
+            if (i.getCost() <= getResourceAmount()) {
                 buyableTowers.add(i);
             }
         }
         return buyableTowers;
     }
-
 }

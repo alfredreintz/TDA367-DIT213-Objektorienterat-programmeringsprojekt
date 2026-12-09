@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import se.chalmers.grouop8.pvz.model.ShopListener;
+import se.chalmers.grouop8.pvz.model.Shop;
 
 /**
  * Visual representation of the {@link se.chalmers.grouop8.pvz.model.Shop}
@@ -15,7 +15,7 @@ import se.chalmers.grouop8.pvz.model.ShopListener;
  *     No logic for the shop is found in this class
  * </p>
  */
-public class ShopView implements ShopListener {
+public class ShopView {
     private ShapeRenderer shapeRenderer;
     private final SpriteBatch batch;
     private final BitmapFont hudFont;
@@ -25,7 +25,7 @@ public class ShopView implements ShopListener {
 //    private float[] shopSquaresPosDimensions = {0.1f, 5.1f, 0.8f, 0.8f};
     private float[] resourcesPosDimension = {0f, 5.5f, 1.8f, 0.5f};
     private float[] resourceTextPos = {0.2f, 29.2f};
-    private int playerResources = 100;
+    private int playerResources;
 
     private Texture shopBox;
     private Sprite shopSprite;
@@ -33,12 +33,15 @@ public class ShopView implements ShopListener {
 //    private float width;
 //    private float height;
     private Viewport viewport;
+    private Shop shop;
 
-    public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont, Viewport viewport) {
+    public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont hudFont, Viewport viewport, Shop shop) {
         this.shapeRenderer = shapeRenderer;
         this.batch = batch;
         this.hudFont = hudFont;
         this.viewport = viewport;
+        this.shop = shop;
+        this.playerResources = shop.getResourceAmount();
 
         this.shopBox = new Texture("shop_box.png");
         shopSprite = new Sprite(shopBox);
@@ -64,7 +67,7 @@ public class ShopView implements ShopListener {
 
         batch.begin();
 
-        hudFont.draw(batch, "Resources: " + playerResources,  resourceTextPos[0], resourceTextPos[1]);
+        hudFont.draw(batch, "Resources: " + shop.getResourceAmount(),  resourceTextPos[0], resourceTextPos[1]);
 
         batch.setProjectionMatrix(viewport.getCamera().combined);
         shopSprite.setX(1);
@@ -74,18 +77,5 @@ public class ShopView implements ShopListener {
     }
 
 
-    @Override
-    public void toggleShop(int column, int row, boolean open) {
-        //TODO - IMPLEMENT THIS
-    }
-
-    @Override
-    public void updateResources(int resourceAmount) {
-        /**
-         * OBS ENLIGT ROBIN ADAMS SÅ ÄR DETTA EN CODE SMELL, OM MÖJLIGT KOLLA OM DET FINNS ETT SÄTT
-         * ATT INTE BEHÖVA SPARA RESOURCES LOKALT (kallas data-duplication)
-         */
-        playerResources = resourceAmount;
-    }
 }
 
