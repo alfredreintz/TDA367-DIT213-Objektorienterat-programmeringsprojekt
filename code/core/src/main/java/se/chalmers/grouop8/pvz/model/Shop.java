@@ -109,6 +109,8 @@ public class Shop {
         row++;
 
         System.out.println("SHOP HAS BEEN OPENED AT: (" + column + "," + row + ")");
+        setShopColumn(column);
+        setShopRow(row);
         shopOpen = true;
     }
 
