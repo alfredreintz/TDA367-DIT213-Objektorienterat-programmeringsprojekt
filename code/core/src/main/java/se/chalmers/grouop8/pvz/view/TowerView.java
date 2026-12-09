@@ -9,11 +9,6 @@ import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 public class TowerView {
     private SpriteBatch batch;
     private Texture crossbowTexture;
-    private Texture cannonTexture;
-    private Texture iceTexture;
-    private Texture poisonTexture;
-    private Texture lightningTexture;
-    private Texture wallTexture;
 
     private float maxWidth = 0.9f;
     private float maxHeight = 0.9f;

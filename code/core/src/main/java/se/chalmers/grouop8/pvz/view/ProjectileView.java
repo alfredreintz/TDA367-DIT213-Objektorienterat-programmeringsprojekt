@@ -16,7 +16,7 @@ public class ProjectileView {
 
     public ProjectileView(SpriteBatch batch){
         this.batch = batch;
-        arrow = new Texture("spr_tower_crossbow_projectile.png");
+        arrow = new Texture("projectiles/spr_tower_crossbow_projectile.png");
 
         scale = Math.min(maxWidth / arrow.getWidth(), maxHeight / arrow.getHeight());
         width = arrow.getWidth() * scale;
@@ -26,7 +26,8 @@ public class ProjectileView {
     public void render(RenderEntity entity) {
         batch.begin();
 
-        batch.draw(arrow,
+        batch.draw(
+            new Texture("projectiles/spr_" + entity.getRender()[0] + ".png"),
             entity.getColumn() + 0.35f,
             entity.getRow() + 0.6f,
             width / 2f,

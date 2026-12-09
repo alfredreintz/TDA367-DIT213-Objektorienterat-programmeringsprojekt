@@ -21,6 +21,8 @@ public class TileMap implements TowerDeathListener {
 
     private final TowerHandler towerHandler = new TowerHandler();
     private final TowerRenderMapper towerMapper = new TowerRenderMapper();
+    private final EnemyRenderMapper enemyMapper = new EnemyRenderMapper();
+    private final ProjectileRenderMapper projMapper = new ProjectileRenderMapper();
 
     ArrayList<Tower> towerList = new ArrayList<>();
 
@@ -136,14 +138,14 @@ public class TileMap implements TowerDeathListener {
         ArrayList<RenderEntity> entities = new ArrayList<>();
 
         for (Enemy enemy : EnemyFactory.getSpawnedEnemies()) {
-            entities.add(new RenderEntity(enemy.getX(), enemy.getY(), RenderType.MONSTER, new String[]{"slime_idle1", "slime_idle2"}));
+            entities.add(enemyMapper.createEntity(enemy));
         }
 
         for (Tower tower : towerList) {
             entities.add(towerMapper.createEntity(tower));
             if (tower.hasProjectile()) {
                 for (Projectile proj : tower.getProjectiles()) {
-                    entities.add(new RenderEntity(proj.getColumn(), proj.getRow(), RenderType.PROJECTILE, new String[]{"tower_crossbow_projectile"}));
+                    entities.add(projMapper.createEntity(proj));
                 }
             }
         }

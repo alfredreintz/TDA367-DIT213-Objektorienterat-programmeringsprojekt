@@ -20,6 +20,8 @@ public class TowerFactory {
         switch (type) {
             case ShootingTower:
                 return new ShootingTower(column, row, standardHealth);
+            case CannonTower:
+                return new CannonTower(column, row, standardHealth);
             case ProductionTower:
                 return new ProductionTower(column, row, lowerHealth);
             default:

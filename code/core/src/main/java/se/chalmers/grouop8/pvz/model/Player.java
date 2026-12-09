@@ -1,8 +1,5 @@
 package se.chalmers.grouop8.pvz.model;
 
-import com.badlogic.gdx.Application;
-import com.badlogic.gdx.Gdx;
-
 import java.util.ArrayList;
 
 
@@ -16,7 +13,7 @@ import java.util.ArrayList;
  * </p>
  *
  */
-public class Player implements CurrencyListener {
+public class Player {
     private int resources;
     private final int resourceTick = 25;
     private ArrayList<PlayerListener> listeners;
