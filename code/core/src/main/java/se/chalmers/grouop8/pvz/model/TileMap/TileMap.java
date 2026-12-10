@@ -134,6 +134,10 @@ public class TileMap implements TowerDeathListener {
         towerHandler.update(delta, towerList, EnemyFactory.getSpawnedEnemies());
     }
 
+    /**
+     * Creates a packaged RenderData with RenderEntities to parse over to the View
+     * @return RenderData
+     */
     public RenderData createRenderData() {
         ArrayList<RenderEntity> entities = new ArrayList<>();
 

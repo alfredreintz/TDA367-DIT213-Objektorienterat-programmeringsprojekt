@@ -28,6 +28,9 @@ public class GameModel {
         return player;
     }
 
+    /**
+     * Updates every game tick and creates + updates all enemies.
+     */
     public void update() {
         float delta = Gdx.graphics.getDeltaTime();
         player.update(delta);

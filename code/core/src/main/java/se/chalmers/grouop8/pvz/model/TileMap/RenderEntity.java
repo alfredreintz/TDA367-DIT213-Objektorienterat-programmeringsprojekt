@@ -6,6 +6,14 @@ public class RenderEntity {
     private RenderType type;
     private String[] renders;
 
+    /**
+     * Creates a wrapper class around the information needing to be sent to the View
+     *
+     * @param col position
+     * @param row position
+     * @param type RenderingType
+     * @param renders List of addresses to textures
+     */
     public RenderEntity(float col, float row, RenderType type, String[] renders) {
         this.column = col;
         this.row = row;

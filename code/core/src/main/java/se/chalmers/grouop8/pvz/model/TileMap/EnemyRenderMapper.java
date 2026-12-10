@@ -9,6 +9,9 @@ import java.util.Map;
 public class EnemyRenderMapper {
     private final Map<Class<? extends Enemy>, String[]> texturesMap;
 
+    /**
+     * Creates a Hashmap for all textures
+     */
     public EnemyRenderMapper() {
         Map<Class<? extends Enemy>, String[]> map = new HashMap<>();
 
@@ -17,6 +20,11 @@ public class EnemyRenderMapper {
         this.texturesMap = map;
     }
 
+    /**
+     * Creates a RenderEntity to parse over to the View
+     * @param enemy input Enemy
+     * @return RenderEntity
+     */
     public RenderEntity createEntity(Enemy enemy) {
         String[] keys = texturesMap.get(enemy.getClass());
 

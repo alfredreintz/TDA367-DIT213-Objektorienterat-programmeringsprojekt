@@ -29,6 +29,11 @@ public class EnemyView {
         height = idle1.getHeight() * scale;
     }
 
+    /**
+     * Renders the enemy from the entity containing the information from the model of where it should be drawn
+     * It also changes the Texture every set cooldown to create an animation.
+     * @param entity the RenderEntity
+     */
     public void render(RenderEntity entity) {
         float delta = Gdx.graphics.getDeltaTime();
         animationTimer += delta;

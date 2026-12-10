@@ -25,6 +25,10 @@ public class TowerView {
         height = crossbowTexture.getHeight() * scale;
     }
 
+    /**
+     * Renders the tower from the entity containing the information from the model of where it should be drawn
+     * @param entity the RenderEntity
+     */
     public void render(RenderEntity entity) {
         batch.begin();
 

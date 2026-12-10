@@ -23,6 +23,10 @@ public class ProjectileView {
         height = arrow.getHeight() * scale;
     }
 
+    /**
+     * Renders the projectile from the entity containing the information from the model of where it should be drawn
+     * @param entity the RenderEntity
+     */
     public void render(RenderEntity entity) {
         batch.begin();
 

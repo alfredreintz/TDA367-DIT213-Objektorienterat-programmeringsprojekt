@@ -11,6 +11,9 @@ import java.util.Map;
 public class TowerRenderMapper {
     private final Map<Class<? extends Tower>, String[]> texturesMap;
 
+    /**
+     * Creates a Hashmap for all textures
+     */
     public TowerRenderMapper() {
         Map<Class<? extends Tower>, String[]> map = new HashMap<>();
 
@@ -21,6 +24,11 @@ public class TowerRenderMapper {
         this.texturesMap = map;
     }
 
+    /**
+     * Creates a RenderEntity to parse over to the View
+     * @param tower input Tower
+     * @return RenderEntity
+     */
     public RenderEntity createEntity(Tower tower) {
         String[] keys = texturesMap.get(tower.getClass());
 

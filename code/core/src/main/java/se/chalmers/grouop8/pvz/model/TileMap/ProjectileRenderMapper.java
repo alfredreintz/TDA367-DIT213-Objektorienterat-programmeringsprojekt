@@ -10,6 +10,9 @@ import java.util.Map;
 public class ProjectileRenderMapper {
     private final Map<Class<? extends Projectile>, String[]> texturesMap;
 
+    /**
+     * Creates a Hashmap for all textures
+     */
     public ProjectileRenderMapper() {
         Map<Class<? extends Projectile>, String[]> map = new HashMap<>();
 
@@ -19,6 +22,11 @@ public class ProjectileRenderMapper {
         this.texturesMap = map;
     }
 
+    /**
+     * Creates a RenderEntity to parse over to the View
+     * @param proj input Projectile
+     * @return RenderEntity
+     */
     public RenderEntity createEntity(Projectile proj) {
         String[] keys = texturesMap.get(proj.getClass());
 
