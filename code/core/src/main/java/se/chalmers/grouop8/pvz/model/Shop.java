@@ -132,6 +132,14 @@ public class Shop {
         shopOpen = true;
     }
 
+    public int getShopRow() {
+        return shopRow;
+    }
+
+    public int getShopColumn() {
+        return shopColumn;
+    }
+
     /**
      * Closes the shop.
      */
