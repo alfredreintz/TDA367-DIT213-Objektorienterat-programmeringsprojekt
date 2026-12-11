@@ -23,6 +23,8 @@ public class TileMapController extends InputAdapter {
     private TileMap tileMap;
     private Shop shop;
     private ShootingTower shootingTower;
+    private int clickedTileX;
+    private int clickedTileY;
 
     public TileMapController(Viewport viewport, TileMap tileMap, Shop shop){
         this.viewport = viewport;
@@ -52,11 +54,11 @@ public class TileMapController extends InputAdapter {
 
     /**
      *
-     * @param screenX
-     * @param screenY
-     * @param pointer
-     * @param button
-     * @returns true if left click has been pressed, otherwise false
+     - @param screenX
+     - @param screenY
+     - @param pointer
+     - @param button
+     - @returns true if left click has been pressed, otherwise false
      */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
@@ -70,20 +72,25 @@ public class TileMapController extends InputAdapter {
             if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
+                clickedTileX = flooredCoordinates[0];
+                clickedTileY = flooredCoordinates[1];
+
+                shop.openShop(clickedTileX, clickedTileY);
+
+            }
+            else if(shop.isShopOpen() && mouseX > shop.getShopColumn() && mouseY < shop.getShopRow()+1 && mouseY > shop.getShopRow() && mouseX < shop.getShopColumn()+shop.getAvailableTowers().size()){
+                Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
                 int mouseIntX = flooredCoordinates[0];
-                int mouseIntY = flooredCoordinates[1];
 
-                shop.openShop(mouseIntX, mouseIntY);
-
-                /*
-                This is removed because it's not the way it's supposed to work, uncomment to
-                place towers when you click on a tile.
-
-                if (shop.buyTower(TowerType.ShootingTower)){
-                    tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreateTower(TowerType.ShootingTower, mouseIntX, mouseIntY));
+                TowerType clickedTower = shop.getAvailableTowers().get(mouseIntX - shop.getShopColumn());
+                if (shop.buyTower(clickedTower)){
+                    tileMap.placeTower(
+                        clickedTileX,
+                        clickedTileY,
+                        TowerFactory.CreateTower(clickedTower, clickedTileX, clickedTileY)
+                    );
+                    shop.closeShop();
                 }
-
-                 */
             }
             else{
                 shop.closeShop();
