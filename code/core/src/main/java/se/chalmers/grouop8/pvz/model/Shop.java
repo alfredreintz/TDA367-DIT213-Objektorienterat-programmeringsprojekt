@@ -3,6 +3,7 @@ package se.chalmers.grouop8.pvz.model;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  * Represents the model logic for the in-game tower shop.
@@ -15,7 +16,7 @@ public class Shop {
     /**
      * The tower types that can be bought in this shop.
      */
-    private ArrayList<TowerType> availableTowers;
+    private final ArrayList<TowerType> availableTowers;
 
     /**
      * Whether the shop is currently open.
@@ -25,7 +26,7 @@ public class Shop {
     /**
      * The bank holding the player's resources.
      */
-    private Bank bank;
+    private final Bank bank;
 
     /**
      * The grid column where the shop is positioned.
@@ -42,10 +43,12 @@ public class Shop {
      *
      * @param towers the list of tower types available for purchase
      * @param bank   the bank used to check and spend resources and advance resource generation
+     * @throws NullPointerException if {@code towers} or {@code bank} is {@code null}
      */
     public Shop(ArrayList<TowerType> towers, Bank bank) {
-        this.availableTowers = towers;
-        this.bank = bank;
+        Objects.requireNonNull(towers, "availableTowers must not be null");
+        this.availableTowers = new ArrayList<>(towers);
+        this.bank = Objects.requireNonNull(bank, "bank must not be null");
         this.shopOpen = false;
         this.shopColumn = 0;
         this.shopRow = 0;
@@ -64,8 +67,12 @@ public class Shop {
      * Sets the grid column for the shop position.
      *
      * @param shopColumn the new column index
+     * @throws IllegalArgumentException if {@code shopColumn} is negative
      */
     public void setShopColumn(int shopColumn) {
+        if (shopColumn < 0) {
+            throw new IllegalArgumentException("shopColumn cannot be negative: " + shopColumn);
+        }
         this.shopColumn = shopColumn;
     }
 
@@ -73,8 +80,12 @@ public class Shop {
      * Sets the grid row for the shop position.
      *
      * @param shopRow the new row index
+     * @throws IllegalArgumentException if {@code shopRow} is negative
      */
     public void setShopRow(int shopRow) {
+        if (shopRow < 0) {
+            throw new IllegalArgumentException("shopRow cannot be negative: " + shopRow);
+        }
         this.shopRow = shopRow;
     }
 
@@ -84,7 +95,7 @@ public class Shop {
      * @return the list of available tower types
      */
     public ArrayList<TowerType> getAvailableTowers() {
-        return availableTowers;
+        return new ArrayList<>(availableTowers);
     }
 
     /**
@@ -102,8 +113,15 @@ public class Shop {
      *
      * @param column the base grid column clicked by the player
      * @param row    the base grid row clicked by the player
+     * @throws IllegalArgumentException if {@code column} or {@code row} is negative
      */
     public void openShop(int column, int row) {
+        if (column < 0 || row < 0) {
+            throw new IllegalArgumentException(
+                "Grid coordinates cannot be negative: (" + column + ", " + row + ")"
+            );
+        }
+
         // Shift one tile right and one tile up relative to the clicked square
         column++;
         row++;
@@ -126,8 +144,12 @@ public class Shop {
      * Advances shop-related state by updating the underlying {@link Bank}.
      *
      * @param delta the time elapsed since the last update, in seconds
+     * @throws IllegalArgumentException if {@code delta} is negative or not finite
      */
     public void update(float delta) {
+        if (Float.isNaN(delta) || Float.isInfinite(delta) || delta < 0f) {
+            throw new IllegalArgumentException("delta must be a non-negative finite number: " + delta);
+        }
         bank.update(delta);
     }
 
@@ -141,13 +163,23 @@ public class Shop {
      * @param towerType the type of tower to buy
      * @return {@code true} if the tower was purchased, {@code false} if the
      * player could not afford it
+     * @throws IllegalArgumentException if {@code towerType} is {@code null} or has a negative cost
      */
     public boolean buyTower(TowerType towerType) {
+        if (towerType == null) {
+            throw new IllegalArgumentException("towerType must not be null");
+        }
+
         int cost = towerType.getCost();
+        if (cost < 0) {
+            throw new IllegalArgumentException("Tower cost cannot be negative: " + cost);
+        }
+
         if (bank.getResources() >= cost) {
             bank.removeResources(cost);
             return true;
         }
+
         return false;
     }
 
@@ -165,11 +197,22 @@ public class Shop {
      */
     public ArrayList<TowerType> getBuyableTowers() {
         ArrayList<TowerType> buyableTowers = new ArrayList<>();
-        for (TowerType i : getAvailableTowers()) {
-            if (i.getCost() <= getResourceAmount()) {
-                buyableTowers.add(i);
+        int currentResources = getResourceAmount();
+
+        for (TowerType tower : availableTowers) {
+            if (tower == null) {
+                continue;
+            }
+            int cost = tower.getCost();
+            if (cost < 0) {
+                throw new IllegalStateException("Tower has negative cost: " + tower);
+            }
+            if (cost <= currentResources) {
+                buyableTowers.add(tower);
             }
         }
+
         return buyableTowers;
     }
 }
+
