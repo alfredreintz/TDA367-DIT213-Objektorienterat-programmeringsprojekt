@@ -4,8 +4,6 @@ public class CannonTower extends Tower {
     private final float shootCooldown = 2.5f;
     private float shootTimer = 2f;
 
-    private final int cost = 75;
-
     private TowerType towerType;
 
     public CannonTower(float column, float row, int health) {
@@ -25,10 +23,6 @@ public class CannonTower extends Tower {
             Projectile newBullet = ProjectileFactory.createProjectile(ProjectileType.Cannonball, getColumn(), getRow());
             addProjectile(newBullet);
         }
-    }
-
-    public int getCost() {
-        return cost;
     }
 
     public TowerType getType() { return towerType;}
