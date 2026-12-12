@@ -1,7 +1,5 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
-import se.chalmers.grouop8.pvz.model.Player;
-
 public class ProductionTower extends Tower {
     private final int cost = 100;
 

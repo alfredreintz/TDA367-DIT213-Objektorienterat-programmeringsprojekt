@@ -7,7 +7,6 @@ public class ShootingTower extends Tower {
     private final float shootCooldown = 1.5f;
     private float shootTimer = 0f;
 
-    private final int cost = 75;
 
     private TowerType towerType;
 
@@ -30,9 +29,6 @@ public class ShootingTower extends Tower {
         }
     }
 
-    public int getCost() {
-        return cost;
-    }
 
     public TowerType getType() { return towerType;}
 }

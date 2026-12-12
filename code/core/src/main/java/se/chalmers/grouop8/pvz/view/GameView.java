@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+import se.chalmers.grouop8.pvz.model.Shop;
 
 
 /**
@@ -19,6 +20,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
  */
 public class GameView {
     private Viewport viewport;
+    private Shop shop;
     private TileView tileView;
     private EnemyView enemyView;
     private TowerView towerView;
@@ -33,7 +35,7 @@ public class GameView {
 
     private final ShopView shopView;
 
-    public GameView(Viewport viewport, int Cols, int Rows) {
+    public GameView(Viewport viewport, int Cols, int Rows, Shop shop) {
         parameter.size = 120;
         hudFont = generator.generateFont(parameter);
         hudFont.setUseIntegerPositions(false);
@@ -41,9 +43,10 @@ public class GameView {
         hudFont.getData().setScale(1f / 100f);
         generator.dispose();
 
-        shopView = new ShopView(shapeRenderer, batch, hudFont);
+        shopView = new ShopView(shapeRenderer, batch, hudFont, viewport, shop);
 
         this.viewport = viewport;
+        this.shop = shop;
         this.tileView = new TileView(shapeRenderer, Cols, Rows);
         this.enemyView = new EnemyView(batch);
         this.towerView = new TowerView(batch);

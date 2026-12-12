@@ -20,12 +20,9 @@ public class Main extends ApplicationAdapter {
     @Override
     public void create() {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        model = new GameModel();
-        gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        gameController = new GameController(viewport, GameModel.getTileMap(), model.getPlayer());
-
-        //Observer patterns
-        model.getPlayer().subscribe(gameView.getShopView());
+        model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+        gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS, model.getShop());
+        gameController = new GameController(viewport, GameModel.getTileMap(), model.getShop());
     }
 
     @Override

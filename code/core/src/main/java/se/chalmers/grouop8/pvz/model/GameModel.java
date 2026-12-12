@@ -5,17 +5,27 @@ import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
+import se.chalmers.grouop8.pvz.model.plants.TowerType;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class GameModel {
-    Player player;
+    private ArrayList<TowerType> towers;
+    private Shop shop;
     static TileMap tileMap;
     EnemyFactory enemyFact;
     float spawnTimerCount = 10f;
     static final float spawnTimerThreshold = 15f;
 
-    public GameModel() {
-        player = new Player(100);
-        tileMap = new TileMap(ModelConfig.WIDTH_COLUMNS, ModelConfig.SPAWN_HEIGHT);
+
+    public GameModel(int columns, int rows) {
+        towers = new ArrayList<>();
+        towers.add(TowerType.ShootingTower);
+        towers.add(TowerType.ProductionTower);
+        shop = new Shop(towers, new Bank(100));
+        tileMap = new TileMap(columns, rows);
         enemyFact = new EnemyFactory();
         tileMap.create();
     }
@@ -24,8 +34,8 @@ public class GameModel {
         return tileMap;
     }
 
-    public Player getPlayer(){
-        return player;
+    public Shop getShop(){
+        return shop;
     }
 
     /**
@@ -33,7 +43,7 @@ public class GameModel {
      */
     public void update() {
         float delta = Gdx.graphics.getDeltaTime();
-        player.update(delta);
+        shop.update(delta);
         tileMap.update(delta);
         spawnTimerCount += delta;
         if (spawnTimerCount >= spawnTimerThreshold) {

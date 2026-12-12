@@ -9,7 +9,7 @@ import se.chalmers.grouop8.pvz.model.TowerDeathListener;
 
 import java.util.ArrayList;
 
-public abstract class Tower extends Positionable implements Purchaseable, HasType {
+public abstract class Tower extends Positionable implements HasType {
     private float health;
 
     private boolean dead = false;
