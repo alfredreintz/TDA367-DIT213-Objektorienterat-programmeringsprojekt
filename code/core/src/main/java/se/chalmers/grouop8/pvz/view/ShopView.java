@@ -51,7 +51,7 @@ public class ShopView {
 
         // This is not dynamic atm, trying to find an abstracted way of adding textures for towers related to tower objects
         this.shopBoxTexture = new Texture("shop_box.png");
-        this.shopTowerTexture= new Texture("spr_tower_crossbow.png");
+        this.shopTowerTexture= new Texture("towers/spr_tower_crossbow.png");
         shopBoxSprites = new Array<>();
         shopTowersSprites = new Array<>();
         shopBoxSprites.add(new Sprite(shopBoxTexture));
