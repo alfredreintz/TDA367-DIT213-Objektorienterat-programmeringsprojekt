@@ -20,8 +20,4 @@ public class GameController {
         this.tileMapController = new TileMapController(viewport, tileMap, shop);
         Gdx.input.setInputProcessor(tileMapController);
     }
-
-    public RenderData getRenderData() {
-        return tileMapController.getRenderData();
-    }
 }

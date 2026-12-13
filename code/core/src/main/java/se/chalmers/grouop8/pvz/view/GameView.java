@@ -6,10 +6,11 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import se.chalmers.grouop8.pvz.controller.RenderData;
-import se.chalmers.grouop8.pvz.controller.RenderEntity;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import se.chalmers.grouop8.pvz.model.Shop;
+import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
 
 
 /**
@@ -69,7 +70,7 @@ public class GameView {
 
         tileView.render();
         batch.setProjectionMatrix(matrix.cpy().scale(0.2f, 0.2f, 1));
-        shopView.render();
+        shopView.render(TowerRenderMapper.textures);
 
         batch.setProjectionMatrix(viewport.getCamera().combined);
         for (RenderEntity entity : renderData.getEntities()) {
@@ -78,7 +79,7 @@ public class GameView {
                     enemyView.render(entity);
                     break;
 
-                case SHOOTINGTOWER:
+                case TOWER:
                     towerView.render(entity);
                     break;
 

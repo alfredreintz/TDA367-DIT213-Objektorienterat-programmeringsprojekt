@@ -1,5 +1,6 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
 public enum ProjectileType {
-    Bullet,
+    Arrow,
+    Cannonball,
 }

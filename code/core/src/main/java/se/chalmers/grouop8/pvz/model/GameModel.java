@@ -1,6 +1,7 @@
 package se.chalmers.grouop8.pvz.model;
 
 import com.badlogic.gdx.Gdx;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
@@ -37,6 +38,9 @@ public class GameModel {
         return shop;
     }
 
+    /**
+     * Updates every game tick and creates + updates all enemies.
+     */
     public void update() {
         float delta = Gdx.graphics.getDeltaTime();
         shop.update(delta);

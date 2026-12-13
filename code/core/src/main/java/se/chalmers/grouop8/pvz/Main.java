@@ -29,7 +29,7 @@ public class Main extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
-        gameView.render(gameController.getRenderData());
+        gameView.render(GameModel.getTileMap().createRenderData());
         model.update();
     }
 

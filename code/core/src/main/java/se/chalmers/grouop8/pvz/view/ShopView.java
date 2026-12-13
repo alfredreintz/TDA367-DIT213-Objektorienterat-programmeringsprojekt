@@ -1,5 +1,6 @@
 package se.chalmers.grouop8.pvz.view;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -8,6 +9,11 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.Shop;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
+import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
+
+import java.util.ArrayList;
+import java.util.Map;
 
 /**
  * Visual representation of the {@link se.chalmers.grouop8.pvz.model.Shop}
@@ -46,14 +52,13 @@ public class ShopView {
         this.shopResourcesTexture = new Texture("resources_box.png");
         this.shopResourcesSprite = new Sprite(shopResourcesTexture);
         this.shopBoxTexture = new Texture("shop_box.png");
-        this.shopTowerTexture= new Texture("spr_tower_crossbow.png");
+        this.shopTowerTexture= new Texture("towers/spr_tower_crossbow.png");
         shopBoxSprites = new Array<>();
         shopTowersSprites = new Array<>();
-//        shopBoxSprites.add(new Sprite(shopBoxTexture));
-//        shopTowersSprites.add(new Sprite(shopTowerTexture));
-        System.out.println("############################");
-        System.out.println(shop.getBuyableTowers().size());
-        for (int i = 0; i < shop.getBuyableTowers().size(); i++) {
+        for (String texture : TowerRenderMapper.textures) {
+            shopTowersSprites.add(new Sprite(new Texture("towers/spr_" + texture + ".png")));
+        }
+        for (int i = 0; i < shopTowersSprites.size; i++) {
             shopBoxSprites.add(new Sprite(shopBoxTexture));
         }
         shopResourcesSprite.setSize(1, 1);
@@ -70,17 +75,11 @@ public class ShopView {
      *
      * Draws the visual objects that the shop consists of
      */
-    void render() {
-//        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-//        shapeRenderer.setColor(Color.WHITE);
-//
-//        shapeRenderer.rect(
-//            resourcesPosDimension[0],
-//            resourcesPosDimension[1],
-//            resourcesPosDimension[2],
-//            resourcesPosDimension[3]
-//        );
-//        shapeRenderer.end();
+    void render(ArrayList textures) {
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+        shapeRenderer.setColor(Color.WHITE);
+        shapeRenderer.rect(shop.getShopColumn()- 1, shop.getShopRow() - 1, 1, 1);
+        shapeRenderer.end();
 //
         batch.begin();
         batch.setProjectionMatrix(viewport.getCamera().combined);
@@ -89,18 +88,18 @@ public class ShopView {
             shopResourcesSprite.setY(shop.getShopRow());
             shopResourcesSprite.draw(batch);
             resourcesFont.draw(batch, "" + shop.getResourceAmount(), shop.getShopColumn() - 0.5f, shop.getShopRow() + 0.57f);
-            for (int i = 0; i < shopBoxSprites.size; i++) {
+            for (int i = 0; i < shopTowersSprites.size; i++) {
                 shopBoxSprites.get(i).setX(shop.getShopColumn() + i);
                 shopBoxSprites.get(i).setY(shop.getShopRow());
                 shopBoxSprites.get(i).draw(batch);
-                towerResourcesFont.draw(batch, "" + shop.getAvailableTowers().get(i).getCost(), shop.getShopColumn() + 0.1f + i, shop.getShopRow() + 0.2f);
-            }
 
-            for (int i = 0; i < shopTowersSprites.size; i++) {
-                shopTowersSprites.get(i).setX(shop.getShopColumn() + i);
-                shopTowersSprites.get(i).setY(shop.getShopRow());
+                towerResourcesFont.draw(batch, "" + shop.getAvailableTowers().get(i).getCost(), shop.getShopColumn() + 0.1f + i, shop.getShopRow() + 0.2f);
+
+                shopTowersSprites.get(i).setX(shop.getShopColumn() + i + 0.25f);
+                shopTowersSprites.get(i).setY(shop.getShopRow() +0.1f);
                 shopTowersSprites.get(i).draw(batch);
             }
+
         }
         batch.end();
     }
