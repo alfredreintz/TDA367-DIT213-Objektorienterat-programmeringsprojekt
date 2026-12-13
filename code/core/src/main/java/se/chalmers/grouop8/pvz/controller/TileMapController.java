@@ -1,20 +1,29 @@
 package se.chalmers.grouop8.pvz.controller;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
+
+import se.chalmers.grouop8.pvz.model.GameState;
+import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Player;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
-import se.chalmers.grouop8.pvz.model.plants.*;
+import se.chalmers.grouop8.pvz.model.plants.Projectile;
+import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
+import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
+import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
-import java.util.ArrayList;
 
 public class TileMapController extends InputAdapter {
     private final Viewport viewport;
     private final Vector2 mouseVec;
+    MenuStates state;
 
     private float mouseX;
     private float mouseY;
@@ -50,6 +59,21 @@ public class TileMapController extends InputAdapter {
         return new RenderData(entities);
     }
 
+    @Override
+    public boolean keyDown (int keycode) {
+		if (keycode == Input.Keys.SPACE) switch (GameState.getGameState()) {
+            case GAME:
+                return false;
+            case MAINMENU:
+                GameState.setGameState(MenuStates.GAME);
+                return true;
+            case LOSEMENU:
+                GameState.setGameState(MenuStates.MAINMENU);
+                return true;
+        }
+        return false;
+	}
+
     /**
      *
      * @param screenX
@@ -60,7 +84,7 @@ public class TileMapController extends InputAdapter {
      */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
-        if (button == Input.Buttons.LEFT){
+        if (button == Input.Buttons.LEFT && GameState.getGameState() == MenuStates.GAME) {
             mouseVec.set(screenX, screenY);
             viewport.unproject(mouseVec);
 
