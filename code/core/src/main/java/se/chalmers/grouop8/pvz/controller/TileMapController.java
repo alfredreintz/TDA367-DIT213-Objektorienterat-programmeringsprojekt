@@ -5,7 +5,8 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
-import se.chalmers.grouop8.pvz.model.Player;
+import se.chalmers.grouop8.pvz.model.Bank;
+import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.plants.*;
@@ -20,43 +21,25 @@ public class TileMapController extends InputAdapter {
     private float mouseY;
 
     private TileMap tileMap;
-    private Player player;
+    private Shop shop;
     private ShootingTower shootingTower;
+    private int clickedTileX;
+    private int clickedTileY;
 
-    public TileMapController(Viewport viewport, TileMap tileMap, Player player){
+    public TileMapController(Viewport viewport, TileMap tileMap, Shop shop){
         this.viewport = viewport;
         this.mouseVec = new Vector2();
         this.tileMap = tileMap;
-        this.player = player;
-        this.shootingTower = new ShootingTower(0,0, 0);
-    }
-
-    public RenderData getRenderData() {
-        ArrayList<RenderEntity> entities = new ArrayList<>();
-
-        for (Enemy enemy : tileMap.getEnemies()) {
-            entities.add(new RenderEntity(enemy.getX(), enemy.getY(), RenderType.MONSTER));
-        }
-
-        for (Tower tower : tileMap.getTowers()) {
-            entities.add(new RenderEntity(tower.getColumn(), tower.getRow(), RenderType.SHOOTINGTOWER));
-            if (tower.hasProjectile()) {
-                for (Projectile proj : tower.getProjectiles()) {
-                    entities.add(new RenderEntity(proj.getColumn(), proj.getRow(), RenderType.PROJECTILE));
-                }
-            }
-        }
-
-        return new RenderData(entities);
+        this.shop = shop;
     }
 
     /**
      *
-     * @param screenX
-     * @param screenY
-     * @param pointer
-     * @param button
-     * @returns true if left click has been pressed, otherwise false
+     - @param screenX
+     - @param screenY
+     - @param pointer
+     - @param button
+     - @returns true if left click has been pressed, otherwise false
      */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
@@ -67,19 +50,33 @@ public class TileMapController extends InputAdapter {
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
 
-            if (mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
+            if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
-                int mouseIntX = flooredCoordinates[0];
-                int mouseIntY = flooredCoordinates[1];
+                clickedTileX = flooredCoordinates[0];
+                clickedTileY = flooredCoordinates[1];
 
-                // Gör genom att först kolla om ett turret går att sätta ner, sedan dra pengarna istället
-                if (player.getResources() >= shootingTower.getCost()){
-                    if (tileMap.placeTower(mouseIntX, mouseIntY, TowerFactory.CreateTower(TowerType.ShootingTower, mouseIntX, mouseIntY))) {
-                        player.removeResources(shootingTower.getCost());
-                    }
+                shop.openShop(clickedTileX, clickedTileY);
+
+            }
+            else if(shop.isShopOpen() && mouseX > shop.getShopColumn() && mouseY < shop.getShopRow()+1 && mouseY > shop.getShopRow() && mouseX < shop.getShopColumn()+shop.getAvailableTowers().size()){
+                Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
+                int mouseIntX = flooredCoordinates[0];
+
+                TowerType clickedTower = shop.getAvailableTowers().get(mouseIntX - shop.getShopColumn());
+                if (shop.buyTower(clickedTower)){
+                    tileMap.placeTower(
+                        clickedTileX,
+                        clickedTileY,
+                        TowerFactory.CreateTower(clickedTower, clickedTileX, clickedTileY)
+                    );
+                    shop.closeShop();
                 }
             }
+            else{
+                shop.closeShop();
+            }
+
             return true;
         }
         return false;
