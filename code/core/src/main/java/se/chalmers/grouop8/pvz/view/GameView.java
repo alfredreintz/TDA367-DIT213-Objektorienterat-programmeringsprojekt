@@ -31,19 +31,24 @@ public class GameView {
 
     private FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("Roboto-Regular.ttf"));
     private FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-    private BitmapFont hudFont;
+    private BitmapFont resourcesFont;
+    private BitmapFont towerResourcesxFont;
 
     private final ShopView shopView;
 
     public GameView(Viewport viewport, int Cols, int Rows, Shop shop) {
-        parameter.size = 120;
-        hudFont = generator.generateFont(parameter);
-        hudFont.setUseIntegerPositions(false);
+        parameter.size = 20;
+        resourcesFont = generator.generateFont(parameter);
+        resourcesFont.setUseIntegerPositions(false);
         // hudFont = new BitmapFont();
-        hudFont.getData().setScale(1f / 100f);
+        resourcesFont.getData().setScale(1f / 100f);
+        parameter.size = 15;
+        towerResourcesxFont = generator.generateFont(parameter);
+        towerResourcesxFont.setUseIntegerPositions(false);
+        towerResourcesxFont.getData().setScale(1f / 100f);
         generator.dispose();
 
-        shopView = new ShopView(shapeRenderer, batch, hudFont, viewport, shop);
+        shopView = new ShopView(shapeRenderer, batch, resourcesFont, towerResourcesxFont, viewport, shop);
 
         this.viewport = viewport;
         this.shop = shop;
