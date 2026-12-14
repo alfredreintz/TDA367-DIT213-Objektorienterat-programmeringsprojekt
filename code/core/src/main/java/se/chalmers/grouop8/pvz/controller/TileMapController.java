@@ -5,11 +5,10 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
-import se.chalmers.grouop8.pvz.model.Bank;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.monsters.Enemy;
-import se.chalmers.grouop8.pvz.model.plants.*;
+import se.chalmers.grouop8.pvz.model.plants.TowerType;
+import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
 
 import java.util.ArrayList;
 
@@ -22,7 +21,6 @@ public class TileMapController extends InputAdapter {
 
     private TileMap tileMap;
     private Shop shop;
-    private ShootingTower shootingTower;
     private int clickedTileX;
     private int clickedTileY;
 

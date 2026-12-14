@@ -2,14 +2,13 @@ package se.chalmers.grouop8.pvz.model.TileMap;
 
 import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
 import se.chalmers.grouop8.pvz.model.TowerDeathListener;
-import se.chalmers.grouop8.pvz.model.TowerHandler;
+import se.chalmers.grouop8.pvz.model.CollisionHandler;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
 import se.chalmers.grouop8.pvz.model.plants.Projectile;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import static com.badlogic.gdx.math.MathUtils.floor;
 
@@ -19,7 +18,7 @@ public class TileMap implements TowerDeathListener {
     private int rows;
     private int columns;
 
-    private final TowerHandler towerHandler = new TowerHandler();
+    private final CollisionHandler collisionHandler = new CollisionHandler();
     private final TowerRenderMapper towerMapper = new TowerRenderMapper();
     private final EnemyRenderMapper enemyMapper = new EnemyRenderMapper();
     private final ProjectileRenderMapper projMapper = new ProjectileRenderMapper();
@@ -131,7 +130,7 @@ public class TileMap implements TowerDeathListener {
             }
         }
 
-        towerHandler.update(delta, towerList, EnemyFactory.getSpawnedEnemies());
+        collisionHandler.update(delta, towerList, EnemyFactory.getSpawnedEnemies());
     }
 
     /**

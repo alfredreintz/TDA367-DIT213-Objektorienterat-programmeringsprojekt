@@ -1,29 +1,7 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
-public class CannonTower extends Tower {
-    private final float shootCooldown = 2.5f;
-    private float shootTimer = 2f;
-
-    private TowerType towerType;
-
+public class CannonTower extends ShootingTower {
     public CannonTower(float column, float row, int health) {
-        super(column, row, health);
-        towerType = TowerType.ShootingTower;
+        super(column, row, health, 2.5f, ProjectileType.Cannonball);
     }
-
-    /**
-     * Function runs every game tick and counts down a timer until its possible to create a bullet.
-     * @param delta update time
-     */
-    @Override
-    public void update(float delta) {
-        shootTimer += delta;
-        if (shootTimer >= shootCooldown) {
-            shootTimer -= shootCooldown;
-            Projectile newBullet = ProjectileFactory.createProjectile(ProjectileType.Cannonball, getColumn(), getRow());
-            addProjectile(newBullet);
-        }
-    }
-
-    public TowerType getType() { return towerType;}
 }
