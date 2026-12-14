@@ -9,11 +9,9 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.Shop;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
 
 import java.util.ArrayList;
-import java.util.Map;
 
 /**
  * Visual representation of the {@link se.chalmers.grouop8.pvz.model.Shop}
@@ -38,6 +36,8 @@ public class ShopView {
 //    private float height;
     private Viewport viewport;
     private Shop shop;
+    private Texture selectedSquareTexture;
+    private Sprite selectedSquareSprite;
 
     public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont resourcesFont, BitmapFont towerResourcesFont, Viewport viewport, Shop shop) {
         this.shapeRenderer = shapeRenderer;
@@ -49,6 +49,9 @@ public class ShopView {
 
 
         // This is not dynamic atm, trying to find an abstracted way of adding textures for towers related to tower objects
+        this.selectedSquareTexture = new Texture("selected_square.png");
+        this.selectedSquareSprite = new Sprite(selectedSquareTexture);
+        selectedSquareSprite.setSize(1, 1);
         this.shopResourcesTexture = new Texture("resources_box.png");
         this.shopResourcesSprite = new Sprite(shopResourcesTexture);
         this.shopBoxTexture = new Texture("shop_box.png");
@@ -76,24 +79,33 @@ public class ShopView {
      * Draws the visual objects that the shop consists of
      */
     void render(ArrayList textures) {
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-        shapeRenderer.setColor(Color.WHITE);
-        shapeRenderer.rect(shop.getShopColumn()- 1, shop.getShopRow() - 1, 1, 1);
-        shapeRenderer.end();
-//
         batch.begin();
         batch.setProjectionMatrix(viewport.getCamera().combined);
+//
         if (shop.isShopOpen()) {
+
+            selectedSquareSprite.setX(shop.getShopColumn() - 1);
+            selectedSquareSprite.setY(shop.getShopRow() - 1);
+            selectedSquareSprite.draw(batch);
+
             shopResourcesSprite.setX(shop.getShopColumn() - 1);
             shopResourcesSprite.setY(shop.getShopRow());
             shopResourcesSprite.draw(batch);
-            resourcesFont.draw(batch, "" + shop.getResourceAmount(), shop.getShopColumn() - 0.5f, shop.getShopRow() + 0.57f);
+            int avaliableResources = shop.getResourceAmount();
+            resourcesFont.draw(batch, "" + avaliableResources, shop.getShopColumn() - 0.5f, shop.getShopRow() + 0.57f);
             for (int i = 0; i < shopTowersSprites.size; i++) {
                 shopBoxSprites.get(i).setX(shop.getShopColumn() + i);
                 shopBoxSprites.get(i).setY(shop.getShopRow());
                 shopBoxSprites.get(i).draw(batch);
 
-                towerResourcesFont.draw(batch, "" + shop.getAvailableTowers().get(i).getCost(), shop.getShopColumn() + 0.1f + i, shop.getShopRow() + 0.2f);
+                int towerCost = shop.getAvailableTowers().get(i).getCost();
+                if (towerCost > avaliableResources) {
+                    towerResourcesFont.setColor(Color.RED);
+                } else {
+                    towerResourcesFont.setColor(Color.WHITE);
+                }
+                towerResourcesFont.draw(batch, "" + towerCost, shop.getShopColumn() + 0.1f + i, shop.getShopRow() + 0.2f);
+
 
                 shopTowersSprites.get(i).setX(shop.getShopColumn() + i + 0.25f);
                 shopTowersSprites.get(i).setY(shop.getShopRow() +0.1f);

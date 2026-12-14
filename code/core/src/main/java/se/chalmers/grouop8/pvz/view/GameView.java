@@ -70,7 +70,6 @@ public class GameView {
 
         tileView.render();
         batch.setProjectionMatrix(matrix.cpy().scale(0.2f, 0.2f, 1));
-        shopView.render(TowerRenderMapper.textures);
 
         batch.setProjectionMatrix(viewport.getCamera().combined);
         for (RenderEntity entity : renderData.getEntities()) {
@@ -88,5 +87,7 @@ public class GameView {
                     break;
             }
         }
+
+        shopView.render(TowerRenderMapper.textures);
     }
 }
