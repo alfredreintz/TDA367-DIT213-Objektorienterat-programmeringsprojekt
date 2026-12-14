@@ -3,15 +3,12 @@ package se.chalmers.grouop8.pvz.view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-import se.chalmers.grouop8.pvz.controller.RenderEntity;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
 // Enemy rendering, works by reading of an enemy storage in EnemyFactory and rendering all enemies inside it
 public class EnemyView {
     SpriteBatch batch;
     Texture idle1;
-    Texture idle2;
-    Texture[] frames;
 
     private float maxWidth = 0.7f;
     private float maxHeight = 0.7f;
@@ -25,27 +22,34 @@ public class EnemyView {
 
     public EnemyView(SpriteBatch batch){
         this.batch = batch;
-        idle1 = new Texture("slime_idle1.png");
-        idle2 = new Texture("slime_idle2.png");
+        idle1 = new Texture("enemies/slime_idle1.png");
 
         scale = Math.min(maxWidth / idle1.getWidth(), maxHeight / idle1.getHeight());
         width = idle1.getWidth() * scale;
         height = idle1.getHeight() * scale;
-
-        frames = new Texture[] {idle1, idle2};
     }
 
+    /**
+     * Renders the enemy from the entity containing the information from the model of where it should be drawn
+     * It also changes the Texture every set cooldown to create an animation.
+     * @param entity the RenderEntity
+     */
     public void render(RenderEntity entity) {
         float delta = Gdx.graphics.getDeltaTime();
         animationTimer += delta;
         if (animationTimer >= animationCD) {
             animationTimer -= animationCD;
-            currentFrame = (currentFrame + 1) % frames.length;
+            currentFrame = (currentFrame + 1) % entity.getRender().length;
         }
 
         batch.begin();
 
-        batch.draw(frames[currentFrame], entity.getColumn() , entity.getRow() + 0.15f, width, height);
+        batch.draw(
+            new Texture("enemies/" + entity.getRender()[currentFrame] + ".png"),
+            entity.getColumn(),
+            entity.getRow() + 0.15f,
+            width,
+            height);
 
         batch.end();
     }

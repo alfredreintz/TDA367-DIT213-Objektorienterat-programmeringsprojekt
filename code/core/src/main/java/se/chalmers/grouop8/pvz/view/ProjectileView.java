@@ -1,10 +1,8 @@
 package se.chalmers.grouop8.pvz.view;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import se.chalmers.grouop8.pvz.controller.RenderEntity;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
 public class ProjectileView {
     SpriteBatch batch;
@@ -18,17 +16,22 @@ public class ProjectileView {
 
     public ProjectileView(SpriteBatch batch){
         this.batch = batch;
-        arrow = new Texture("spr_tower_crossbow_projectile.png");
+        arrow = new Texture("projectiles/spr_tower_crossbow_projectile.png");
 
         scale = Math.min(maxWidth / arrow.getWidth(), maxHeight / arrow.getHeight());
         width = arrow.getWidth() * scale;
         height = arrow.getHeight() * scale;
     }
 
+    /**
+     * Renders the projectile from the entity containing the information from the model of where it should be drawn
+     * @param entity the RenderEntity
+     */
     public void render(RenderEntity entity) {
         batch.begin();
 
-        batch.draw(arrow,
+        batch.draw(
+            new Texture("projectiles/spr_" + entity.getRender()[0] + ".png"),
             entity.getColumn() + 0.35f,
             entity.getRow() + 0.6f,
             width / 2f,

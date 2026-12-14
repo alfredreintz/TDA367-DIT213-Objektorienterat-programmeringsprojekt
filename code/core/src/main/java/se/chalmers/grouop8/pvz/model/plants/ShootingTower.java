@@ -4,18 +4,17 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class ShootingTower extends Tower {
-    private final float shootCooldown = 1.5f;
+    private final float shootCooldown;
     private float shootTimer = 0f;
 
-    private final int cost = 75;
+    private final TowerType towerType;
+    private final ProjectileType projectileType;
 
-    private TowerType towerType;
-    private ProjectileFactory projectileFactory;
-
-    public ShootingTower(float column, float row, int health) {
+    public ShootingTower(float column, float row, int health, float shootCooldown, ProjectileType proj) {
         super(column, row, health);
         towerType = TowerType.ShootingTower;
-        projectileFactory = new ProjectileFactory();
+        this.shootCooldown = shootCooldown;
+        projectileType = proj;
     }
 
     /**
@@ -27,14 +26,11 @@ public class ShootingTower extends Tower {
         shootTimer += delta;
         if (shootTimer >= shootCooldown) {
             shootTimer -= shootCooldown;
-            Projectile newBullet = projectileFactory.createProjectile(ProjectileType.Bullet, getColumn(), getRow());
-            addProjectile(newBullet);
+            Projectile newProj = ProjectileFactory.createProjectile(projectileType, getColumn(), getRow());
+            addProjectile(newProj);
         }
     }
 
-    public int getCost() {
-        return cost;
-    }
 
     public TowerType getType() { return towerType;}
 }
