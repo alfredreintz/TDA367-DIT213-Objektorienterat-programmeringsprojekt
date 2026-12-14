@@ -11,7 +11,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 
 public class LoseMenuView extends ScreenAdapter {
-	private FitViewport viewport;
+	// private FitViewport viewport;
   	private SpriteBatch batch;
     private BitmapFont font;
 	 
@@ -24,11 +24,12 @@ public class LoseMenuView extends ScreenAdapter {
 	// }
 
     public LoseMenuView(){
-	    viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+	    // viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         batch = new SpriteBatch();    
         font = new BitmapFont();
 	    font.setColor(Color.RED);
     }
+    // TODO: double check the draw methods
 
     public void render(float delta) {
         ScreenUtils.clear(0, 0, 0,0);

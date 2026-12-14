@@ -61,7 +61,8 @@ public class TileMapController extends InputAdapter {
 
     @Override
     public boolean keyDown (int keycode) {
-		if (keycode == Input.Keys.SPACE) switch (GameState.getGameState()) {
+        // For the main- and lose menus, asks for space to progress state
+        if (keycode == Input.Keys.SPACE) switch (GameState.getGameState()) {
             case GAME:
                 return false;
             case MAINMENU:
@@ -84,6 +85,8 @@ public class TileMapController extends InputAdapter {
      */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        // Put in a gamestate check for the purpose of not allowing one to place towers in the main and lose menus
+        // Alternative is to create a new inputadapter and use that instead depeding on the game state, ran into some issues trying that out however so this is the easier and quicker fix
         if (button == Input.Buttons.LEFT && GameState.getGameState() == MenuStates.GAME) {
             mouseVec.set(screenX, screenY);
             viewport.unproject(mouseVec);
