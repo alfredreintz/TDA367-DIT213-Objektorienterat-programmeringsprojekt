@@ -18,8 +18,8 @@ public class TowerFactory {
      */
     public static Tower CreateTower(TowerType type, float column, float row) {
         switch (type) {
-            case ShootingTower:
-                return new ShootingTower(column, row, standardHealth);
+            case CrossbowTower:
+                return new CrossbowTower(column, row, standardHealth);
             case CannonTower:
                 return new CannonTower(column, row, standardHealth);
             case ProductionTower:

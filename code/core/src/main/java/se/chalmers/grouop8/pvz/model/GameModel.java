@@ -22,7 +22,7 @@ public class GameModel {
 
     public GameModel(int columns, int rows) {
         towers = new ArrayList<>();
-        towers.add(TowerType.ShootingTower);
+        towers.add(TowerType.CrossbowTower);
         towers.add(TowerType.ProductionTower);
         shop = new Shop(towers, new Bank(100));
         tileMap = new TileMap(columns, rows);

@@ -1,9 +1,6 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
-import se.chalmers.grouop8.pvz.model.plants.CannonTower;
-import se.chalmers.grouop8.pvz.model.plants.ProductionTower;
-import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.plants.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -17,7 +14,7 @@ public class TowerRenderMapper {
     public TowerRenderMapper() {
         Map<Class<? extends Tower>, String[]> map = new HashMap<>();
 
-        map.put(ShootingTower.class, new String[]{"tower_crossbow"});
+        map.put(CrossbowTower.class, new String[]{"tower_crossbow"});
         map.put(ProductionTower.class, new String[]{"tower_guild"});
         map.put(CannonTower.class, new String[]{"tower_cannon"});
 

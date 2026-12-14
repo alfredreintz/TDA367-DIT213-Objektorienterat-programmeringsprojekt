@@ -8,7 +8,7 @@ import se.chalmers.grouop8.pvz.model.plants.TowerType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TowerHandler {
+public class CollisionHandler {
     /**
      * Handles update logic with collisions
      * Checks if ShootingTowers are allowed to shoot towards monsters and updates projectiles if there are any.
