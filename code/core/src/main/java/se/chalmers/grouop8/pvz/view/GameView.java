@@ -53,7 +53,7 @@ public class GameView {
 
         this.viewport = viewport;
         this.shop = shop;
-        this.tileView = new TileView(shapeRenderer, Cols, Rows);
+        this.tileView = new TileView(batch, viewport, Cols, Rows);
         this.enemyView = new EnemyView(batch);
         this.towerView = new TowerView(batch);
         this.projectileView = new ProjectileView(batch);

@@ -20,8 +20,8 @@ public class Main extends ApplicationAdapter {
     @Override
     public void create() {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS, model.getShop());
+        model = new GameModel(ModelConfig.FIELD_WIDTH_COLUMNS, ModelConfig.FIELD_HEIGHT_COLUMNS);
+        gameView = new GameView(viewport, ModelConfig.FIELD_WIDTH_COLUMNS, ModelConfig.FIELD_HEIGHT_COLUMNS, model.getShop());
         gameController = new GameController(viewport, GameModel.getTileMap(), model.getShop());
     }
 

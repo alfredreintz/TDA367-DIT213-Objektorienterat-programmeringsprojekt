@@ -48,7 +48,7 @@ public class TileMapController extends InputAdapter {
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
 
-            if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
+            if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.FIELD_WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
                 clickedTileX = flooredCoordinates[0];

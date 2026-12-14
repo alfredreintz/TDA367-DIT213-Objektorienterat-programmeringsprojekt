@@ -1,38 +1,35 @@
 package se.chalmers.grouop8.pvz.view;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import org.w3c.dom.Text;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 
 public class TileView {
-    ShapeRenderer shapeRenderer;
+    SpriteBatch batch;
+
 
     private int numCols;
     private int numRows;
+    private Texture backgroundTexture;
+    private Viewport viewport;
 
-    public TileView(ShapeRenderer shapeRenderer, int numCols, int numRows) {
-        this.shapeRenderer = shapeRenderer;
+    public TileView(SpriteBatch batch, Viewport viewport, int numCols, int numRows) {
+        this.batch = batch;
+        this.viewport = viewport;
         this.numCols = numCols;
         this.numRows = numRows;
+
+        this.backgroundTexture = new Texture("background.png");
     }
 
     public void render() {
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-
-        for (int i = 0; i < numCols; i++) {
-            for (int j = 0; j < numRows - 1; j++) {
-                if ((i + j) % 2 == 0) {
-                    shapeRenderer.setColor(Color.GREEN);
-                } else {
-                    shapeRenderer.setColor(Color.LIME);
-                }
-                shapeRenderer.rect(i, j, 1, 1);
-            }
-        }
-        shapeRenderer.setColor(Color.SKY);
-        for (int i = 0; i < numCols; i++) {
-            shapeRenderer.rect(i, numRows - 1, 1, 1);
-        }
-        shapeRenderer.end();
+        batch.begin();
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+        batch.draw(backgroundTexture, 0, 0, 16, 8);
+        batch.end();
     }
 }
