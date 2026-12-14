@@ -1,7 +1,5 @@
 package se.chalmers.grouop8.pvz.controller;
 
-import java.util.ArrayList;
-
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
@@ -12,13 +10,6 @@ import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.monsters.Enemy;
-import se.chalmers.grouop8.pvz.model.plants.Projectile;
-import se.chalmers.grouop8.pvz.model.plants.ShootingTower;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
-import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
-
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
 
@@ -27,7 +18,6 @@ import java.util.ArrayList;
 public class TileMapController extends InputAdapter {
     private final Viewport viewport;
     private final Vector2 mouseVec;
-    MenuStates state;
 
     private float mouseX;
     private float mouseY;
@@ -41,27 +31,7 @@ public class TileMapController extends InputAdapter {
         this.viewport = viewport;
         this.mouseVec = new Vector2();
         this.tileMap = tileMap;
-        this.player = player;
-        this.shootingTower = new ShootingTower(0,0, 0);
-    }
-
-    public RenderData getRenderData() {
-        ArrayList<RenderEntity> entities = new ArrayList<>();
-
-        for (Enemy enemy : tileMap.getEnemies()) {
-            entities.add(new RenderEntity(enemy.getX(), enemy.getY(), RenderType.MONSTER));
-        }
-
-        for (Tower tower : tileMap.getTowers()) {
-            entities.add(new RenderEntity(tower.getColumn(), tower.getRow(), RenderType.SHOOTINGTOWER));
-            if (tower.hasProjectile()) {
-                for (Projectile proj : tower.getProjectiles()) {
-                    entities.add(new RenderEntity(proj.getColumn(), proj.getRow(), RenderType.PROJECTILE));
-                }
-            }
-        }
-
-        return new RenderData(entities);
+        this.shop = shop;
     }
 
     @Override
@@ -78,8 +48,6 @@ public class TileMapController extends InputAdapter {
                 return true;
         }
         return false;
-	}
-        this.shop = shop;
     }
 
     /**
