@@ -3,8 +3,12 @@ package se.chalmers.grouop8.pvz;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import se.chalmers.grouop8.pvz.controller.GameController;
 import se.chalmers.grouop8.pvz.model.GameModel;
+import se.chalmers.grouop8.pvz.model.GameState;
+import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.view.GameView;
+import se.chalmers.grouop8.pvz.view.menus.LoseMenuView;
+import se.chalmers.grouop8.pvz.view.menus.MainMenuView;
 import se.chalmers.grouop8.pvz.model.monsters.*;
 
 import com.badlogic.gdx.ApplicationAdapter;
@@ -16,6 +20,8 @@ public class Main extends ApplicationAdapter {
     FitViewport viewport;
     GameModel model;
     GameController gameController;
+    MainMenuView mainMenuView;
+    LoseMenuView loseMenuView;
 
     @Override
     public void create() {
@@ -23,14 +29,31 @@ public class Main extends ApplicationAdapter {
         model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS, model.getShop());
         gameController = new GameController(viewport, GameModel.getTileMap(), model.getShop());
+        mainMenuView = new MainMenuView();
+        loseMenuView = new LoseMenuView();
     }
 
     @Override
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
-        gameView.render(GameModel.getTileMap().createRenderData());
-        model.update();
+
+        MenuStates gameState = GameState.getGameState();
+        if (null != gameState) switch (gameState) {
+            case GAME:
+                gameView.render(GameModel.getTileMap().createRenderData());
+                model.update();
+                break;
+            case MAINMENU:
+                mainMenuView.render(model.getDelta());
+                break;
+            case LOSEMENU:
+                loseMenuView.render(model.getDelta());
+                break;
+            default:
+                break;
+        }
+
     }
 
     @Override

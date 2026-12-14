@@ -4,6 +4,9 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
+
+import se.chalmers.grouop8.pvz.model.GameState;
+import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
@@ -31,6 +34,22 @@ public class TileMapController extends InputAdapter {
         this.shop = shop;
     }
 
+    @Override
+    public boolean keyDown (int keycode) {
+        // For the main- and lose menus, asks for space to progress state
+        if (keycode == Input.Keys.SPACE) switch (GameState.getGameState()) {
+            case GAME:
+                return false;
+            case MAINMENU:
+                GameState.setGameState(MenuStates.GAME);
+                return true;
+            case LOSEMENU:
+                GameState.setGameState(MenuStates.MAINMENU);
+                return true;
+        }
+        return false;
+    }
+
     /**
      *
      - @param screenX
@@ -41,7 +60,9 @@ public class TileMapController extends InputAdapter {
      */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
-        if (button == Input.Buttons.LEFT){
+        // Put in a gamestate check for the purpose of not allowing one to place towers in the main and lose menus
+        // Alternative is to create a new inputadapter and use that instead depeding on the game state, ran into some issues trying that out however so this is the easier and quicker fix
+        if (button == Input.Buttons.LEFT && GameState.getGameState() == MenuStates.GAME) {
             mouseVec.set(screenX, screenY);
             viewport.unproject(mouseVec);
 

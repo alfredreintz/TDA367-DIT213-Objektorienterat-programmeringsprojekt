@@ -1,8 +1,9 @@
 package se.chalmers.grouop8.pvz.model.monsters;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 
+import se.chalmers.grouop8.pvz.model.GameState;
+import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
 /**
@@ -53,9 +54,7 @@ public class BasicSlime extends Enemy {
         colRect.setX(newXPos);
         // Lose state, does not include any kind of "you lost"-screen or the like
         if (newXPos <= -1) {
-            System.out.println("YOU LOST");
-            Gdx.app.exit();
-            System.exit(0);
+            GameState.setGameState(MenuStates.LOSEMENU);
         }
     }
 
