@@ -54,6 +54,11 @@ public class Shop {
         this.shopRow = 0;
     }
 
+    public void addResources(int amount){
+        bank.addResources(amount);
+        System.out.println("Resources have been added and are now " + getResourceAmount());
+    }
+
     /**
      * Returns whether the shop is currently open.
      *
