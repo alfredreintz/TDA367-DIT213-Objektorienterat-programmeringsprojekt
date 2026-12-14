@@ -51,12 +51,14 @@ public class TileMapController extends InputAdapter {
     }
 
     /**
+     * Handles mouse button presses on the board. Left-clicking opens the shop or buys and
+     * places a selected tower; right-clicking removes a tower and refunds resources.
      *
-     - @param screenX
-     - @param screenY
-     - @param pointer
-     - @param button
-     - @returns true if left click has been pressed, otherwise false
+     * @param screenX the x-coordinate of the click on screen in pixels
+     * @param screenY the y-coordinate of the click on screen in pixels
+     * @param pointer the pointer ID (mainly used for touch input)
+     * @param button  the mouse button that was pressed (e.g., left or right)
+     * @return {@code true} if a left click was handled, {@code false} otherwise
      */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
@@ -97,6 +99,21 @@ public class TileMapController extends InputAdapter {
             }
 
             return true;
+        // Deleting towers with right click
+        } else if (button == Input.Buttons.RIGHT) {
+            mouseVec.set(screenX, screenY);
+            viewport.unproject(mouseVec);
+
+            mouseX = mouseVec.x;
+            mouseY = mouseVec.y;
+
+            Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
+            int mouseIntX = flooredCoordinates[0];
+            int mouseIntY = flooredCoordinates[1];
+
+            if (tileMap.removeTower(mouseIntX, mouseIntY)) {
+                shop.addResources(25);
+            }
         }
         return false;
     }

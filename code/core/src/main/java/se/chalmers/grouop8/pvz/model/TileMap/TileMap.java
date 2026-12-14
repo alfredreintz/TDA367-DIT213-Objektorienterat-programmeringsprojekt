@@ -86,9 +86,15 @@ public class TileMap implements TowerDeathListener {
      *
      * @param x the first index for the tile matrix
      * @param y the second index for the tile matris
+     * @return true if a tower on a occupied square was removed
      */
-    public void removeTower(int x, int y) {
+    public boolean removeTower(int x, int y) {
+        boolean occupied = false;
+        if(tiles[x][y] != null){
+            occupied = true;
+        }
         tiles[x][y] = null;
+        return occupied;
     }
 
     /**
