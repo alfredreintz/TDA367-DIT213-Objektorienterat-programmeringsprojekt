@@ -3,13 +3,14 @@ package se.chalmers.grouop8.pvz.model;
 import com.badlogic.gdx.Gdx;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
+import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
+import java.util.Random;
 
 public class GameModel {
     private ArrayList<TowerType> towers;
@@ -19,11 +20,11 @@ public class GameModel {
     float spawnTimerCount = 10f;
     static final float spawnTimerThreshold = 15f;
 
-    
+
     public GameModel(int columns, int rows) {
         towers = new ArrayList<>();
         towers.add(TowerType.CrossbowTower);
-        towers.add(TowerType.ProductionTower);
+        towers.add(TowerType.CannonTower);
         shop = new Shop(towers, new Bank(100));
         tileMap = new TileMap(columns, rows);
         enemyFact = new EnemyFactory();
@@ -33,7 +34,7 @@ public class GameModel {
 
     public static TileMap getTileMap() {
         return tileMap;
-    } 
+    }
 
     public Shop getShop(){
         return shop;
@@ -52,7 +53,8 @@ public class GameModel {
         tileMap.update(delta);
         spawnTimerCount += delta;
         if (spawnTimerCount >= spawnTimerThreshold) {
-            enemyFact.createEnemy(EnemyType.BASICSLIME);
+            Random random = new Random();
+            enemyFact.createEnemy(EnemyType.values()[random.nextInt(EnemyType.values().length)]);
             spawnTimerCount = 0f;
         }   enemyFact.updateEnemies();
     }

@@ -20,10 +20,10 @@ public class EnemyFactory {
     public static List<Enemy> getSpawnedEnemies() {
         return spawnedEnemies;
     }
-    
+
     /**
     * Method for creating/spawning an enemy
-    * 
+    *
     * @param type Enemy type to spawn, based on the enemies existing in the enum EnemyType
     */
     public Enemy createEnemy(EnemyType type) {
@@ -31,8 +31,16 @@ public class EnemyFactory {
         switch (type) {
             case BASICSLIME:
                 // Spawn a basic slime in a random row (between 0 and the HEIGHT_COLUMNS variable) and in the column outside of the bounds that we see
-                // This is to make the slime walk into the map instead of spawning directly on it 
+                // This is to make the slime walk into the map instead of spawning directly on it
                 enemy = new BasicSlime(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
+                break;
+
+            case FATSLIME:
+                enemy = new FatSlime(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
+                break;
+
+            case FASTSLIME:
+                enemy = new FastSlime(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
                 break;
         }
         spawnedEnemies.add(enemy);
@@ -41,10 +49,10 @@ public class EnemyFactory {
 
     /**
     * Method for creating/spawning an enemy on a specific tile/coordinate
-    * 
+    *
     * @param type Enemy type to spawn, based on the enemies existing in the enum EnemyType
-    * @param xPos Tile X-coordinate to spawn enemy on 
-    * @param yPos Tile Y-coordinate to spawn enemy on 
+    * @param xPos Tile X-coordinate to spawn enemy on
+    * @param yPos Tile Y-coordinate to spawn enemy on
     */
     public Enemy createEnemy(EnemyType type, float xPos, float yPos) {
         // Overloaded method if one wants to spawn slime at specific location
