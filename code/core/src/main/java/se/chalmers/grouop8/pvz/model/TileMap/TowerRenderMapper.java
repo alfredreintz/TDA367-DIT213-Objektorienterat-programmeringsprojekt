@@ -29,7 +29,6 @@ public class TowerRenderMapper {
         this.texturesMap = map;
     }
 
-
     /**
      * Creates a RenderEntity to parse over to the View
      * @param tower input Tower
