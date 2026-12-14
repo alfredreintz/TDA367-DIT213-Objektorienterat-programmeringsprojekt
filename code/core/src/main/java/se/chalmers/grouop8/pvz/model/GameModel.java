@@ -3,13 +3,13 @@ package se.chalmers.grouop8.pvz.model;
 import com.badlogic.gdx.Gdx;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 
 public class GameModel {
     private ArrayList<TowerType> towers;
@@ -19,7 +19,7 @@ public class GameModel {
     float spawnTimerCount = 10f;
     static final float spawnTimerThreshold = 15f;
 
-
+    
     public GameModel(int columns, int rows) {
         towers = new ArrayList<>();
         towers.add(TowerType.CrossbowTower);
@@ -28,28 +28,32 @@ public class GameModel {
         tileMap = new TileMap(columns, rows);
         enemyFact = new EnemyFactory();
         tileMap.create();
+        GameState.setGameState(MenuStates.MAINMENU);
     }
 
     public static TileMap getTileMap() {
         return tileMap;
-    }
+    } 
 
     public Shop getShop(){
         return shop;
+    }
+
+    public float getDelta() {
+        return Gdx.graphics.getDeltaTime();
     }
 
     /**
      * Updates every game tick and creates + updates all enemies.
      */
     public void update() {
-        float delta = Gdx.graphics.getDeltaTime();
+        float delta = getDelta();
         shop.update(delta);
         tileMap.update(delta);
         spawnTimerCount += delta;
         if (spawnTimerCount >= spawnTimerThreshold) {
             enemyFact.createEnemy(EnemyType.BASICSLIME);
             spawnTimerCount = 0f;
-        }
-        enemyFact.updateEnemies();
+        }   enemyFact.updateEnemies();
     }
 }

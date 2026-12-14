@@ -4,16 +4,17 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.Viewport;
+
+import se.chalmers.grouop8.pvz.model.GameState;
+import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
 
-/**
- * Handles mouse input on the tile map, including opening the shop,
- * placing towers, and removing existing towers.
- */
+import java.util.ArrayList;
+
 public class TileMapController extends InputAdapter {
     private final Viewport viewport;
     private final Vector2 mouseVec;
@@ -26,18 +27,27 @@ public class TileMapController extends InputAdapter {
     private int clickedTileX;
     private int clickedTileY;
 
-    /**
-     * Creates a new controller for the tile map.
-     *
-     * @param viewport the viewport used to unproject screen coordinates into world coordinates
-     * @param tileMap  the tile map where towers are placed and removed
-     * @param shop     the shop that manages tower purchases and player resources
-     */
-    public TileMapController(Viewport viewport, TileMap tileMap, Shop shop) {
+    public TileMapController(Viewport viewport, TileMap tileMap, Shop shop){
         this.viewport = viewport;
         this.mouseVec = new Vector2();
         this.tileMap = tileMap;
         this.shop = shop;
+    }
+
+    @Override
+    public boolean keyDown (int keycode) {
+        // For the main- and lose menus, asks for space to progress state
+        if (keycode == Input.Keys.SPACE) switch (GameState.getGameState()) {
+            case GAME:
+                return false;
+            case MAINMENU:
+                GameState.setGameState(MenuStates.GAME);
+                return true;
+            case LOSEMENU:
+                GameState.setGameState(MenuStates.MAINMENU);
+                return true;
+        }
+        return false;
     }
 
     /**
@@ -52,28 +62,30 @@ public class TileMapController extends InputAdapter {
      */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
-        if (button == Input.Buttons.LEFT) {
+        // Put in a gamestate check for the purpose of not allowing one to place towers in the main and lose menus
+        // Alternative is to create a new inputadapter and use that instead depeding on the game state, ran into some issues trying that out however so this is the easier and quicker fix
+        if (button == Input.Buttons.LEFT && GameState.getGameState() == MenuStates.GAME) {
             mouseVec.set(screenX, screenY);
             viewport.unproject(mouseVec);
 
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
-            // Checks for if the shop is closed
-            if (!shop.isShopOpen() && mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT) {
+
+            if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
-                Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
+                Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
                 clickedTileX = flooredCoordinates[0];
                 clickedTileY = flooredCoordinates[1];
 
                 shop.openShop(clickedTileX, clickedTileY);
 
-            // Checks for if the shop is open, and check for mouse clicks within the shop.
-            } else if (shop.isShopOpen() && mouseX > shop.getShopColumn() && mouseY < shop.getShopRow() + 1 && mouseY > shop.getShopRow() && mouseX < shop.getShopColumn() + shop.getAvailableTowers().size()) {
-                Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
+            }
+            else if(shop.isShopOpen() && mouseX > shop.getShopColumn() && mouseY < shop.getShopRow()+1 && mouseY > shop.getShopRow() && mouseX < shop.getShopColumn()+shop.getAvailableTowers().size()){
+                Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
                 int mouseIntX = flooredCoordinates[0];
 
                 TowerType clickedTower = shop.getAvailableTowers().get(mouseIntX - shop.getShopColumn());
-                if (shop.buyTower(clickedTower)) {
+                if (shop.buyTower(clickedTower)){
                     tileMap.placeTower(
                         clickedTileX,
                         clickedTileY,
@@ -81,7 +93,8 @@ public class TileMapController extends InputAdapter {
                     );
                     shop.closeShop();
                 }
-            } else {
+            }
+            else{
                 shop.closeShop();
             }
 
@@ -102,7 +115,6 @@ public class TileMapController extends InputAdapter {
                 shop.addResources(25);
             }
         }
-
         return false;
     }
 }

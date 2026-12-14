@@ -51,6 +51,6 @@ public class EnemyView {
             width,
             height);
 
-        batch.end();;
+        batch.end();
     }
 }
