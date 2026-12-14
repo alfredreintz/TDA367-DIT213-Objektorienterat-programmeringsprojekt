@@ -16,7 +16,6 @@ import se.chalmers.grouop8.pvz.model.plants.Tower;
  */
 public class BasicSlime extends Enemy {
 
-    private static final String name = "Slime";
     // Attributes below are to be improved, works for now but don't like it that much
     final float baseMovementSpeed = 0.2f;
     float attackTimer = 0f;
@@ -34,10 +33,6 @@ public class BasicSlime extends Enemy {
         width = 0.7f;
         colRect = new Rectangle(X, Y, width, height);
         isDead = false;
-    }
-
-    public String getName() {
-        return name;
     }
 
     /**

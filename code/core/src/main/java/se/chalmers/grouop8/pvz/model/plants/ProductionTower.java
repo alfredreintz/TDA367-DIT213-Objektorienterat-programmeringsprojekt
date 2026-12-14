@@ -1,8 +1,6 @@
 package se.chalmers.grouop8.pvz.model.plants;
 
 public class ProductionTower extends Tower {
-    private final int cost = 100;
-
     private final float productionCooldown = 7.5f;
     private float productionTimer = 0f;
 
@@ -10,10 +8,6 @@ public class ProductionTower extends Tower {
 
     public ProductionTower(float column, float row, int health) {
         super(column, row, health);
-    }
-
-    public int getCost() {
-        return cost;
     }
 
     @Override
