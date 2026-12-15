@@ -6,8 +6,8 @@ public enum TowerType {
 
     // Actual Towers
     ProductionTower(50),
-    CannonTower(100),
-    CrossbowTower(75);
+    CrossbowTower(75),
+    CannonTower(100);
 
     private final int cost;
     TowerType(int cost) { this.cost = cost; }

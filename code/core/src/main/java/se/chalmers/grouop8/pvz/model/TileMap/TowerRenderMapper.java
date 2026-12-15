@@ -11,7 +11,7 @@ import java.util.Map;
 public class TowerRenderMapper {
     private final Map<Class<? extends Tower>, String[]> texturesMap;
 
-    public final static ArrayList<String> textures = new ArrayList<>(List.of("tower_crossbow", "tower_cannon"));
+    public final static ArrayList<String> textures = new ArrayList<>(List.of("tower_guild", "tower_crossbow", "tower_cannon"));
 
     /**
      * Creates a Hashmap for all textures
@@ -19,8 +19,8 @@ public class TowerRenderMapper {
     public TowerRenderMapper() {
         Map<Class<? extends Tower>, String[]> map = new HashMap<>();
 
-        map.put(CrossbowTower.class, new String[]{textures.get(0)});   // tower_crossbow
-        map.put(CannonTower.class, new String[]{textures.get(1)});     // tower_cannon
+        map.put(CrossbowTower.class, new String[]{"tower_crossbow"});   // tower_crossbow
+        map.put(CannonTower.class, new String[]{"tower_cannon"});     // tower_cannon
         map.put(ProductionTower.class, new String[]{"tower_guild"});
 
         this.texturesMap = map;
