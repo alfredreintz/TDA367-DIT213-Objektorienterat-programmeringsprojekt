@@ -41,7 +41,6 @@ public class Shop {
         this.shopOpen = false;
         this.shopColumn = 0;
         this.shopRow = 0;
-        this.isRightOriented = true;
     }
 
 
@@ -59,9 +58,6 @@ public class Shop {
         return shopOpen;
     }
 
-    public boolean isRightOriented() {
-        return isRightOriented;
-    }
 
     /**
      * Sets the grid column for the shop position.
