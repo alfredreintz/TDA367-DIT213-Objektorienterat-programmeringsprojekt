@@ -29,6 +29,18 @@ configure(subprojects) {
   java.sourceCompatibility = 8
   java.targetCompatibility = 8
 
+  // ADDED: JUnit 5 for all subprojects
+  dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+  }
+
+  // ADDED: tell Gradle to use JUnit 5
+  tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+  }
+
   // From https://lyze.dev/2021/04/29/libGDX-Internal-Assets-List/
   // The article can be helpful when using assets.txt in your project.
   tasks.register('generateAssetList') {
