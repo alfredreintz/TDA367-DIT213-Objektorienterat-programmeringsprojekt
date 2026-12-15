@@ -1,6 +1,9 @@
 package se.chalmers.grouop8.pvz.model;
 
 
+import se.chalmers.grouop8.pvz.model.events.ResourceProducedEvent;
+import se.chalmers.grouop8.pvz.model.events.ResourceProducedListener;
+
 /**
  * Represents the player in the game.
  *

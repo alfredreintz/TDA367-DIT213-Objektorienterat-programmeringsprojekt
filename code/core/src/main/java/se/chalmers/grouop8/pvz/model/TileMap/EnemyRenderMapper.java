@@ -1,9 +1,9 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
-import se.chalmers.grouop8.pvz.model.monsters.BasicSlime;
-import se.chalmers.grouop8.pvz.model.monsters.Enemy;
-import se.chalmers.grouop8.pvz.model.monsters.FastSlime;
-import se.chalmers.grouop8.pvz.model.monsters.FatSlime;
+import se.chalmers.grouop8.pvz.model.enemies.BasicSlime;
+import se.chalmers.grouop8.pvz.model.enemies.Enemy;
+import se.chalmers.grouop8.pvz.model.enemies.FastSlime;
+import se.chalmers.grouop8.pvz.model.enemies.FatSlime;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -36,6 +36,6 @@ public class EnemyRenderMapper {
             throw new IllegalArgumentException("This texture doesn't exist yet");
         }
 
-        return new RenderEntity(enemy.getX(), enemy.getY(), RenderType.MONSTER, keys);
+        return new RenderEntity(enemy.getX(), enemy.getY(), RenderType.ENEMY, keys);
     }
 }

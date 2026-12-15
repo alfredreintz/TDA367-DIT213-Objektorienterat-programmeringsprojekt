@@ -43,7 +43,7 @@ public class EnemyView {
         }
 
         batch.begin();
-
+        System.out.println(entity.getColumn() + " " + entity.getRow());
         batch.draw(
             new Texture("enemies/" + entity.getRender()[currentFrame] + ".png"),
             entity.getColumn(),

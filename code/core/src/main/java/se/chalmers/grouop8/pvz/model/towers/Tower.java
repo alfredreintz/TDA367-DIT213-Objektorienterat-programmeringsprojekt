@@ -2,8 +2,8 @@ package se.chalmers.grouop8.pvz.model.towers;
 
 import com.badlogic.gdx.math.Rectangle;
 import se.chalmers.grouop8.pvz.model.Positionable;
-import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
-import se.chalmers.grouop8.pvz.model.TowerDeathListener;
+import se.chalmers.grouop8.pvz.model.events.TowerDeathEvent;
+import se.chalmers.grouop8.pvz.model.events.TowerDeathListener;
 
 import java.util.ArrayList;
 

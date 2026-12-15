@@ -1,22 +1,22 @@
-package se.chalmers.grouop8.pvz.model.monsters;
+package se.chalmers.grouop8.pvz.model.enemies;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 
-public class FastSlime extends Enemy{
+public class FatSlime extends Enemy{
     // Attributes below are to be improved, works for now but don't like it that much
-    final float baseMovementSpeed = 0.4f;
+    final float baseMovementSpeed = 0.15f;
     float attackTimer = 0f;
     /**
      * Constructor for a basic slime
      *
      */
-    public FastSlime(float X, float Y) {
+    public FatSlime(float X, float Y) {
         super(X, Y);
-        attackDamage = 20f;
-        health = 40f;
-        movementSpeed = 0.4f;
+        attackDamage = 25f;
+        health = 120f;
+        movementSpeed = 0.15f;
         attackCooldown = 0.7f;
         height = 0.7f;
         width = 0.7f;

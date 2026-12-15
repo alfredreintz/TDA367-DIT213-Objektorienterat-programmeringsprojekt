@@ -1,7 +1,7 @@
 package se.chalmers.grouop8.pvz.model.towers;
 
-import se.chalmers.grouop8.pvz.model.ResourceProducedEvent;
-import se.chalmers.grouop8.pvz.model.ResourceProducedListener;
+import se.chalmers.grouop8.pvz.model.events.ResourceProducedEvent;
+import se.chalmers.grouop8.pvz.model.events.ResourceProducedListener;
 
 public class ProductionTower extends Tower {
     private final float productionCooldown = 7.5f;

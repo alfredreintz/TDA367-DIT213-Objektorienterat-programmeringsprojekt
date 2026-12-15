@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model;
+package se.chalmers.grouop8.pvz.model.events;
 
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 

@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model;
+package se.chalmers.grouop8.pvz.model.events;
 
 public class ResourceProducedEvent {
     private final int amount;

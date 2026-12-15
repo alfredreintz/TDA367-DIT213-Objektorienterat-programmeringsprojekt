@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model.monsters;
+package se.chalmers.grouop8.pvz.model.enemies;
 
 import com.badlogic.gdx.math.Rectangle;
 
