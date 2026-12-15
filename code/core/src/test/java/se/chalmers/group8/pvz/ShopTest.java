@@ -16,9 +16,12 @@ import java.util.ArrayList;
 public class ShopTest {
     Shop shop = new Shop(new ArrayList<>(), new Bank(100));
 
+
     @Test
     void ShopOpen() {
         shop.openShop(0, 0);
         assertTrue(shop.isShopOpen());
     }
+
+
 }
