@@ -17,11 +17,8 @@ public class TileMapController extends InputAdapter {
     private final Viewport viewport;
     private final Vector2 mouseVec;
 
-    private float mouseX;
-    private float mouseY;
-
-    private TileMap tileMap;
-    private Shop shop;
+    private final TileMap tileMap;
+    private final Shop shop;
     private int clickedTileX;
     private int clickedTileY;
 
@@ -56,12 +53,14 @@ public class TileMapController extends InputAdapter {
      * @param screenY the y-coordinate of the click on screen in pixels
      * @param pointer the pointer ID (mainly used for touch input)
      * @param button  the mouse button that was pressed (e.g., left or right)
-     * @return {@code true} if a left click was handled, {@code false} otherwise
+     * @return {@code true} if a left or right click was handled, {@code false} otherwise
      */
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         // Put in a gamestate check for the purpose of not allowing one to place towers in the main and lose menus
         // Alternative is to create a new inputadapter and use that instead depeding on the game state, ran into some issues trying that out however so this is the easier and quicker fix
+        float mouseX;
+        float mouseY;
         if (button == Input.Buttons.LEFT && GameState.getGameState() == MenuStates.GAME) {
             mouseVec.set(screenX, screenY);
             viewport.unproject(mouseVec);
@@ -69,17 +68,19 @@ public class TileMapController extends InputAdapter {
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
 
+            // Checks for opening the shop
             if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
-                Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
+                Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
                 clickedTileX = flooredCoordinates[0];
                 clickedTileY = flooredCoordinates[1];
 
                 shop.openShop(clickedTileX, clickedTileY);
 
             }
+            // Checks for clicks within the shop when the shop is open
             else if(shop.isShopOpen() && mouseX > shop.getShopColumn() && mouseY < shop.getShopRow()+1 && mouseY > shop.getShopRow() && mouseX < shop.getShopColumn()+shop.getAvailableTowers().size()){
-                Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
+                Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
                 int mouseIntX = flooredCoordinates[0];
 
                 TowerType clickedTower = shop.getAvailableTowers().get(mouseIntX - shop.getShopColumn());
@@ -99,19 +100,24 @@ public class TileMapController extends InputAdapter {
             return true;
         // Deleting towers with right click
         } else if (button == Input.Buttons.RIGHT) {
+
             mouseVec.set(screenX, screenY);
             viewport.unproject(mouseVec);
 
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
+            if (mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
+                Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
+                int mouseIntX = flooredCoordinates[0];
+                int mouseIntY = flooredCoordinates[1];
 
-            Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
-            int mouseIntX = flooredCoordinates[0];
-            int mouseIntY = flooredCoordinates[1];
-
-            if (tileMap.removeTower(mouseIntX, mouseIntY)) {
-                shop.addResources(25);
+                if (tileMap.removeTower(mouseIntX, mouseIntY)) {
+                    shop.addResources(25);
+                }
+                return true;
             }
+
+
         }
         return false;
     }

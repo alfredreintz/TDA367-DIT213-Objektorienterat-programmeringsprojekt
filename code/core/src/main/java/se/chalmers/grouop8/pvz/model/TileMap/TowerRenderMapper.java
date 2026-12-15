@@ -28,7 +28,7 @@ public class TowerRenderMapper {
 
     /**
      * Creates an entity for packing into a framework to send over to the View for processing and drawing.
-     * @param tower The class which continas information
+     * @param tower The class which contains information
      * @return The finished Entity
      */
     public RenderEntity createEntity(Tower tower) {
