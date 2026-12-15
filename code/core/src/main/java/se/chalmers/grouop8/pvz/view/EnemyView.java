@@ -7,8 +7,8 @@ import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
 // Enemy rendering, works by reading of an enemy storage in EnemyFactory and rendering all enemies inside it
 public class EnemyView {
-    SpriteBatch batch;
-    Texture idle1;
+    private final SpriteBatch batch;
+    private final Texture idle1;
 
     private float maxWidth = 0.7f;
     private float maxHeight = 0.7f;

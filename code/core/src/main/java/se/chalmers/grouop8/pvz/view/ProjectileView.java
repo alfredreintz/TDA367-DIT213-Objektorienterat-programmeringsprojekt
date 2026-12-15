@@ -5,8 +5,9 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
 public class ProjectileView {
-    SpriteBatch batch;
+    private final SpriteBatch batch;
 
+    private final static float ENEMY_WIDTH = 0.35f;
     private final float maxWidth = 0.2f;
     private final float maxHeight = 0.2f;
     private float scale;
