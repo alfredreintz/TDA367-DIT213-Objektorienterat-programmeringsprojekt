@@ -69,6 +69,7 @@ public class TileMapController extends InputAdapter {
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
 
+            // Checks for opening the shop
             if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
@@ -78,6 +79,7 @@ public class TileMapController extends InputAdapter {
                 shop.openShop(clickedTileX, clickedTileY);
 
             }
+            // Checks for clicks within the shop when the shop is open
             else if(shop.isShopOpen() && mouseX > shop.getShopColumn() && mouseY < shop.getShopRow()+1 && mouseY > shop.getShopRow() && mouseX < shop.getShopColumn()+shop.getAvailableTowers().size()){
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX,mouseY);
                 int mouseIntX = flooredCoordinates[0];
