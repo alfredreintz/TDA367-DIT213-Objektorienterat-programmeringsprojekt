@@ -11,7 +11,7 @@ public class GameModel {
     static TileMap tileMap;
 
     public GameModel(int columns, int rows) {
-       ArrayList<TowerType> towers = new ArrayList<>();
+        ArrayList<TowerType> towers = new ArrayList<>();
 
         for (TowerType type : TowerType.values()) {
             if (type != TowerType.ShootingTower) {
