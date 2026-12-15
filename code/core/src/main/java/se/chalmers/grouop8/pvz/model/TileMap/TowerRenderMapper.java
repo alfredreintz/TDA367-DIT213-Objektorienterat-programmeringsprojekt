@@ -2,9 +2,8 @@ package se.chalmers.grouop8.pvz.model.TileMap;
 
 import java.util.List;
 
-import se.chalmers.grouop8.pvz.model.plants.*;
+import se.chalmers.grouop8.pvz.model.towers.*;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,12 +21,16 @@ public class TowerRenderMapper {
 
         map.put(CrossbowTower.class, new String[]{textures.get(0)});   // tower_crossbow
         map.put(CannonTower.class, new String[]{textures.get(1)});     // tower_cannon
-        map.put(ProductionTower.class, new String[]{textures.get(0)});
-        map.put(ShootingTower.class, new String[]{textures.get(0)});
+        map.put(ProductionTower.class, new String[]{"tower_guild"});
 
         this.texturesMap = map;
     }
 
+    /**
+     * Creates an entity for packing into a framework to send over to the View for processing and drawing.
+     * @param tower The class which continas information
+     * @return The finished Entity
+     */
     public RenderEntity createEntity(Tower tower) {
         String[] keys = texturesMap.get(tower.getClass());
 

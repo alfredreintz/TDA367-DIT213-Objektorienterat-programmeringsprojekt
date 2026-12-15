@@ -1,8 +1,8 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
-import se.chalmers.grouop8.pvz.model.plants.Arrow;
-import se.chalmers.grouop8.pvz.model.plants.Cannonball;
-import se.chalmers.grouop8.pvz.model.plants.Projectile;
+import se.chalmers.grouop8.pvz.model.towers.Arrow;
+import se.chalmers.grouop8.pvz.model.towers.Cannonball;
+import se.chalmers.grouop8.pvz.model.towers.Projectile;
 
 import java.util.HashMap;
 import java.util.Map;

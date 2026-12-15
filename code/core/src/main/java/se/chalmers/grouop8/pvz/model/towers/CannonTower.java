@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model.plants;
+package se.chalmers.grouop8.pvz.model.towers;
 
 public class CannonTower extends ShootingTower {
     public CannonTower(float column, float row, int health) {

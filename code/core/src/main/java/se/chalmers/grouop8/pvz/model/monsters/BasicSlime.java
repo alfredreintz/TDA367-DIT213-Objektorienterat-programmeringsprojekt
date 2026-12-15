@@ -4,7 +4,7 @@ import com.badlogic.gdx.math.Rectangle;
 
 import se.chalmers.grouop8.pvz.model.GameState;
 import se.chalmers.grouop8.pvz.model.MenuStates;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 
 /**
  * Implemented class BasicSlime, extends the Enemy abstract class and serves as the basic slime enemy in the game.

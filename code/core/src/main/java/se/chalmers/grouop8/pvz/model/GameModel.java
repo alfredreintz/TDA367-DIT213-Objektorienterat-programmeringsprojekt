@@ -1,15 +1,12 @@
 package se.chalmers.grouop8.pvz.model;
 
 import com.badlogic.gdx.Gdx;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Random;
 
 public class GameModel {
@@ -25,8 +22,9 @@ public class GameModel {
         towers = new ArrayList<>();
         towers.add(TowerType.CrossbowTower);
         towers.add(TowerType.CannonTower);
-        shop = new Shop(towers, new Bank(100));
-        tileMap = new TileMap(columns, rows);
+        Bank bank = new Bank(100);
+        shop = new Shop(towers, bank);
+        tileMap = new TileMap(columns, rows, bank);
         enemyFact = new EnemyFactory();
         tileMap.create();
         GameState.setGameState(MenuStates.MAINMENU);

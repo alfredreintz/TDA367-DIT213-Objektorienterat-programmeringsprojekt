@@ -1,6 +1,6 @@
 package se.chalmers.grouop8.pvz.model;
 
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 
 public class TowerDeathEvent {
     private final Tower tower;
@@ -9,7 +9,7 @@ public class TowerDeathEvent {
         this.tower = tower;
     }
 
-    public Tower getPlant() {
+    public Tower getTower() {
         return tower;
     }
 }

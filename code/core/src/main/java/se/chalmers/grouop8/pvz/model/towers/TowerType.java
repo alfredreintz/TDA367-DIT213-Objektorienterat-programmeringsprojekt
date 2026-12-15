@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model.plants;
+package se.chalmers.grouop8.pvz.model.towers;
 
 public enum TowerType {
     // Purely functional for game logic.

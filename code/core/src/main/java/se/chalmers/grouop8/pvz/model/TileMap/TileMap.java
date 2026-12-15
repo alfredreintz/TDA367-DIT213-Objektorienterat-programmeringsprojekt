@@ -1,12 +1,14 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
+import se.chalmers.grouop8.pvz.model.Bank;
 import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
 import se.chalmers.grouop8.pvz.model.TowerDeathListener;
 import se.chalmers.grouop8.pvz.model.CollisionHandler;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
-import se.chalmers.grouop8.pvz.model.plants.Projectile;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.towers.ProductionTower;
+import se.chalmers.grouop8.pvz.model.towers.Projectile;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 
 import java.util.ArrayList;
 
@@ -22,12 +24,14 @@ public class TileMap implements TowerDeathListener {
     private final TowerRenderMapper towerMapper = new TowerRenderMapper();
     private final EnemyRenderMapper enemyMapper = new EnemyRenderMapper();
     private final ProjectileRenderMapper projMapper = new ProjectileRenderMapper();
+    private final Bank bank;
 
     ArrayList<Tower> towerList = new ArrayList<>();
 
-    public TileMap(int columns, int rows) {
+    public TileMap(int columns, int rows, Bank bank) {
         this.columns = columns;
         this.rows = rows;
+        this.bank = bank;
     }
 
     public Tower[][] getTiles() {
@@ -78,6 +82,9 @@ public class TileMap implements TowerDeathListener {
 
         tiles[x][y] = tower;
         tower.addDeathListener(this);
+        if (tower instanceof ProductionTower) {
+            ((ProductionTower) tower).setProductionListener(bank);
+        }
         return true;
     }
 
@@ -98,13 +105,13 @@ public class TileMap implements TowerDeathListener {
     }
 
     /**
-     * The function get its position and prepares to remove the plant from the grid.
+     * The function get its position and prepares to remove the tower from the grid.
      *
-     * @param event that triggers if a plant dies
+     * @param event that triggers if a tower dies
      */
     @Override
-    public void onPlantDeath(TowerDeathEvent event) {
-        Tower deadTower = event.getPlant();
+    public void onTowerDestruction(TowerDeathEvent event) {
+        Tower deadTower = event.getTower();
 
         int row = floor(deadTower.getRow());
         int column = floor(deadTower.getColumn());

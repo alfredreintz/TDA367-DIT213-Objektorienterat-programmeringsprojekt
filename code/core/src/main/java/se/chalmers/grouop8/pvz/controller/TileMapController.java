@@ -10,10 +10,8 @@ import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
-import se.chalmers.grouop8.pvz.model.plants.TowerFactory;
-
-import java.util.ArrayList;
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
+import se.chalmers.grouop8.pvz.model.towers.TowerFactory;
 
 public class TileMapController extends InputAdapter {
     private final Viewport viewport;

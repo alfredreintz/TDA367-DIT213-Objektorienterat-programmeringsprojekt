@@ -2,7 +2,7 @@ package se.chalmers.grouop8.pvz.model.monsters;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 
 public class FastSlime extends Enemy{
     // Attributes below are to be improved, works for now but don't like it that much

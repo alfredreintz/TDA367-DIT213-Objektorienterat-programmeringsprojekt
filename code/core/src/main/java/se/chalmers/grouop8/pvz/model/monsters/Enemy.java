@@ -1,7 +1,7 @@
 package se.chalmers.grouop8.pvz.model.monsters;
 import com.badlogic.gdx.math.Rectangle;
 
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 /**
  * Abstract class for monsters to extend from.
  *

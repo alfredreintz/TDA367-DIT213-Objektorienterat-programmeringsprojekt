@@ -1,9 +1,9 @@
 package se.chalmers.grouop8.pvz.model;
 
-import se.chalmers.grouop8.pvz.model.plants.Projectile;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.towers.Projectile;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
 
 import java.util.ArrayList;
 import java.util.List;
