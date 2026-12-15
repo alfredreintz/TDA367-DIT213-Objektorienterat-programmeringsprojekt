@@ -1,33 +1,35 @@
 package se.chalmers.grouop8.pvz.model;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.Gdx;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
+
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
+import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
 import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
-
 public class GameModel {
-    private ArrayList<TowerType> towers;
-    private Shop shop;
+    private static ArrayList<TowerType> towers;
+    private static Shop shop;
     static TileMap tileMap;
-    EnemyFactory enemyFact;
-    float spawnTimerCount = 10f;
-    static final float spawnTimerThreshold = 15f;
+    static EnemyFactory enemyFact;
+    static int savedColumns;
+    static int savedRows;
 
+    float spawnTimerCount = 10f;
+    static int startingResources = 100;
+    static final float spawnTimerThreshold = 15f;
     
     public GameModel(int columns, int rows) {
+        savedColumns = columns;
+        savedRows = rows;
         towers = new ArrayList<>();
         towers.add(TowerType.CrossbowTower);
         towers.add(TowerType.ProductionTower);
-        shop = new Shop(towers, new Bank(100));
+        shop = new Shop(towers, new Bank(startingResources));
         tileMap = new TileMap(columns, rows);
         enemyFact = new EnemyFactory();
-        tileMap.create();
         GameState.setGameState(MenuStates.MAINMENU);
     }
 
@@ -43,6 +45,15 @@ public class GameModel {
         return Gdx.graphics.getDeltaTime();
     }
 
+    public static void loseReset() {
+        towers = new ArrayList<>();
+        towers.add(TowerType.CrossbowTower);
+        towers.add(TowerType.ProductionTower);
+        shop = new Shop(towers, new Bank(startingResources));
+        enemyFact = new EnemyFactory();
+        tileMap = new TileMap(savedColumns, savedRows);
+    }
+
     /**
      * Updates every game tick and creates + updates all enemies.
      */
@@ -51,6 +62,8 @@ public class GameModel {
         shop.update(delta);
         tileMap.update(delta);
         spawnTimerCount += delta;
+        // Can arguably be moved to the enemy factory, but can also be argued that the current game model in large should handle the spawning intervals
+        // For the sake of this project, this is most likely fine
         if (spawnTimerCount >= spawnTimerThreshold) {
             enemyFact.createEnemy(EnemyType.BASICSLIME);
             spawnTimerCount = 0f;

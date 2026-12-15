@@ -1,6 +1,9 @@
 package se.chalmers.grouop8.pvz;
 
+import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+
 import se.chalmers.grouop8.pvz.controller.GameController;
 import se.chalmers.grouop8.pvz.model.GameModel;
 import se.chalmers.grouop8.pvz.model.GameState;
@@ -9,10 +12,6 @@ import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.view.GameView;
 import se.chalmers.grouop8.pvz.view.menus.LoseMenuView;
 import se.chalmers.grouop8.pvz.view.menus.MainMenuView;
-import se.chalmers.grouop8.pvz.model.monsters.*;
-
-import com.badlogic.gdx.ApplicationAdapter;
-import com.badlogic.gdx.utils.ScreenUtils;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
@@ -53,7 +52,6 @@ public class Main extends ApplicationAdapter {
             default:
                 break;
         }
-
     }
 
     @Override

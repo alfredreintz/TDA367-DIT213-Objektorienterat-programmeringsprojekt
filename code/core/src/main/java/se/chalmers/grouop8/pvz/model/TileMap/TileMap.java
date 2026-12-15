@@ -1,20 +1,20 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
+import java.util.ArrayList;
+
+import static com.badlogic.gdx.math.MathUtils.floor;
+
+import se.chalmers.grouop8.pvz.model.CollisionHandler;
 import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
 import se.chalmers.grouop8.pvz.model.TowerDeathListener;
-import se.chalmers.grouop8.pvz.model.CollisionHandler;
 import se.chalmers.grouop8.pvz.model.monsters.Enemy;
 import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
 import se.chalmers.grouop8.pvz.model.plants.Projectile;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
 
-import java.util.ArrayList;
-
-import static com.badlogic.gdx.math.MathUtils.floor;
-
 public class TileMap implements TowerDeathListener {
 
-    private Tower[][] tiles;
+    private static Tower[][] tiles;
     private int rows;
     private int columns;
 
@@ -23,9 +23,12 @@ public class TileMap implements TowerDeathListener {
     private final EnemyRenderMapper enemyMapper = new EnemyRenderMapper();
     private final ProjectileRenderMapper projMapper = new ProjectileRenderMapper();
 
-    ArrayList<Tower> towerList = new ArrayList<>();
+    static ArrayList<Tower> towerList;
 
     public TileMap(int columns, int rows) {
+        
+        tiles = new Tower[columns][rows];
+        towerList = new ArrayList<>();
         this.columns = columns;
         this.rows = rows;
     }
@@ -40,9 +43,9 @@ public class TileMap implements TowerDeathListener {
      *
      *
      */
-    public void create() {
-        tiles = new Tower[columns][rows];
-    }
+    // public void create() {
+        // tiles = new Tower[columns][rows];
+    // }
 
     /**
      * Maps coordinates to a tile
@@ -75,6 +78,8 @@ public class TileMap implements TowerDeathListener {
         if (tiles[x][y] != null) {
             return false;
         }
+
+        System.out.println("tower placed");
 
         tiles[x][y] = tower;
         tower.addDeathListener(this);

@@ -1,9 +1,9 @@
 package se.chalmers.grouop8.pvz.model;
 
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
-
 import java.util.ArrayList;
 import java.util.Objects;
+
+import se.chalmers.grouop8.pvz.model.plants.TowerType;
 
 /**
  * Represents the model logic for the in-game tower shop.
@@ -26,7 +26,7 @@ public class Shop {
     /**
      * The bank holding the player's resources.
      */
-    private final Bank bank;
+    private static Bank bank;
 
     /**
      * The grid column where the shop is positioned.

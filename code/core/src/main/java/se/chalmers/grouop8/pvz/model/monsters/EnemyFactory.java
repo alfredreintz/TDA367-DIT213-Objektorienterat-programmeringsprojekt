@@ -2,7 +2,9 @@ package se.chalmers.grouop8.pvz.model.monsters;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import com.badlogic.gdx.Gdx;
+
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 
 /**
@@ -15,7 +17,11 @@ import se.chalmers.grouop8.pvz.model.ModelConfig;
  */
 public class EnemyFactory {
     Enemy enemy;
-    private static ArrayList<Enemy> spawnedEnemies = new ArrayList<Enemy>(); // Enemy storage, contains all enemies that the factory creates for looping purposes
+    private static ArrayList<Enemy> spawnedEnemies; // Enemy storage, contains all enemies that the factory creates for looping purposes
+
+    public EnemyFactory() {
+        spawnedEnemies = new ArrayList<Enemy>();
+    }
 
     public static List<Enemy> getSpawnedEnemies() {
         return spawnedEnemies;

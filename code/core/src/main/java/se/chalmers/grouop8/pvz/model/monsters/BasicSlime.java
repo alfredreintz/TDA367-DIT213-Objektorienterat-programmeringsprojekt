@@ -2,6 +2,7 @@ package se.chalmers.grouop8.pvz.model.monsters;
 
 import com.badlogic.gdx.math.Rectangle;
 
+import se.chalmers.grouop8.pvz.model.GameModel;
 import se.chalmers.grouop8.pvz.model.GameState;
 import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.plants.Tower;
@@ -18,7 +19,7 @@ public class BasicSlime extends Enemy {
 
     private static final String name = "Slime";
     // Attributes below are to be improved, works for now but don't like it that much
-    final float baseMovementSpeed = 0.2f;
+    final float baseMovementSpeed = 0.2f; // Movement speed that is to be reverted to in case of temporary alterations
     float attackTimer = 0f;
     /**
      * Constructor for a basic slime
@@ -28,7 +29,7 @@ public class BasicSlime extends Enemy {
         super(X, Y);
         attackDamage = 25f;
         health = 50f;
-        movementSpeed = 0.2f;
+        movementSpeed = baseMovementSpeed;
         attackCooldown = 0.7f;
         height = 0.7f;
         width = 0.7f;
@@ -55,6 +56,9 @@ public class BasicSlime extends Enemy {
         // Lose state, does not include any kind of "you lost"-screen or the like
         if (newXPos <= -1) {
             GameState.setGameState(MenuStates.LOSEMENU);
+            // TODO: Improve the call of this method, wont work to have it only called from one slime class' position, e.g another type of slime gets to the xpos
+            // Should be moved to TileMap where logic for enemies can be called
+            GameModel.loseReset();
         }
     }
 
