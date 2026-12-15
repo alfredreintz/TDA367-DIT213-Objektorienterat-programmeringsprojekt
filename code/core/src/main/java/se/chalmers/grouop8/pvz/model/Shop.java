@@ -130,9 +130,6 @@ public class Shop {
         return shopColumn;
     }
 
-    /**
-     * Closes the shop.
-     */
     public void closeShop() {
         System.out.println("SHOP HAS BEEN CLOSED");
         shopOpen = false;

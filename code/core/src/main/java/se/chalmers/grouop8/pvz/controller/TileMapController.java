@@ -17,7 +17,7 @@ public class TileMapController extends InputAdapter {
     private final Viewport viewport;
     private final Vector2 mouseVec;
 
-    private TileMap tileMap;
+    private final TileMap tileMap;
     private final Shop shop;
     private int clickedTileX;
     private int clickedTileY;

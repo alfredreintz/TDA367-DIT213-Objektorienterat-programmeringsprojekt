@@ -7,7 +7,7 @@ import se.chalmers.grouop8.pvz.model.towers.TowerType;
 import java.util.ArrayList;
 
 public class GameModel {
-    private Shop shop;
+    private final Shop shop;
     static TileMap tileMap;
 
     public GameModel(int columns, int rows) {
