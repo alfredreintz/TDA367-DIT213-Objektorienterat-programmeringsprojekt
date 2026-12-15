@@ -74,7 +74,7 @@ public class GameView {
         batch.setProjectionMatrix(viewport.getCamera().combined);
         for (RenderEntity entity : renderData.getEntities()) {
             switch (entity.getType()) {
-                case MONSTER:
+                case ENEMY:
                     enemyView.render(entity);
                     break;
 

@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model.plants;
+package se.chalmers.grouop8.pvz.model.towers;
 
 public class TowerFactory {
     private static final int lowerHealth = 50;
@@ -7,10 +7,10 @@ public class TowerFactory {
     private static final int hugeHealth = 2000;
 
     /**
-     * Constructs the plant from which type and its location, the factory also adds on
-     * the amount of health the plant should have.
+     * Constructs the tower from which type and its location, the factory also adds on
+     * the amount of health the tower should have.
      *
-     * @param type of plant
+     * @param type of tower
      * @param column position on the grid
      * @param row position on the grid
      * @return Towers
@@ -25,7 +25,7 @@ public class TowerFactory {
             case ProductionTower:
                 return new ProductionTower(column, row, lowerHealth);
             default:
-                throw new IllegalArgumentException("This is not a correct plant type");
+                throw new IllegalArgumentException("This is not a correct tower type");
         }
     }
 }

@@ -1,6 +1,6 @@
 package se.chalmers.grouop8.pvz.model;
 
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
 
 import java.util.ArrayList;
 import java.util.Objects;

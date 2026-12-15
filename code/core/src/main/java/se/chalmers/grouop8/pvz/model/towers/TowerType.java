@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model.plants;
+package se.chalmers.grouop8.pvz.model.towers;
 
 public enum TowerType {
     // Purely functional for game logic.
@@ -6,8 +6,8 @@ public enum TowerType {
 
     // Actual Towers
     ProductionTower(50),
-    CannonTower(100),
-    CrossbowTower(75);
+    CrossbowTower(75),
+    CannonTower(100);
 
     private final int cost;
     TowerType(int cost) { this.cost = cost; }

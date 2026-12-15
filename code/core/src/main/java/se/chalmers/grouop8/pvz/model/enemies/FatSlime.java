@@ -1,8 +1,8 @@
-package se.chalmers.grouop8.pvz.model.monsters;
+package se.chalmers.grouop8.pvz.model.enemies;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 
 public class FatSlime extends Enemy{
     // Attributes below are to be improved, works for now but don't like it that much
