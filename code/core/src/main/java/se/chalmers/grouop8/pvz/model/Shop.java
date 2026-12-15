@@ -17,11 +17,15 @@ public class Shop {
 
     private boolean shopOpen;
 
+    private boolean isRightOriented;
+
     private final Bank bank;
 
     private int shopColumn;
 
     private int shopRow;
+
+
 
     /**
      * Creates a new shop. The shop starts closed at grid position {@code (0, 0)}.
@@ -37,7 +41,9 @@ public class Shop {
         this.shopOpen = false;
         this.shopColumn = 0;
         this.shopRow = 0;
+        this.isRightOriented = true;
     }
+
 
     public void addResources(int amount){
         bank.addResources(amount);
@@ -51,6 +57,10 @@ public class Shop {
      */
     public boolean isShopOpen() {
         return shopOpen;
+    }
+
+    public boolean isRightOriented() {
+        return isRightOriented;
     }
 
     /**

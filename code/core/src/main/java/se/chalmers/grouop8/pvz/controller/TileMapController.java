@@ -69,7 +69,7 @@ public class TileMapController extends InputAdapter {
             mouseY = mouseVec.y;
 
             // Checks for opening the shop
-            if (!shop.isShopOpen() &&  mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
+            if (!shop.isShopOpen() && clickedOnTileMap(mouseX, mouseY)){
                 // flooredCoordinates[0] represents X, flooredCoordinates[1] represents Y
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
                 clickedTileX = flooredCoordinates[0];
@@ -79,7 +79,7 @@ public class TileMapController extends InputAdapter {
 
             }
             // Checks for clicks within the shop when the shop is open
-            else if(shop.isShopOpen() && mouseX > shop.getShopColumn() && mouseY < shop.getShopRow()+1 && mouseY > shop.getShopRow() && mouseX < shop.getShopColumn()+shop.getAvailableTowers().size()){
+            else if(shop.isShopOpen() && clickedInShop(mouseX, mouseY)){
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
                 int mouseIntX = flooredCoordinates[0];
 
@@ -106,7 +106,7 @@ public class TileMapController extends InputAdapter {
 
             mouseX = mouseVec.x;
             mouseY = mouseVec.y;
-            if (mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT){
+            if (clickedOnTileMap(mouseX, mouseY)){
                 Integer[] flooredCoordinates = tileMap.findTile(mouseX, mouseY);
                 int mouseIntX = flooredCoordinates[0];
                 int mouseIntY = flooredCoordinates[1];
@@ -120,5 +120,13 @@ public class TileMapController extends InputAdapter {
 
         }
         return false;
+    }
+
+    private boolean clickedOnTileMap(float mouseX, float mouseY){
+        return (mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT);
+    }
+
+    private boolean clickedInShop(float mouseX, float mouseY){
+        return (mouseX > shop.getShopColumn() && mouseY < shop.getShopRow()+1 && mouseY > shop.getShopRow() && mouseX < shop.getShopColumn()+shop.getAvailableTowers().size());
     }
 }
