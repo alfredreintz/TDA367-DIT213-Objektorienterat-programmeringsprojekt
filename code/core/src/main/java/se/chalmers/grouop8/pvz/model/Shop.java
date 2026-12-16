@@ -13,30 +13,19 @@ import java.util.Objects;
  * and time-based updates to the underlying {@link Bank}.
  */
 public class Shop {
-    /**
-     * The tower types that can be bought in this shop.
-     */
     private final ArrayList<TowerType> availableTowers;
 
-    /**
-     * Whether the shop is currently open.
-     */
     private boolean shopOpen;
 
-    /**
-     * The bank holding the player's resources.
-     */
+    private boolean isRightOriented;
+
     private final Bank bank;
 
-    /**
-     * The grid column where the shop is positioned.
-     */
     private int shopColumn;
 
-    /**
-     * The grid row where the shop is positioned.
-     */
     private int shopRow;
+
+
 
     /**
      * Creates a new shop. The shop starts closed at grid position {@code (0, 0)}.
@@ -54,6 +43,7 @@ public class Shop {
         this.shopRow = 0;
     }
 
+
     public void addResources(int amount){
         bank.addResources(amount);
         System.out.println("Resources have been added and are now " + getResourceAmount());
@@ -67,6 +57,7 @@ public class Shop {
     public boolean isShopOpen() {
         return shopOpen;
     }
+
 
     /**
      * Sets the grid column for the shop position.
@@ -145,9 +136,6 @@ public class Shop {
         return shopColumn;
     }
 
-    /**
-     * Closes the shop.
-     */
     public void closeShop() {
         System.out.println("SHOP HAS BEEN CLOSED");
         shopOpen = false;

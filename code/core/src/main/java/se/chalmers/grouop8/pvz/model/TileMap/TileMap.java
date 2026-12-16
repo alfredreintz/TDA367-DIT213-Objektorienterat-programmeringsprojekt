@@ -21,8 +21,8 @@ import static com.badlogic.gdx.math.MathUtils.floor;
 public class TileMap implements TowerDeathListener, EnemyDeathListener {
 
     private Tower[][] tiles;
-    private int rows;
-    private int columns;
+    private final int rows;
+    private final int columns;
 
     private final CollisionHandler collisionHandler = new CollisionHandler();
     private final TowerRenderMapper towerMapper = new TowerRenderMapper();
@@ -37,13 +37,27 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
     ArrayList<Tower> towerList = new ArrayList<>();
 
     public TileMap(int columns, int rows, Bank bank) {
+        if (bank == null){
+            throw new IllegalArgumentException("Bank object can not be null");
+        }
+
+        if (columns <= 0 || rows <= 0){
+            throw new IllegalArgumentException("Columns or rows need to be a positive integer");
+        }
+
         this.columns = columns;
         this.rows = rows;
         this.bank = bank;
     }
 
     public Tower[][] getTiles() {
-        return tiles.clone();
+        if (this.tiles != null){
+            return tiles.clone();
+        }
+        else{
+            return null;
+        }
+
     }
 
     /**
@@ -88,6 +102,14 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
             return false;
         }
 
+        if (x > this.columns || y > this.rows){
+            throw new IllegalArgumentException("x or y - coordinates can not be outside of the tile map");
+        }
+
+        if (tower == null){
+            throw new IllegalArgumentException("Tower object can not be null");
+        }
+
         tiles[x][y] = tower;
         tower.addDeathListener(this);
         if (tower instanceof ProductionTower) {
@@ -104,10 +126,13 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
      * @return true if a tower on an occupied square was removed
      */
     public boolean removeTower(int x, int y) {
-        boolean occupied = false;
-        if(tiles[x][y] != null){
-            occupied = true;
+        if (x < 0 || y < 0){
+            return false;
         }
+        if (x > this.columns || y > this.rows){
+            return false;
+        }
+        boolean occupied = tiles[x][y] != null;
         tiles[x][y] = null;
         return occupied;
     }
@@ -146,6 +171,9 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
     }
 
     public void update(float delta) {
+        if (delta < 0){
+            throw new IllegalArgumentException("Delta-time can not be a negative number");
+        }
         spawnTimerCount += delta;
         if (spawnTimerCount >= spawnTimerThreshold) {
             Random random = new Random();
@@ -165,11 +193,9 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
             for (int j = 0; j < rows; j++) {
                 if (tiles[i][j] != null) {
                     towerList.add(tiles[i][j]);
-
                 }
             }
         }
-
         collisionHandler.update(delta, towerList, enemyList);
     }
 

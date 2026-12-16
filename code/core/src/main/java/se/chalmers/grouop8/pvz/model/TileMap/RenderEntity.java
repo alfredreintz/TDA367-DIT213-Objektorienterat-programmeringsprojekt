@@ -1,10 +1,10 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
 public class RenderEntity {
-    private float column;
-    private float row;
-    private RenderType type;
-    private String[] renders;
+    private final float column;
+    private final float row;
+    private final RenderType type;
+    private final String[] renders;
 
     /**
      * Creates a wrapper class around the information needing to be sent to the View
@@ -15,6 +15,7 @@ public class RenderEntity {
      * @param renders List of addresses to textures
      */
     public RenderEntity(float col, float row, RenderType type, String[] renders) {
+
         this.column = col;
         this.row = row;
         this.type = type;
