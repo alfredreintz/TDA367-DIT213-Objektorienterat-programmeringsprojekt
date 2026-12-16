@@ -1,5 +1,6 @@
 package se.chalmers.grouop8.pvz.model;
 
+import com.sun.security.jgss.GSSUtil;
 import se.chalmers.grouop8.pvz.model.towers.Projectile;
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 import se.chalmers.grouop8.pvz.model.enemies.Enemy;
@@ -25,6 +26,9 @@ public class CollisionHandler {
             for (Enemy enemy : enemies) {
                 if (enemy.getHitBox().overlaps(tower.getHitBox())) {
                     enemy.attackTower(delta, tower);
+                } else {
+                    System.out.println(enemy.getHitBox());
+                    System.out.println(tower.getHitBox());
                 }
 
                 if (tower.getType() == TowerType.ShootingTower && enemy.getHitBox().overlaps(tower.getTargetHitBox()) && !towersToUpdate.contains(tower)) {

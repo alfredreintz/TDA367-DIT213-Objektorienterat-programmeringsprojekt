@@ -85,7 +85,4 @@ public class EnemiesTest {
         assertEquals(fastSlime.getX(), xPositionBeforeDying);
     }
 
-    @Test
-    void
-
 }

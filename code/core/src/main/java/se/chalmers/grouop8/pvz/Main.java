@@ -51,7 +51,6 @@ public class Main extends ApplicationAdapter {
             default:
                 break;
         }
-
     }
 
     @Override
