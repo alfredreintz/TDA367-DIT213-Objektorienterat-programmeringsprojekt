@@ -7,7 +7,7 @@ import se.chalmers.grouop8.pvz.model.towers.Tower;
  * Abstract class for enemies to extend from.
  *
  * <p>
- * Each menemy requires a health value, an attack damage value, an attack cooldown value and a movement speed value as basics
+ * Each enemy requires a health value, an attack damage value, an attack cooldown value and a movement speed value as basics
  * </p>
  *
  */
@@ -20,6 +20,7 @@ public abstract class Enemy {
     float health;
     float movementSpeed;
     float attackCooldown;
+
     boolean isDead;
     protected Rectangle colRect;
 
@@ -28,6 +29,10 @@ public abstract class Enemy {
     public Enemy(float X, float Y) {
         this.X = X;
         this.Y = Y;
+    }
+
+    public boolean isDead() {
+        return isDead;
     }
 
     public abstract void attackTower(float delta, Tower tower);
@@ -88,6 +93,7 @@ public abstract class Enemy {
             isDead = true;
             movementSpeed = 0f;
             listener.onEnemyDeath(new EnemyDeathEvent(this));
+
         }
     }
 
