@@ -1,5 +1,8 @@
 package se.chalmers.grouop8.pvz.model;
 
+/**
+ * Class for storing, setting and getting the state of the program
+ */
 public class GameState {
     // Use states for the menus
     // Either this or using screens (the more proper way) but screens are way more of a hassle to implement with our current architecture
@@ -11,6 +14,11 @@ public class GameState {
         return gameState;
     }
 
+    /**
+     * State setting method, sets the global state
+     * 
+     * @param state State that the program is to be set to
+     */
     public static void setGameState(MenuStates state) {
         gameState = state;
         if (state == MenuStates.MAINMENU) {

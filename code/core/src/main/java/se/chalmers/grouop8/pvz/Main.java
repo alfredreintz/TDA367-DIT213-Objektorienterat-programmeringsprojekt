@@ -25,7 +25,7 @@ public class Main extends ApplicationAdapter {
         viewport = new FitViewport(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS, model.getShop());
-        gameController = new GameController(viewport, GameModel.getTileMap(), model.getShop());
+        gameController = new GameController(viewport, model.getTileMap(), model.getShop());
         MenuView = new MenuView(viewport);
     }
 
@@ -33,7 +33,7 @@ public class Main extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
-        gameView.render(GameModel.getTileMap().createRenderData());
+        gameView.render(model.getTileMap().createRenderData());
         model.update();
         MenuStates gameState = GameState.getGameState();
         if (gameState != MenuStates.GAME) {

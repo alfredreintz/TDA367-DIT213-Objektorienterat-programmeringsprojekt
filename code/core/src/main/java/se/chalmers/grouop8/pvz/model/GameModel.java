@@ -30,8 +30,12 @@ public class GameModel {
         tileMap = new TileMap(columns, rows, bank);
     }
 
-    public static TileMap getTileMap() {
+    public TileMap getTileMap() {
         return tileMap;
+    }
+
+    public static int getStartingResources() {
+        return startingResources;
     }
 
     public Shop getShop(){
@@ -42,6 +46,10 @@ public class GameModel {
         return Gdx.graphics.getDeltaTime();
     }
 
+    /**
+     * Method for resetting the game model.
+     * Resets the map and bank, removing all towers and all enemies.
+     */
     public static void reset() {
         ArrayList<TowerType> towers = new ArrayList<>();
 
@@ -61,6 +69,16 @@ public class GameModel {
     public void update() {
         if (GameState.getGameState() == MenuStates.GAME) {
             float delta = getDelta();
+            shop.update(delta);
+            tileMap.update(delta);
+        }
+    }
+
+    /**
+     * Overloaded version of method above for the sake of testing.
+     */
+    public void update(float delta) {
+        if (GameState.getGameState() == MenuStates.GAME) {
             shop.update(delta);
             tileMap.update(delta);
         }

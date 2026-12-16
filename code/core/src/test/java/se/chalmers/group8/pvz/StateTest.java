@@ -1,77 +1,134 @@
 package se.chalmers.group8.pvz;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import com.badlogic.gdx.Gdx;
 
 import se.chalmers.grouop8.pvz.model.GameModel;
 import se.chalmers.grouop8.pvz.model.GameState;
 import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
-import se.chalmers.grouop8.pvz.model.enemies.Enemy;
-import se.chalmers.grouop8.pvz.model.enemies.EnemyFactory;
-import se.chalmers.grouop8.pvz.model.enemies.EnemyType;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
+import se.chalmers.grouop8.pvz.model.towers.TowerFactory;
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
 
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests for the states
  */
 public class StateTest {
 
+    private GameModel model;
+
+    @BeforeEach
+    void setUp() {
+        model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+    }
+
     @Test
-    void slimesDoNotUpdateOutsideOfGameState(){
-        GameModel model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
-        Enemy basicSlime = EnemyFactory.createEnemy(EnemyType.BASICSLIME);
-        float firstXPos = basicSlime.getX();
+    void slimesDoNotSpawnOutsideOfGameState(){
+        GameState.setGameState(MenuStates.MAINMENU);
 
         for (int x = 0; x < 100; x++) {
-            model.update();
+            model.update(1f);
         }
-        // try {
-        //     Thread.sleep(2000);
-        // } catch (InterruptedException ex) {}
 
-        float secondXPos = basicSlime.getX();        
+        assertTrue(model.getTileMap().getEnemyList().isEmpty());
+    }
 
-        assertTrue(secondXPos == firstXPos);
+    @Test
+    void slimesSpawnInsideOfGameState(){
+        GameState.setGameState(MenuStates.GAME);
+
+        for (int x = 0; x < 100; x++) {
+            model.update(1f);
+        }
+
+        assertFalse(model.getTileMap().getEnemyList().isEmpty());
     }
 
     @Test
     void slimesUpdateInsideOfGameState(){
-        GameModel model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         GameState.setGameState(MenuStates.GAME);
-        Enemy basicSlime = EnemyFactory.createEnemy(EnemyType.BASICSLIME);
-        float firstXPos = basicSlime.getX();
-
-        for (int x = 0; x < 100; x++) {
-            model.update();
+        
+        for (int x = 0; x < 20; x++) {
+            model.update(1f);
         }
 
-        float secondXPos = basicSlime.getX();        
+        float firstXPos = model.getTileMap().getEnemyList().getFirst().getX();
 
-        assertTrue(secondXPos != firstXPos);
+        for (int x = 0; x < 20; x++) {
+            model.update(1f);
+        }
+
+        float secondXPos = model.getTileMap().getEnemyList().getFirst().getX();        
+
+        assertNotEquals(secondXPos, firstXPos);
     }
 
     @Test
-    void noEnemiesAfterReset(){
-        GameModel model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
+    void noSlimesAfterReset(){
         GameState.setGameState(MenuStates.GAME);
-        // Enemy basicSlime = EnemyFactory.createEnemy(EnemyType.BASICSLIME)
-        model.getTileMap().update(Gdx.graphics.getDeltaTime());
-        // GameState.setGameState(MenuStates.MAINMENU);
+        
+        for (int x = 0; x < 20; x++) {
+            model.update(1f);
+        }
+
+        // Two asserts to ensure that what is tested is the changing of gamestates
+        assertTrue(!model.getTileMap().getEnemyList().isEmpty());
+        // Executes reset
+        GameState.setGameState(MenuStates.MAINMENU);
 
         assertTrue(model.getTileMap().getEnemyList().isEmpty());
     }
 
     @Test
     void noTowersAfterReset(){
-        GameModel model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         GameState.setGameState(MenuStates.GAME);
-        Enemy basicSlime = EnemyFactory.createEnemy(EnemyType.BASICSLIME);
+
+        Tower tower = TowerFactory.CreateTower(
+            TowerType.CrossbowTower, 2, 3);
+        
+        model.getTileMap().placeTower(2, 3, tower);
+
+        // Towers get added to the model's towerlist on updates
+        model.update(1f);
+
+        // Two asserts to ensure that what is tested is the changing of gamestates        
+        assertTrue(!model.getTileMap().getTowerList().isEmpty());
+
+        GameState.setGameState(MenuStates.MAINMENU);
+        
+        assertTrue(model.getTileMap().getTowerList().isEmpty());
+    }
+
+    @Test
+    void resourcesDoNotUpdateOutsideOfGameState(){
         GameState.setGameState(MenuStates.MAINMENU);
 
-        assertTrue(model.getTileMap().getEnemyList().isEmpty());
+        for (int x = 0; x < 100; x++) {
+            model.update(1f);
+        }
+
+        assertEquals(model.getShop().getBank().getResources(), model.getStartingResources());
     }
+
+    @Test
+    void resourcesResetUponGameReset(){
+        GameState.setGameState(MenuStates.GAME);
+
+        for (int x = 0; x < 100; x++) {
+            model.update(1f);
+        }
+
+        int beforeResetResources = model.getShop().getBank().getResources();
+
+        GameState.setGameState(MenuStates.MAINMENU);
+
+        int afterResetResources = model.getShop().getBank().getResources();
+
+        assertTrue((beforeResetResources != afterResetResources) && (afterResetResources == model.getStartingResources()));
+    }
+
 
 }

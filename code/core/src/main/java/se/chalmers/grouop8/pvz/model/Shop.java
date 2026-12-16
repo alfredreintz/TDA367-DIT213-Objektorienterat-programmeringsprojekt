@@ -137,6 +137,10 @@ public class Shop {
         return shopColumn;
     }
 
+    public Bank getBank() {
+        return bank;
+    }
+
     public void closeShop() {
         System.out.println("SHOP HAS BEEN CLOSED");
         shopOpen = false;
