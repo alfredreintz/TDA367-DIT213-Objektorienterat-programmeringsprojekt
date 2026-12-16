@@ -20,6 +20,8 @@ public class EnemyView {
     private float animationTimer;
     private int currentFrame = 0;
 
+    private static float spriteHeightOffset = 0.15f;
+
     public EnemyView(SpriteBatch batch){
         this.batch = batch;
         idle1 = new Texture("enemies/basic_slime_idle1.png");
@@ -47,7 +49,7 @@ public class EnemyView {
         batch.draw(
             new Texture("enemies/" + entity.getRender()[currentFrame] + ".png"),
             entity.getColumn(),
-            entity.getRow() + 0.15f,
+            entity.getRow() + spriteHeightOffset,
             width,
             height);
 

@@ -7,12 +7,14 @@ import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 public class ProjectileView {
     private final SpriteBatch batch;
 
-    private final static float ENEMY_WIDTH = 0.35f;
     private final float maxWidth = 0.2f;
     private final float maxHeight = 0.2f;
     private float scale;
     private float width;
     private float height;
+
+    private static float xOffset = 0.35f;
+    private static float yOffset = 0.6f;
 
     public ProjectileView(SpriteBatch batch){
         this.batch = batch;
@@ -35,8 +37,8 @@ public class ProjectileView {
         setScale(texture);
         batch.draw(
             texture,
-            entity.getColumn() + 0.35f,
-            entity.getRow() + 0.6f,
+            entity.getColumn() + xOffset,
+            entity.getRow() + yOffset,
             width / 2f,
             height / 2f,
             width, height,
