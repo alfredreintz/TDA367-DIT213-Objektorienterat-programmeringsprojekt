@@ -1,27 +1,27 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
-import se.chalmers.grouop8.pvz.model.Bank;
-import se.chalmers.grouop8.pvz.model.events.EnemyDeathEvent;
-import se.chalmers.grouop8.pvz.model.events.EnemyDeathListener;
-import se.chalmers.grouop8.pvz.model.events.TowerDeathEvent;
-import se.chalmers.grouop8.pvz.model.events.TowerDeathListener;
-import se.chalmers.grouop8.pvz.model.CollisionHandler;
-import se.chalmers.grouop8.pvz.model.enemies.Enemy;
-import se.chalmers.grouop8.pvz.model.enemies.EnemyFactory;
-import se.chalmers.grouop8.pvz.model.enemies.EnemyType;
-import se.chalmers.grouop8.pvz.model.towers.ProductionTower;
-import se.chalmers.grouop8.pvz.model.towers.Projectile;
-import se.chalmers.grouop8.pvz.model.towers.Tower;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 import static com.badlogic.gdx.math.MathUtils.floor;
 
+import se.chalmers.grouop8.pvz.model.Bank;
+import se.chalmers.grouop8.pvz.model.CollisionHandler;
+import se.chalmers.grouop8.pvz.model.enemies.Enemy;
+import se.chalmers.grouop8.pvz.model.enemies.EnemyFactory;
+import se.chalmers.grouop8.pvz.model.enemies.EnemyType;
+import se.chalmers.grouop8.pvz.model.events.EnemyDeathEvent;
+import se.chalmers.grouop8.pvz.model.events.EnemyDeathListener;
+import se.chalmers.grouop8.pvz.model.events.TowerDeathEvent;
+import se.chalmers.grouop8.pvz.model.events.TowerDeathListener;
+import se.chalmers.grouop8.pvz.model.towers.ProductionTower;
+import se.chalmers.grouop8.pvz.model.towers.Projectile;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
+
 public class TileMap implements TowerDeathListener, EnemyDeathListener {
 
-    private Tower[][] tiles;
+    private static Tower[][] tiles;
     private final int rows;
     private final int columns;
 
@@ -31,11 +31,11 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
     private final ProjectileRenderMapper projMapper = new ProjectileRenderMapper();
     private final Bank bank;
 
-    float spawnTimerCount = 10f;
-    static final float spawnTimerThreshold = 15f;
+    private float spawnTimerCount = 10f;
+    private static final float spawnTimerThreshold = 15f;
 
-    ArrayList<Enemy> enemyList = new ArrayList<>();
-    ArrayList<Tower> towerList = new ArrayList<>();
+    private ArrayList<Enemy> enemyList = new ArrayList<>();
+    private ArrayList<Tower> towerList = new ArrayList<>();
 
     public TileMap(int columns, int rows, Bank bank) {
         if (bank == null){
@@ -46,6 +46,7 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
             throw new IllegalArgumentException("Columns or rows need to be a positive integer");
         }
 
+        tiles = new Tower[columns][rows];
         this.columns = columns;
         this.rows = rows;
         this.bank = bank;
@@ -67,9 +68,9 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
      *
      *
      */
-    public void create() {
-        tiles = new Tower[columns][rows];
-    }
+    // public void create() {
+        // tiles = new Tower[columns][rows];
+    // }
 
     /**
      * Maps coordinates to a tile
@@ -88,6 +89,14 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
 
     public int getColumns() {
         return columns;
+    }
+
+    public ArrayList<Enemy> getEnemyList() {
+        return enemyList;
+    }
+
+    public ArrayList<Tower> getTowerList() {
+        return towerList;
     }
 
     /**

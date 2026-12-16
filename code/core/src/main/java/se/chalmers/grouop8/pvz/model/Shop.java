@@ -1,9 +1,10 @@
 package se.chalmers.grouop8.pvz.model;
 
-import se.chalmers.grouop8.pvz.model.towers.TowerType;
-
 import java.util.ArrayList;
 import java.util.Objects;
+
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
+
 
 /**
  * Represents the model logic for the in-game tower shop.
@@ -19,7 +20,7 @@ public class Shop {
 
     private boolean isRightOriented;
 
-    private final Bank bank;
+    private static Bank bank;
 
     private int shopColumn;
 
@@ -134,6 +135,10 @@ public class Shop {
 
     public int getShopColumn() {
         return shopColumn;
+    }
+
+    public Bank getBank() {
+        return bank;
     }
 
     public void closeShop() {

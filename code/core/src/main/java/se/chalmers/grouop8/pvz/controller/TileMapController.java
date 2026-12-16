@@ -10,8 +10,8 @@ import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.towers.TowerType;
 import se.chalmers.grouop8.pvz.model.towers.TowerFactory;
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
 
 public class TileMapController extends InputAdapter {
     private final Viewport viewport;
@@ -29,6 +29,13 @@ public class TileMapController extends InputAdapter {
         this.shop = shop;
     }
 
+    /**
+     * Handles space button press in the main and lose menus
+     * If in main menu, go over to the game, if in lose menu go over to the main menu
+     *
+     * @param keycode The key that was pressed. Upon it being space, execute the logic
+     * @return {@code true} if a space was processed in one of the correct menus, {@code false} otherwise
+     */
     @Override
     public boolean keyDown (int keycode) {
         // For the main- and lose menus, asks for space to progress state
