@@ -4,10 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-
-import se.chalmers.grouop8.pvz.model.ModelConfig;
 
 public class MainMenuView{
 
@@ -32,7 +28,7 @@ public class MainMenuView{
 
     // TODO: double check the draw methods
     public void render(float delta) {
-        ScreenUtils.clear(0, 0, 0,0);
+        // ScreenUtils.clear(0, 0, 0,0);
         batch.begin();
         font.draw(batch, "Welcome to Towers Vs Slimes!", Gdx.graphics.getWidth()*.25f, Gdx.graphics.getHeight() * .75f);
         // font.draw(batch, "Click the circle to win.", Gdx.graphics.getWidth()*.25f, Gdx.graphics.getHeight() * .5f);

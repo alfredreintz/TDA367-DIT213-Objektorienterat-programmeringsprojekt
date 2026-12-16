@@ -5,10 +5,6 @@ import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-
-import se.chalmers.grouop8.pvz.model.ModelConfig;
 
 public class LoseMenuView extends ScreenAdapter {
 	// private FitViewport viewport;
@@ -32,7 +28,7 @@ public class LoseMenuView extends ScreenAdapter {
     // TODO: double check the draw methods
 
     public void render(float delta) {
-        ScreenUtils.clear(0, 0, 0,0);
+        // ScreenUtils.clear(0, 0, 0,0);
         batch.begin();
         font.draw(batch, "You Lost!", Gdx.graphics.getWidth()*.25f, Gdx.graphics.getHeight() * .75f);
         font.draw(batch, "Press space to go back to main menu.", Gdx.graphics.getWidth()*.25f, Gdx.graphics.getHeight() * .25f);

@@ -16,7 +16,7 @@ public class TileMapTest {
     @BeforeEach
     void setUp() {
         tileMap = new TileMap(8, 5, new Bank(100));
-        tileMap.create();
+        // tileMap.create();
     }
 
     @Test

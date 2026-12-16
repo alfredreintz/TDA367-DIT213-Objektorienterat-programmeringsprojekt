@@ -30,8 +30,8 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
     private final ProjectileRenderMapper projMapper = new ProjectileRenderMapper();
     private final Bank bank;
 
-    float spawnTimerCount = 10f;
-    static final float spawnTimerThreshold = 15f;
+    private float spawnTimerCount = 10f;
+    private static final float spawnTimerThreshold = 15f;
 
     ArrayList<Enemy> enemyList = new ArrayList<>();
     static ArrayList<Tower> towerList;
@@ -45,7 +45,6 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
             throw new IllegalArgumentException("Columns or rows need to be a positive integer");
         }
 
-        
         tiles = new Tower[columns][rows];
         towerList = new ArrayList<>();
         this.columns = columns;

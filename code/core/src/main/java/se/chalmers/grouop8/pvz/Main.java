@@ -12,8 +12,6 @@ import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.view.GameView;
 import se.chalmers.grouop8.pvz.view.menus.LoseMenuView;
 import se.chalmers.grouop8.pvz.view.menus.MainMenuView;
-import com.badlogic.gdx.ApplicationAdapter;
-import com.badlogic.gdx.utils.ScreenUtils;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
@@ -38,11 +36,11 @@ public class Main extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
+        gameView.render(GameModel.getTileMap().createRenderData());
 
         MenuStates gameState = GameState.getGameState();
         if (null != gameState) switch (gameState) {
             case GAME:
-                gameView.render(GameModel.getTileMap().createRenderData());
                 model.update();
                 break;
             case MAINMENU:
