@@ -90,5 +90,10 @@ public class ShopBankTest {
         assertEquals(new ArrayList<>(), shop.getBuyableTowers());
     }
 
-
+    @Test
+    void bankUpdates() {
+        assertTrue(bank.update(10f));
+        assertFalse(bank.update(1f));
+        assertEquals(125, bank.getResources());
+    }
 }
