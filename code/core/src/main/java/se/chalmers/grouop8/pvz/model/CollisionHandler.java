@@ -19,7 +19,6 @@ public class CollisionHandler {
      */
     public void update(float delta, ArrayList<Tower> towers, List<Enemy> enemies) {
         ArrayList<Tower> towersToUpdate = new ArrayList<>();
-        ArrayList<Enemy> enemiesToRemove = new ArrayList<>();
         for (Tower tower : towers) {
             ArrayList<Projectile> projectilesToBeRemoved = new ArrayList<>();
 
@@ -40,10 +39,6 @@ public class CollisionHandler {
                         if (proj.getHitBox().overlaps(enemy.getHitBox())) {
                             enemy.removeHealth(proj.getDamage());
                             projectilesToBeRemoved.add(proj);
-
-                            if (enemy.getHealth() <= 0) {
-                                enemiesToRemove.add(enemy);
-                            }
                         }
                     }
                 }
@@ -60,8 +55,6 @@ public class CollisionHandler {
                 towersToUpdate.add(tower);
             }
         }
-
-        enemies.removeAll(enemiesToRemove);
 
         for (Tower tower : towersToUpdate) {
             tower.update(delta);
