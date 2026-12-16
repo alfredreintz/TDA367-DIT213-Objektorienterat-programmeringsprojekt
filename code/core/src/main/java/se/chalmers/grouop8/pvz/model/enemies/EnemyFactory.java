@@ -1,8 +1,5 @@
 package se.chalmers.grouop8.pvz.model.enemies;
 
-import java.util.ArrayList;
-import java.util.List;
-import com.badlogic.gdx.Gdx;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 
 /**
@@ -22,7 +19,7 @@ public class EnemyFactory {
     public static Enemy createEnemy(EnemyType type) {
         switch (type) {
             case BASICSLIME:
-                // Spawn a basic slime in a random row (between 0 and the HEIGHT_COLUMNS variable) and in the column outside of the bounds that we see
+                // Spawn a slime in a random row (between 0 and the HEIGHT_COLUMNS variable) and in the column outside of the bounds that we see
                 // This is to make the slime walk into the map instead of spawning directly on it
                 return new BasicSlime(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
 

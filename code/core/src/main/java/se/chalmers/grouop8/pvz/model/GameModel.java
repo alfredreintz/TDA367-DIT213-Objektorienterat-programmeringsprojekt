@@ -1,16 +1,23 @@
 package se.chalmers.grouop8.pvz.model;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.Gdx;
+
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 import se.chalmers.grouop8.pvz.model.towers.TowerType;
 
-import java.util.ArrayList;
-
 public class GameModel {
-    private final Shop shop;
-    static TileMap tileMap;
+    private static Shop shop;
+    private static TileMap tileMap;
+    private static int savedColumns;
+    private static int savedRows;
 
+    private static int startingResources = 100;
+    
     public GameModel(int columns, int rows) {
+        savedColumns = columns;
+        savedRows = rows;
         ArrayList<TowerType> towers = new ArrayList<>();
 
         for (TowerType type : TowerType.values()) {
@@ -18,16 +25,17 @@ public class GameModel {
                 towers.add(type);
             }
         }
-
-        Bank bank = new Bank(100);
+        Bank bank = new Bank(startingResources);
         shop = new Shop(towers, bank);
         tileMap = new TileMap(columns, rows, bank);
-        tileMap.create();
-        GameState.setGameState(MenuStates.MAINMENU);
     }
 
-    public static TileMap getTileMap() {
+    public TileMap getTileMap() {
         return tileMap;
+    }
+
+    public static int getStartingResources() {
+        return startingResources;
     }
 
     public Shop getShop(){
@@ -39,11 +47,40 @@ public class GameModel {
     }
 
     /**
+     * Method for resetting the game model.
+     * Resets the map and bank, removing all towers and all enemies.
+     */
+    public static void reset() {
+        ArrayList<TowerType> towers = new ArrayList<>();
+
+        for (TowerType type : TowerType.values()) {
+            if (type != TowerType.ShootingTower) {
+                towers.add(type);
+            }
+        }
+        Bank bank = new Bank(startingResources);
+        shop = new Shop(towers, new Bank(startingResources));
+        tileMap = new TileMap(savedColumns, savedRows, bank);
+    }
+
+    /**
      * Updates every game tick and creates + updates all enemies.
      */
     public void update() {
-        float delta = getDelta();
-        shop.update(delta);
-        tileMap.update(delta);
+        if (GameState.getGameState() == MenuStates.GAME) {
+            float delta = getDelta();
+            shop.update(delta);
+            tileMap.update(delta);
+        }
+    }
+
+    /**
+     * Overloaded version of method above for the sake of testing.
+     */
+    public void update(float delta) {
+        if (GameState.getGameState() == MenuStates.GAME) {
+            shop.update(delta);
+            tileMap.update(delta);
+        }
     }
 }

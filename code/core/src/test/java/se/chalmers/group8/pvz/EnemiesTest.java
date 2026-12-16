@@ -75,6 +75,25 @@ public class EnemiesTest {
     }
 
     @Test
+    void killingTowerGrantsMovementSpeedBack(){
+        Enemy slime = EnemyFactory.createEnemy(EnemyType.FASTSLIME);
+        Tower tower = TowerFactory.CreateTower(TowerType.CannonTower,0,0);
+
+        float movementSpeedBeforeAttacking = slime.getMovementSpeed();
+        slime.attackTower(1f, tower);
+        float movementSpeedWhileAttacking = slime.getMovementSpeed();
+        // Apply multiple attacks to kill tower
+        for (int x = 0; x < 10; x++) {
+            slime.attackTower(1f, tower);
+        }
+        float movementSpeedAfterAttacking = slime.getMovementSpeed();
+
+        assertEquals(0.4f, movementSpeedAfterAttacking); // 0.4f is the base movement speed of fast slimes
+        assertEquals(0f, movementSpeedWhileAttacking);
+        assertEquals(movementSpeedBeforeAttacking, movementSpeedAfterAttacking); // Check so it gets it's original movement speed     
+    }
+
+    @Test
     void deadSlimeCantMove(){
         Enemy fastSlime = EnemyFactory.createEnemy(EnemyType.FASTSLIME);
         fastSlime.setDeathListener(event -> {});

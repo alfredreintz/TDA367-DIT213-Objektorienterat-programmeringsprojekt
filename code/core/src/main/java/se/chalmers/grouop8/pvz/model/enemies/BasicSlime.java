@@ -2,8 +2,6 @@ package se.chalmers.grouop8.pvz.model.enemies;
 
 import com.badlogic.gdx.math.Rectangle;
 
-import se.chalmers.grouop8.pvz.model.GameState;
-import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 
 /**
@@ -17,7 +15,7 @@ import se.chalmers.grouop8.pvz.model.towers.Tower;
 public class BasicSlime extends Enemy {
 
     // Attributes below are to be improved, works for now but don't like it that much
-    final float baseMovementSpeed = 0.2f;
+    final float baseMovementSpeed = 0.2f; // Movement speed that is to be reverted to in case of temporary alterations
     float attackTimer = 0f;
     /**
      * Constructor for a basic slime
@@ -27,30 +25,12 @@ public class BasicSlime extends Enemy {
         super(X, Y);
         attackDamage = 25f;
         health = 50f;
-        movementSpeed = 0.2f;
+        movementSpeed = baseMovementSpeed;
         attackCooldown = 0.7f;
         height = 0.7f;
         width = 0.7f;
         colRect = new Rectangle(X, Y, width, height);
         isDead = false;
-    }
-
-    /**
-     * Update method for basic slimes, the general behaviour that is to be applied each tick
-     *
-     * @param delta Variable used for global syncing, here used to appropriately apply the movement to each basic slime
-     */
-    public void update(float delta) {
-        float currentXPos = getX();
-
-        // Slime moving, currently from right to left
-        float newXPos = (currentXPos + movementSpeed * (delta * -1));
-        setX(newXPos);
-        colRect.setX(newXPos);
-        // Lose state, does not include any kind of "you lost"-screen or the like
-        if (newXPos <= -1) {
-            GameState.setGameState(MenuStates.LOSEMENU);
-        }
     }
 
     /**

@@ -1,15 +1,23 @@
 package se.chalmers.grouop8.pvz.model.enemies;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
+
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 
+/**
+ * Implemented class FastSlime, extends the Enemy abstract class and serves as a fast slime enemy in the game.
+ *
+ * <p>
+ * Serves as a faster enemy, as such primarily has faster movement speed.
+ * </p>
+ *
+ */
 public class FastSlime extends Enemy{
     // Attributes below are to be improved, works for now but don't like it that much
     final float baseMovementSpeed = 0.4f;
     float attackTimer = 0f;
     /**
-     * Constructor for a basic slime
+     * Constructor for a fast slime
      *
      */
     public FastSlime(float X, float Y) {
@@ -25,27 +33,7 @@ public class FastSlime extends Enemy{
     }
 
     /**
-     * Update method for basic slimes, the general behaviour that is to be applied each tick
-     *
-     * @param delta Variable used for global syncing, here used to appropriately apply the movement to each basic slime
-     */
-    public void update(float delta) {
-        float currentXPos = getX();
-
-        // Slime moving, currently from right to left
-        float newXPos = (currentXPos + movementSpeed * (delta * -1));
-        setX(newXPos);
-        colRect.setX(newXPos);
-        // Lose state, does not include any kind of "you lost"-screen or the like
-        if (newXPos <= -1) {
-            System.out.println("YOU LOST");
-            Gdx.app.exit();
-            System.exit(0);
-        }
-    }
-
-    /**
-     * Method for basic slimes to attack a tower and apply its damage to
+     * Method for fast slimes to attack a tower and apply its damage to
      *
      * @param delta Global time keeping for comparisons
      * @param tower Current tower that the method takes in to apply damage to and attack

@@ -1,5 +1,8 @@
 package se.chalmers.grouop8.pvz.model.enemies;
 import com.badlogic.gdx.math.Rectangle;
+
+import se.chalmers.grouop8.pvz.model.GameState;
+import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.events.EnemyDeathEvent;
 import se.chalmers.grouop8.pvz.model.events.EnemyDeathListener;
 import se.chalmers.grouop8.pvz.model.towers.Tower;
@@ -12,14 +15,14 @@ import se.chalmers.grouop8.pvz.model.towers.Tower;
  *
  */
 public abstract class Enemy {
-    private float Y; // Y-coordinate
-    private float X; // X-coordinate
-    float width;
-    float height;
-    float attackDamage;
-    float health;
-    float movementSpeed;
-    float attackCooldown;
+    protected float Y; // Y-coordinate
+    protected float X; // X-coordinate
+    protected float width;
+    protected float height;
+    protected float attackDamage;
+    protected float health;
+    protected float movementSpeed;
+    protected float attackCooldown;
 
     boolean isDead;
     protected Rectangle colRect;
@@ -37,7 +40,23 @@ public abstract class Enemy {
 
     public abstract void attackTower(float delta, Tower tower);
 
-    public abstract void update(float delta);
+    /**
+     * Update method for slimes, the general behaviour that is to be applied each tick
+     *
+     * @param delta Variable used for global syncing, here used to appropriately apply the movement to each basic slime
+     */
+    public void update(float delta) {
+        float currentXPos = getX();
+
+        // Slime moving, currently from right to left
+        float newXPos = (currentXPos + movementSpeed * (delta * -1));
+        setX(newXPos);
+        colRect.setX(newXPos);
+        // lose state
+        if (newXPos <= -1) {
+            GameState.setGameState(MenuStates.LOSEMENU);
+        }
+    }
 
     public float getY() {
         return Y;
