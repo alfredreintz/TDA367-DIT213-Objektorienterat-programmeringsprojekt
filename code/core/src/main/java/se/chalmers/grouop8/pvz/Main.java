@@ -12,6 +12,8 @@ import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.view.GameView;
 import se.chalmers.grouop8.pvz.view.menus.LoseMenuView;
 import se.chalmers.grouop8.pvz.view.menus.MainMenuView;
+import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.utils.ScreenUtils;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {

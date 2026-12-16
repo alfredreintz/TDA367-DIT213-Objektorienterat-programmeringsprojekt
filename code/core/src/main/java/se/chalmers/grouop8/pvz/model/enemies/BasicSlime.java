@@ -1,11 +1,11 @@
-package se.chalmers.grouop8.pvz.model.monsters;
+package se.chalmers.grouop8.pvz.model.enemies;
 
 import com.badlogic.gdx.math.Rectangle;
 
 import se.chalmers.grouop8.pvz.model.GameModel;
 import se.chalmers.grouop8.pvz.model.GameState;
 import se.chalmers.grouop8.pvz.model.MenuStates;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 
 /**
  * Implemented class BasicSlime, extends the Enemy abstract class and serves as the basic slime enemy in the game.
@@ -17,7 +17,6 @@ import se.chalmers.grouop8.pvz.model.plants.Tower;
  */
 public class BasicSlime extends Enemy {
 
-    private static final String name = "Slime";
     // Attributes below are to be improved, works for now but don't like it that much
     final float baseMovementSpeed = 0.2f; // Movement speed that is to be reverted to in case of temporary alterations
     float attackTimer = 0f;
@@ -35,10 +34,6 @@ public class BasicSlime extends Enemy {
         width = 0.7f;
         colRect = new Rectangle(X, Y, width, height);
         isDead = false;
-    }
-
-    public String getName() {
-        return name;
     }
 
     /**

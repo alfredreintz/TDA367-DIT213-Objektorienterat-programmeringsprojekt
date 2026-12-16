@@ -1,7 +1,4 @@
-package se.chalmers.grouop8.pvz.model.plants;
-
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+package se.chalmers.grouop8.pvz.model.towers;
 
 public class ShootingTower extends Tower {
     private final float shootCooldown;

@@ -7,8 +7,8 @@ import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
 // Enemy rendering, works by reading of an enemy storage in EnemyFactory and rendering all enemies inside it
 public class EnemyView {
-    SpriteBatch batch;
-    Texture idle1;
+    private final SpriteBatch batch;
+    private final Texture idle1;
 
     private float maxWidth = 0.7f;
     private float maxHeight = 0.7f;
@@ -22,7 +22,7 @@ public class EnemyView {
 
     public EnemyView(SpriteBatch batch){
         this.batch = batch;
-        idle1 = new Texture("enemies/slime_idle1.png");
+        idle1 = new Texture("enemies/basic_slime_idle1.png");
 
         scale = Math.min(maxWidth / idle1.getWidth(), maxHeight / idle1.getHeight());
         width = idle1.getWidth() * scale;

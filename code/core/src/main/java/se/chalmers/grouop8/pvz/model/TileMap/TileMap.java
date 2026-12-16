@@ -1,40 +1,66 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 import static com.badlogic.gdx.math.MathUtils.floor;
 
+import se.chalmers.grouop8.pvz.model.Bank;
 import se.chalmers.grouop8.pvz.model.CollisionHandler;
-import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
-import se.chalmers.grouop8.pvz.model.TowerDeathListener;
-import se.chalmers.grouop8.pvz.model.monsters.Enemy;
-import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
-import se.chalmers.grouop8.pvz.model.plants.Projectile;
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.enemies.Enemy;
+import se.chalmers.grouop8.pvz.model.enemies.EnemyFactory;
+import se.chalmers.grouop8.pvz.model.enemies.EnemyType;
+import se.chalmers.grouop8.pvz.model.events.EnemyDeathEvent;
+import se.chalmers.grouop8.pvz.model.events.EnemyDeathListener;
+import se.chalmers.grouop8.pvz.model.events.TowerDeathEvent;
+import se.chalmers.grouop8.pvz.model.events.TowerDeathListener;
+import se.chalmers.grouop8.pvz.model.towers.ProductionTower;
+import se.chalmers.grouop8.pvz.model.towers.Projectile;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 
-public class TileMap implements TowerDeathListener {
+public class TileMap implements TowerDeathListener, EnemyDeathListener {
 
     private static Tower[][] tiles;
-    private int rows;
-    private int columns;
+    private final int rows;
+    private final int columns;
 
     private final CollisionHandler collisionHandler = new CollisionHandler();
     private final TowerRenderMapper towerMapper = new TowerRenderMapper();
     private final EnemyRenderMapper enemyMapper = new EnemyRenderMapper();
     private final ProjectileRenderMapper projMapper = new ProjectileRenderMapper();
+    private final Bank bank;
 
+    float spawnTimerCount = 10f;
+    static final float spawnTimerThreshold = 15f;
+
+    ArrayList<Enemy> enemyList = new ArrayList<>();
     static ArrayList<Tower> towerList;
 
-    public TileMap(int columns, int rows) {
+    public TileMap(int columns, int rows, Bank bank) {
+        if (bank == null){
+            throw new IllegalArgumentException("Bank object can not be null");
+        }
+
+        if (columns <= 0 || rows <= 0){
+            throw new IllegalArgumentException("Columns or rows need to be a positive integer");
+        }
+
         
         tiles = new Tower[columns][rows];
         towerList = new ArrayList<>();
         this.columns = columns;
         this.rows = rows;
+        this.bank = bank;
     }
 
     public Tower[][] getTiles() {
-        return tiles.clone();
+        if (this.tiles != null){
+            return tiles.clone();
+        }
+        else{
+            return null;
+        }
+
     }
 
     /**
@@ -79,10 +105,19 @@ public class TileMap implements TowerDeathListener {
             return false;
         }
 
-        System.out.println("tower placed");
+        if (x > this.columns || y > this.rows){
+            throw new IllegalArgumentException("x or y - coordinates can not be outside of the tile map");
+        }
+
+        if (tower == null){
+            throw new IllegalArgumentException("Tower object can not be null");
+        }
 
         tiles[x][y] = tower;
         tower.addDeathListener(this);
+        if (tower instanceof ProductionTower) {
+            ((ProductionTower) tower).setProductionListener(bank);
+        }
         return true;
     }
 
@@ -91,24 +126,39 @@ public class TileMap implements TowerDeathListener {
      *
      * @param x the first index for the tile matrix
      * @param y the second index for the tile matris
+     * @return true if a tower on an occupied square was removed
      */
-    public void removeTower(int x, int y) {
+    public boolean removeTower(int x, int y) {
+        if (x < 0 || y < 0){
+            return false;
+        }
+        if (x > this.columns || y > this.rows){
+            return false;
+        }
+        boolean occupied = tiles[x][y] != null;
         tiles[x][y] = null;
+        return occupied;
     }
 
     /**
-     * The function get its position and prepares to remove the plant from the grid.
+     * The function get its position and prepares to remove the tower from the grid.
      *
-     * @param event that triggers if a plant dies
+     * @param event that triggers if a tower dies
      */
     @Override
-    public void onPlantDeath(TowerDeathEvent event) {
-        Tower deadTower = event.getPlant();
+    public void onTowerDestruction(TowerDeathEvent event) {
+        Tower deadTower = event.getTower();
 
         int row = floor(deadTower.getRow());
         int column = floor(deadTower.getColumn());
 
         removeTower(column, row);
+    }
+
+    @Override
+    public void onEnemyDeath(EnemyDeathEvent event) {
+        Enemy deadEnemy = event.getEnemy();
+        enemyList.remove(deadEnemy);
     }
 
     /**
@@ -124,18 +174,32 @@ public class TileMap implements TowerDeathListener {
     }
 
     public void update(float delta) {
+        if (delta < 0){
+            throw new IllegalArgumentException("Delta-time can not be a negative number");
+        }
+        spawnTimerCount += delta;
+        if (spawnTimerCount >= spawnTimerThreshold) {
+            Random random = new Random();
+            Enemy enemy = EnemyFactory.createEnemy(EnemyType.values()[random.nextInt(EnemyType.values().length)]);
+            enemy.setDeathListener(this);
+            enemyList.add(enemy);
+            spawnTimerCount = 0f;
+        }
+
+        for (Enemy enemy : enemyList) {
+            enemy.update(delta);
+        }
+
         towerList = new ArrayList<>();
 
         for (int i = 0; i < columns; i++) {
             for (int j = 0; j < rows; j++) {
                 if (tiles[i][j] != null) {
                     towerList.add(tiles[i][j]);
-
                 }
             }
         }
-
-        collisionHandler.update(delta, towerList, EnemyFactory.getSpawnedEnemies());
+        collisionHandler.update(delta, towerList, enemyList);
     }
 
     /**
@@ -145,7 +209,7 @@ public class TileMap implements TowerDeathListener {
     public RenderData createRenderData() {
         ArrayList<RenderEntity> entities = new ArrayList<>();
 
-        for (Enemy enemy : EnemyFactory.getSpawnedEnemies()) {
+        for (Enemy enemy : enemyList) {
             entities.add(enemyMapper.createEntity(enemy));
         }
 

@@ -1,11 +1,9 @@
-package se.chalmers.grouop8.pvz.model.plants;
+package se.chalmers.grouop8.pvz.model.towers;
 
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import se.chalmers.grouop8.pvz.model.Positionable;
-import se.chalmers.grouop8.pvz.model.TowerDeathEvent;
-import se.chalmers.grouop8.pvz.model.TowerDeathListener;
+import se.chalmers.grouop8.pvz.model.events.TowerDeathEvent;
+import se.chalmers.grouop8.pvz.model.events.TowerDeathListener;
 
 import java.util.ArrayList;
 
@@ -77,7 +75,7 @@ public abstract class Tower extends Positionable implements HasType {
     }
 
     /**
-     * Notifies the listeners (the garden) about the plants death and that it should be removed
+     * Notifies the listeners (the tileMap) about the towers destruction and that it should be removed
      */
     public void die() {
         if (dead) {
@@ -88,16 +86,16 @@ public abstract class Tower extends Positionable implements HasType {
 
         TowerDeathEvent event = new TowerDeathEvent(this);
         for (TowerDeathListener listener : new ArrayList<>(deathListeners)) {
-            listener.onPlantDeath(event);
+            listener.onTowerDestruction(event);
         }
 
         deathListeners.clear();
     }
 
     /**
-     * Simply removes health from the plant, if it "dies" it triggers the die() function.
+     * Simply removes health from the tower, if it "dies" it triggers the die() function.
      *
-     * @param damage how much damage the plant should take
+     * @param damage how much damage the tower should take
      */
     public void removeHealth(float damage) {
         if (health <= 0 || dead) {

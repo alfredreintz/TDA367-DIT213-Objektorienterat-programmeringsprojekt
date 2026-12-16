@@ -3,15 +3,13 @@ package se.chalmers.grouop8.pvz.model;
 import java.util.ArrayList;
 
 import com.badlogic.gdx.Gdx;
-
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
-import se.chalmers.grouop8.pvz.model.monsters.EnemyFactory;
-import se.chalmers.grouop8.pvz.model.monsters.EnemyType;
-import se.chalmers.grouop8.pvz.model.plants.TowerType;
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
+
+import java.util.ArrayList;
 
 public class GameModel {
-    private static ArrayList<TowerType> towers;
-    private static Shop shop;
+    private static final static Shop shop;
     static TileMap tileMap;
     static EnemyFactory enemyFact;
     static int savedColumns;
@@ -30,12 +28,24 @@ public class GameModel {
         shop = new Shop(towers, new Bank(startingResources));
         tileMap = new TileMap(columns, rows);
         enemyFact = new EnemyFactory();
+        ArrayList<TowerType> towers = new ArrayList<>();
+
+        for (TowerType type : TowerType.values()) {
+            if (type != TowerType.ShootingTower) {
+                towers.add(type);
+            }
+        }
+
+        Bank bank = new Bank(100);
+        shop = new Shop(towers, bank);
+        tileMap = new TileMap(columns, rows, bank);
+        tileMap.create();
         GameState.setGameState(MenuStates.MAINMENU);
     }
 
     public static TileMap getTileMap() {
         return tileMap;
-    } 
+    }
 
     public Shop getShop(){
         return shop;
@@ -61,12 +71,5 @@ public class GameModel {
         float delta = getDelta();
         shop.update(delta);
         tileMap.update(delta);
-        spawnTimerCount += delta;
-        // Can arguably be moved to the enemy factory, but can also be argued that the current game model in large should handle the spawning intervals
-        // For the sake of this project, this is most likely fine
-        if (spawnTimerCount >= spawnTimerThreshold) {
-            enemyFact.createEnemy(EnemyType.BASICSLIME);
-            spawnTimerCount = 0f;
-        }   enemyFact.updateEnemies();
     }
 }

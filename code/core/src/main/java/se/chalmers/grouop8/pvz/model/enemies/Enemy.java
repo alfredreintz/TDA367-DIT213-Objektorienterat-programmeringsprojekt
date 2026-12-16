@@ -1,12 +1,13 @@
-package se.chalmers.grouop8.pvz.model.monsters;
+package se.chalmers.grouop8.pvz.model.enemies;
 import com.badlogic.gdx.math.Rectangle;
-
-import se.chalmers.grouop8.pvz.model.plants.Tower;
+import se.chalmers.grouop8.pvz.model.events.EnemyDeathEvent;
+import se.chalmers.grouop8.pvz.model.events.EnemyDeathListener;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
 /**
- * Abstract class for monsters to extend from.
+ * Abstract class for enemies to extend from.
  *
  * <p>
- * Each monster requires a health value, an attack damage value, an attack cooldown value and a movement speed value as basics
+ * Each enemy requires a health value, an attack damage value, an attack cooldown value and a movement speed value as basics
  * </p>
  *
  */
@@ -19,13 +20,19 @@ public abstract class Enemy {
     float health;
     float movementSpeed;
     float attackCooldown;
+
     boolean isDead;
-    // TODO: Doublecheck if protected is right here
-    protected Rectangle colRect; // Collision rectangle, not in constructor as it is supposed to be a constant for the inheritors
+    protected Rectangle colRect;
+
+    private EnemyDeathListener listener;
 
     public Enemy(float X, float Y) {
         this.X = X;
         this.Y = Y;
+    }
+
+    public boolean isDead() {
+        return isDead;
     }
 
     public abstract void attackTower(float delta, Tower tower);
@@ -85,7 +92,12 @@ public abstract class Enemy {
         if (health <= 0) {
             isDead = true;
             movementSpeed = 0f;
+            listener.onEnemyDeath(new EnemyDeathEvent(this));
+
         }
     }
 
+    public void setDeathListener(EnemyDeathListener listener) {
+        this.listener = listener;
+    }
 }

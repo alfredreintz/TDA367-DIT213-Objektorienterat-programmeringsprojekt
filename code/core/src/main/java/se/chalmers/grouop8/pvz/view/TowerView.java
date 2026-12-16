@@ -8,7 +8,6 @@ import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 // ... we probably need to abstract this a lot more later on
 public class TowerView {
     private SpriteBatch batch;
-    private Texture crossbowTexture;
 
     private float maxWidth = 0.9f;
     private float maxHeight = 0.9f;
@@ -18,11 +17,12 @@ public class TowerView {
 
     public TowerView(SpriteBatch batch){
         this.batch = batch;
-        crossbowTexture = new Texture("towers/spr_tower_crossbow.png");
+    }
 
-        scale = Math.min(maxWidth / crossbowTexture.getWidth(), maxHeight / crossbowTexture.getHeight());
-        width = crossbowTexture.getWidth() * scale;
-        height = crossbowTexture.getHeight() * scale;
+    public void setScale(Texture texture) {
+        scale = Math.min(maxWidth / texture.getWidth(), maxHeight / texture.getHeight()) ;
+        width = texture.getWidth() * scale;
+        height = texture.getHeight() * scale;
     }
 
     /**
@@ -32,8 +32,10 @@ public class TowerView {
     public void render(RenderEntity entity) {
         batch.begin();
 
+        Texture texture = new Texture("towers/spr_" + entity.getRender()[0] + ".png");
+        setScale(texture);
         batch.draw(
-            new Texture("towers/spr_" + entity.getRender()[0] + ".png"),
+            texture,
             entity.getColumn() + 0.25f,
             entity.getRow() + 0.05f,
             width,

@@ -1,6 +1,9 @@
 package se.chalmers.grouop8.pvz.model;
 
 
+import se.chalmers.grouop8.pvz.model.events.ResourceProducedEvent;
+import se.chalmers.grouop8.pvz.model.events.ResourceProducedListener;
+
 /**
  * Represents the player in the game.
  *
@@ -9,7 +12,7 @@ package se.chalmers.grouop8.pvz.model;
  * </p>
  *
  */
-public class Bank {
+public class Bank implements ResourceProducedListener {
     private final static int resourceTick = 25; // Amount by which resources increase every interval
     private final static float interval = 10f; // Size of time interval
 
@@ -52,12 +55,21 @@ public class Bank {
 
     /**
      * Adds resources to the player. Used by {@link #update(float)}, but also
-     * intended for other uses, like selling plants.
+     * intended for other uses, like selling towers.
      *
      * @param addAmount the number of resources to add
      */
     public void addResources(int addAmount){
         resources += addAmount;
+    }
+
+    /**
+     * Allows ProductionTowers to send an event when a production of resources is happening and add it to the bank
+     * @param event The event class containing the amount of resources.
+     */
+    @Override
+    public void onResourceProduced(ResourceProducedEvent event) {
+        this.addResources(event.getAmount());
     }
 
     /**
