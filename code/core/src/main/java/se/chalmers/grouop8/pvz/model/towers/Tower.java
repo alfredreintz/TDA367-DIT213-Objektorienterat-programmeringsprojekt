@@ -36,6 +36,10 @@ public abstract class Tower extends Positionable implements HasType {
         }
     }
 
+    public float getHealth() {
+        return health;
+    }
+
     public Rectangle getHitBox() {
         return hitBox;
     }

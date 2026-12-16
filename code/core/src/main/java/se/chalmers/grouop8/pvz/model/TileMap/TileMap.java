@@ -1,6 +1,7 @@
 package se.chalmers.grouop8.pvz.model.TileMap;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import static com.badlogic.gdx.math.MathUtils.floor;
@@ -206,7 +207,7 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
                 }
             }
         }
-        collisionHandler.update(delta, towerList, enemyList);
+        collisionHandler.update(delta, towerList, (ArrayList<Enemy>) enemyList.clone());
     }
 
     /**
