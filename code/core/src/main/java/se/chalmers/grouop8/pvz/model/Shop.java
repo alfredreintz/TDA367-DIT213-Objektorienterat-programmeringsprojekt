@@ -18,13 +18,14 @@ public class Shop {
 
     private boolean shopOpen;
 
-    private boolean isRightOriented;
-
     private static Bank bank;
 
     private int shopColumn;
 
     private int shopRow;
+
+    private int towerSellValue;
+
 
 
 
@@ -42,6 +43,7 @@ public class Shop {
         this.shopOpen = false;
         this.shopColumn = 0;
         this.shopRow = 0;
+        this.towerSellValue = 25;
     }
 
 
@@ -57,6 +59,10 @@ public class Shop {
      */
     public boolean isShopOpen() {
         return shopOpen;
+    }
+
+    public int getTowerSellValue() {
+        return towerSellValue;
     }
 
 

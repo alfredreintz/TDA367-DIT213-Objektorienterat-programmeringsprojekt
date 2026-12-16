@@ -119,7 +119,7 @@ public class TileMapController extends InputAdapter {
                 int mouseIntY = flooredCoordinates[1];
 
                 if (tileMap.removeTower(mouseIntX, mouseIntY)) {
-                    shop.addResources(25);
+                    shop.addResources(shop.getTowerSellValue());
                 }
                 return true;
             }
