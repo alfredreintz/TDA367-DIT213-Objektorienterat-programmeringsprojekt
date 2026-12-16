@@ -10,8 +10,7 @@ import se.chalmers.grouop8.pvz.model.GameState;
 import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.view.GameView;
-import se.chalmers.grouop8.pvz.view.menus.LoseMenuView;
-import se.chalmers.grouop8.pvz.view.menus.MainMenuView;
+import se.chalmers.grouop8.pvz.view.menus.MenuView;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
@@ -19,8 +18,7 @@ public class Main extends ApplicationAdapter {
     FitViewport viewport;
     GameModel model;
     GameController gameController;
-    MainMenuView mainMenuView;
-    LoseMenuView loseMenuView;
+    MenuView MenuView;
 
     @Override
     public void create() {
@@ -28,8 +26,7 @@ public class Main extends ApplicationAdapter {
         model = new GameModel(ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS);
         gameView = new GameView(viewport, ModelConfig.WIDTH_COLUMNS, ModelConfig.HEIGHT_COLUMNS, model.getShop());
         gameController = new GameController(viewport, GameModel.getTileMap(), model.getShop());
-        mainMenuView = new MainMenuView();
-        loseMenuView = new LoseMenuView();
+        MenuView = new MenuView(viewport);
     }
 
     @Override
@@ -37,20 +34,10 @@ public class Main extends ApplicationAdapter {
         ScreenUtils.clear(0, 0, 0,0);
         viewport.apply();
         gameView.render(GameModel.getTileMap().createRenderData());
-
+        model.update();
         MenuStates gameState = GameState.getGameState();
-        if (null != gameState) switch (gameState) {
-            case GAME:
-                model.update();
-                break;
-            case MAINMENU:
-                mainMenuView.render(model.getDelta());
-                break;
-            case LOSEMENU:
-                loseMenuView.render(model.getDelta());
-                break;
-            default:
-                break;
+        if (gameState != MenuStates.GAME) {
+            MenuView.render(model.getDelta(), gameState);
         }
     }
 

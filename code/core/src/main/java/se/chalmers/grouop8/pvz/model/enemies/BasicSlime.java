@@ -2,9 +2,6 @@ package se.chalmers.grouop8.pvz.model.enemies;
 
 import com.badlogic.gdx.math.Rectangle;
 
-import se.chalmers.grouop8.pvz.model.GameModel;
-import se.chalmers.grouop8.pvz.model.GameState;
-import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 
 /**
@@ -34,27 +31,6 @@ public class BasicSlime extends Enemy {
         width = 0.7f;
         colRect = new Rectangle(X, Y, width, height);
         isDead = false;
-    }
-
-    /**
-     * Update method for basic slimes, the general behaviour that is to be applied each tick
-     *
-     * @param delta Variable used for global syncing, here used to appropriately apply the movement to each basic slime
-     */
-    public void update(float delta) {
-        float currentXPos = getX();
-
-        // Slime moving, currently from right to left
-        float newXPos = (currentXPos + movementSpeed * (delta * -1));
-        setX(newXPos);
-        colRect.setX(newXPos);
-        // Lose state, does not include any kind of "you lost"-screen or the like
-        if (newXPos <= -1) {
-            GameState.setGameState(MenuStates.LOSEMENU);
-            // TODO: Improve the call of this method, wont work to have it only called from one slime class' position, e.g another type of slime gets to the xpos
-            // Should be moved to TileMap where logic for enemies can be called
-            GameModel.loseReset();
-        }
     }
 
     /**

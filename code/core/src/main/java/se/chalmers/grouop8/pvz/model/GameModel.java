@@ -28,7 +28,6 @@ public class GameModel {
         Bank bank = new Bank(startingResources);
         shop = new Shop(towers, bank);
         tileMap = new TileMap(columns, rows, bank);
-        GameState.setGameState(MenuStates.MAINMENU);
     }
 
     public static TileMap getTileMap() {
@@ -43,8 +42,7 @@ public class GameModel {
         return Gdx.graphics.getDeltaTime();
     }
 
-    public static void loseReset() {
-        GameState.setGameState(MenuStates.LOSEMENU);
+    public static void reset() {
         ArrayList<TowerType> towers = new ArrayList<>();
 
         for (TowerType type : TowerType.values()) {
@@ -61,8 +59,10 @@ public class GameModel {
      * Updates every game tick and creates + updates all enemies.
      */
     public void update() {
-        float delta = getDelta();
-        shop.update(delta);
-        tileMap.update(delta);
+        if (GameState.getGameState() == MenuStates.GAME) {
+            float delta = getDelta();
+            shop.update(delta);
+            tileMap.update(delta);
+        }
     }
 }

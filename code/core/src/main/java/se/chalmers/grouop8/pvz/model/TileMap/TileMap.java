@@ -33,8 +33,8 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
     private float spawnTimerCount = 10f;
     private static final float spawnTimerThreshold = 15f;
 
-    ArrayList<Enemy> enemyList = new ArrayList<>();
-    static ArrayList<Tower> towerList;
+    private ArrayList<Enemy> enemyList = new ArrayList<>();
+    private static ArrayList<Tower> towerList;
 
     public TileMap(int columns, int rows, Bank bank) {
         if (bank == null){
@@ -89,6 +89,14 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
 
     public int getColumns() {
         return columns;
+    }
+
+    public ArrayList<Enemy> getEnemyList() {
+        return enemyList;
+    }
+
+    public ArrayList<Tower> getTowerList() {
+        return towerList;
     }
 
     /**
