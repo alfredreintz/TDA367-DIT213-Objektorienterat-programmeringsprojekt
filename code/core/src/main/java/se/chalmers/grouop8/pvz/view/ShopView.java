@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
 
@@ -24,52 +25,76 @@ public class ShopView {
     private final SpriteBatch batch;
     private final BitmapFont resourcesFont;
     private final BitmapFont towerResourcesFont;
+    private final BitmapFont resourceIconFont;
 
-    private Texture shopResourcesTexture;
-    private Texture shopBoxTexture;
-    private Texture shopTowerTexture;
-    private Sprite shopResourcesSprite;
-    private Array<Sprite> shopBoxSprites;
-    private Array<Sprite> shopTowersSprites;
-//    private float scale;
-//    private float width;
-//    private float height;
     private Viewport viewport;
     private Shop shop;
-    private Texture selectedSquareTexture;
-    private Sprite selectedSquareSprite;
 
-    public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont resourcesFont, BitmapFont towerResourcesFont, Viewport viewport, Shop shop) {
+    private Array<Sprite> shopBoxSprites = new Array<>();;
+    private Array<Sprite> shopTowersSprites = new Array<>();;
+    private final Texture shopResourcesTexture = new Texture("resources_box.png");;
+    private final Texture shopBoxTexture = new Texture("shop_box.png");;
+    private final Texture shopTowerTexture = new Texture("towers/spr_tower_crossbow.png");;
+    private final Texture selectedSquareTexture = new Texture("selected_square.png");
+    private final Texture resourceIconTexture = new Texture("resource_icon.png");;
+    private final Sprite shopResourcesSprite = new Sprite(shopResourcesTexture);;
+    private final Sprite resourceIconSprite = new Sprite(resourceIconTexture);;
+    private final Sprite selectedSquareSprite = new Sprite(selectedSquareTexture);;
+
+    // Many of these fields can be local variables inside either the constructor or in the render() method
+    // ... but keeping them as global private variables increases readability inside the methods
+    // ... makes it easier to reuse the variables in a new method (OCP)
+    private final int selectedSquareSpriteWidth = 1;
+    private final int selectedSquareSpriteHeight = 1;
+    private final int shopResourcesSpriteWidth = 1;
+    private final int shopResourcesSpriteHeight = 1;
+    private final float resourceIconSpriteWidth = 0.5f;
+    private final float resourceIconSpriteHeight = 0.5f;
+    private final float resourceIconSpriteX = 0.2f;
+    private final float resourceIconSpriteY = ModelConfig.HEIGHT_COLUMNS - 0.7f;
+    private final String towerTexturesLocationStartsWith = "towers/spr_";
+    private final String towerTexturesLocationEndsWith = ".png";
+    private final int shopBoxSpritesWidth = 1;
+    private final int shopBoxSpritesHeight = 1;
+    private final float shopTowersSpritesWidth = 0.5f;
+    private final float shopTowersSpritesHeight = 0.7f;
+    private final float selectedTileOffset = 1;
+    private final float resourceIconFontX = 0.8f;
+    private final float resourceIconFontY = ModelConfig.HEIGHT_COLUMNS - 0.35f;
+    private float towerResourcesFontX;
+    private float towerResourcesFontY;
+    private float resourcesFontX;
+    private float resourcesFontY;
+    private float shopTowersSpritesX;
+    private float shopTowersSpritesY;
+
+    public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont resourcesFont, BitmapFont towerResourcesFont, BitmapFont resourceIconFont, Viewport viewport, Shop shop) {
         this.shapeRenderer = shapeRenderer;
         this.batch = batch;
         this.viewport = viewport;
         this.shop = shop;
         this.resourcesFont = resourcesFont;
+        this.resourceIconFont = resourceIconFont;
         this.towerResourcesFont = towerResourcesFont;
 
 
-        // This is not dynamic atm, trying to find an abstracted way of adding textures for towers related to tower objects
-        this.selectedSquareTexture = new Texture("selected_square.png");
-        this.selectedSquareSprite = new Sprite(selectedSquareTexture);
-        selectedSquareSprite.setSize(1, 1);
-        this.shopResourcesTexture = new Texture("resources_box.png");
-        this.shopResourcesSprite = new Sprite(shopResourcesTexture);
-        this.shopBoxTexture = new Texture("shop_box.png");
-        this.shopTowerTexture= new Texture("towers/spr_tower_crossbow.png");
-        shopBoxSprites = new Array<>();
-        shopTowersSprites = new Array<>();
+        selectedSquareSprite.setSize(selectedSquareSpriteWidth, selectedSquareSpriteHeight);
+        shopResourcesSprite.setSize(shopResourcesSpriteWidth, shopResourcesSpriteHeight);
+        resourceIconSprite.setSize(resourceIconSpriteWidth, resourceIconSpriteHeight);
+        resourceIconSprite.setX(resourceIconSpriteX);
+        resourceIconSprite.setY(resourceIconSpriteY);
+
         for (String texture : TowerRenderMapper.textures) {
-            shopTowersSprites.add(new Sprite(new Texture("towers/spr_" + texture + ".png")));
+            shopTowersSprites.add(new Sprite(new Texture(towerTexturesLocationStartsWith + texture + towerTexturesLocationEndsWith)));
         }
         for (int i = 0; i < shopTowersSprites.size; i++) {
             shopBoxSprites.add(new Sprite(shopBoxTexture));
         }
-        shopResourcesSprite.setSize(1, 1);
         for (Sprite sprite : shopBoxSprites) {
-            sprite.setSize(1, 1);
+            sprite.setSize(shopBoxSpritesWidth, shopBoxSpritesHeight);
         }
         for (Sprite sprite : shopTowersSprites) {
-            sprite.setSize(0.5f, 0.7f);
+            sprite.setSize(shopTowersSpritesWidth, shopTowersSpritesHeight);
         }
     }
 
@@ -78,21 +103,22 @@ public class ShopView {
      *
      * Draws the visual objects that the shop consists of
      */
-    void render(ArrayList textures) {
+    void render() {
         batch.begin();
         batch.setProjectionMatrix(viewport.getCamera().combined);
-//
+        resourceIconSprite.draw(batch);
+
+        int avaliableResources = shop.getResourceAmount();
+        resourceIconFont.draw(batch, "" + avaliableResources, resourceIconFontX, resourceIconFontY);
         if (shop.isShopOpen()) {
 
-            selectedSquareSprite.setX(shop.getShopColumn() - 1);
-            selectedSquareSprite.setY(shop.getShopRow() - 1);
+            selectedSquareSprite.setX(shop.getShopColumn() - selectedTileOffset);
+            selectedSquareSprite.setY(shop.getShopRow() - selectedTileOffset);
             selectedSquareSprite.draw(batch);
 
-            shopResourcesSprite.setX(shop.getShopColumn() - 1);
+            shopResourcesSprite.setX(shop.getShopColumn() - selectedTileOffset);
             shopResourcesSprite.setY(shop.getShopRow());
             shopResourcesSprite.draw(batch);
-            int avaliableResources = shop.getResourceAmount();
-            resourcesFont.draw(batch, "" + avaliableResources, shop.getShopColumn() - 0.5f, shop.getShopRow() + 0.57f);
             for (int i = 0; i < shopTowersSprites.size; i++) {
                 shopBoxSprites.get(i).setX(shop.getShopColumn() + i);
                 shopBoxSprites.get(i).setY(shop.getShopRow());
@@ -104,13 +130,22 @@ public class ShopView {
                 } else {
                     towerResourcesFont.setColor(Color.WHITE);
                 }
-                towerResourcesFont.draw(batch, "" + towerCost, shop.getShopColumn() + 0.1f + i, shop.getShopRow() + 0.2f);
+                towerResourcesFontX = shop.getShopColumn() + 0.1f;
+                towerResourcesFontY = shop.getShopRow() + 0.2f;
 
+                towerResourcesFont.draw(batch, "" + towerCost, towerResourcesFontX, towerResourcesFontY);
+
+                shopTowersSpritesX = shop.getShopColumn() + i + 0.25f;
+                shopTowersSpritesY = shop.getShopColumn() + i + 0.25f;
 
                 shopTowersSprites.get(i).setX(shop.getShopColumn() + i + 0.25f);
                 shopTowersSprites.get(i).setY(shop.getShopRow() +0.1f);
                 shopTowersSprites.get(i).draw(batch);
             }
+            resourcesFontX = shop.getShopColumn() - 0.5f;
+            resourcesFontY = shop.getShopRow() + 0.57f;
+
+            resourcesFont.draw(batch, "" + avaliableResources, resourceIconFontX, resourcesFontY);
 
         }
         batch.end();

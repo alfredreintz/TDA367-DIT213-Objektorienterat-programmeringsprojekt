@@ -53,7 +53,7 @@ public class TileMapTest {
     @Test
     void findTileFloorsCoordinates() {
         Integer[] coords = tileMap.findTile(3.9f, 2.1f);
-        assertEquals(new Integer[]{3, 2}, coords);
+        assertTrue(coords[0] == 3 && coords[1] == 2);
     }
 }
 
