@@ -11,9 +11,15 @@ public class TowerView {
 
     private float maxWidth = 0.9f;
     private float maxHeight = 0.9f;
+    private final float entityColumnOffsetX = 0.25f;
+    private final float entityColumnOffsetY = 0.05f;
+    private final String towerTexturesLocationStartsWith = "towers/spr_";
+    private final String towerTexturesLocationEndsWith = ".png";
+
     private float scale;
     private float width;
     private float height;
+
 
     public TowerView(SpriteBatch batch){
         this.batch = batch;
@@ -32,12 +38,12 @@ public class TowerView {
     public void render(RenderEntity entity) {
         batch.begin();
 
-        Texture texture = new Texture("towers/spr_" + entity.getRender()[0] + ".png");
+        Texture texture = new Texture(towerTexturesLocationStartsWith + entity.getRender()[0] + towerTexturesLocationEndsWith);
         setScale(texture);
         batch.draw(
             texture,
-            entity.getColumn() + 0.25f,
-            entity.getRow() + 0.05f,
+            entity.getColumn() + entityColumnOffsetX,
+            entity.getRow() + entityColumnOffsetY,
             width,
             height);
 

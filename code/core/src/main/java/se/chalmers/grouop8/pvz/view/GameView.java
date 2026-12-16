@@ -35,6 +35,8 @@ public class GameView {
     private FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
     private BitmapFont resourcesFont;
     private BitmapFont towerResourcesxFont;
+    private BitmapFont resourceIconFont;
+
 
     private final ShopView shopView;
 
@@ -48,9 +50,15 @@ public class GameView {
         towerResourcesxFont = generator.generateFont(parameter);
         towerResourcesxFont.setUseIntegerPositions(false);
         towerResourcesxFont.getData().setScale(1f / 100f);
+
+        parameter.size = 30;
+        resourceIconFont = generator.generateFont(parameter);
+        resourceIconFont.setUseIntegerPositions(false);
+        resourceIconFont.getData().setScale(1f / 100f);
+
         generator.dispose();
 
-        shopView = new ShopView(shapeRenderer, batch, resourcesFont, towerResourcesxFont, viewport, shop);
+        shopView = new ShopView(shapeRenderer, batch, resourcesFont, towerResourcesxFont, resourceIconFont, viewport, shop);
 
         this.viewport = viewport;
         this.shop = shop;
@@ -89,6 +97,6 @@ public class GameView {
             }
         }
 
-        shopView.render(TowerRenderMapper.textures);
+        shopView.render();
     }
 }
