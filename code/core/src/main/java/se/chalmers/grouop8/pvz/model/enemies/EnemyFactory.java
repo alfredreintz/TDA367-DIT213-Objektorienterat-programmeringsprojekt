@@ -21,7 +21,7 @@ public class EnemyFactory {
             case BASICSLIME:
                 // Spawn a slime in a random row (between 0 and the HEIGHT_COLUMNS variable) and in the column outside of the bounds that we see
                 // This is to make the slime walk into the map instead of spawning directly on it
-                return new BasicSlime(ModelConfig.WIDTH_COLUMNS - 4f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
+                return new BasicSlime(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
 
             case FATSLIME:
                 return new FatSlime(ModelConfig.WIDTH_COLUMNS + 1f, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
