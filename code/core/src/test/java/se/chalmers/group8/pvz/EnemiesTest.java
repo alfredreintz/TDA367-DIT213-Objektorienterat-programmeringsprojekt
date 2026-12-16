@@ -1,0 +1,88 @@
+package se.chalmers.group8.pvz;
+
+import org.junit.jupiter.api.Test;
+import se.chalmers.grouop8.pvz.model.enemies.Enemy;
+import se.chalmers.grouop8.pvz.model.enemies.EnemyFactory;
+import se.chalmers.grouop8.pvz.model.enemies.EnemyType;
+import se.chalmers.grouop8.pvz.model.enemies.FastSlime;
+import se.chalmers.grouop8.pvz.model.towers.Tower;
+import se.chalmers.grouop8.pvz.model.towers.TowerFactory;
+import se.chalmers.grouop8.pvz.model.towers.TowerType;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Tests for all the enemies
+ */
+public class EnemiesTest {
+
+    @Test
+    void fastSlimeIsFasterThanAllSlimes(){
+        Enemy fastSlime = EnemyFactory.createEnemy(EnemyType.FASTSLIME);
+        Enemy basicSlime = EnemyFactory.createEnemy(EnemyType.BASICSLIME);
+        Enemy fatSlime = EnemyFactory.createEnemy(EnemyType.FATSLIME);
+
+        assertTrue(fastSlime.getMovementSpeed() > basicSlime.getMovementSpeed());
+        assertTrue(fastSlime.getMovementSpeed() > fatSlime.getMovementSpeed());
+    }
+
+    @Test
+    void removeHealthTakesAwayExpectedAmount(){
+        Enemy fastSlime = EnemyFactory.createEnemy(EnemyType.FASTSLIME);
+
+        float healthBefore = fastSlime.getHealth();
+        float expectedHealth = healthBefore - 5;
+        fastSlime.removeHealth(5);
+        assertEquals(expectedHealth, fastSlime.getHealth());
+    }
+
+    @Test
+    void enemyDiesWhenHealthIsEqualToOrBelowZero() {
+        // Health below zero
+        Enemy belowZeroSlime = EnemyFactory.createEnemy(EnemyType.FASTSLIME);
+        belowZeroSlime.setDeathListener(event -> {});
+        belowZeroSlime.removeHealth(1010012);
+        assertTrue(belowZeroSlime.isDead());
+
+        // Health equal to zero
+        Enemy zeroSlime = EnemyFactory.createEnemy(EnemyType.FASTSLIME);
+        zeroSlime.setDeathListener(event -> {});
+        zeroSlime.removeHealth(zeroSlime.getHealth());
+        assertTrue(belowZeroSlime.isDead());
+    }
+
+
+    @Test
+    void updateMovesSlimeLeftAndUpdatesHitbox() {
+        FastSlime slime = new FastSlime(5f, 2f);
+        float delta = 0.5f;
+        float expectedX = 4.8f;
+
+        slime.update(delta);
+
+        assertEquals(expectedX, slime.getX());
+        assertEquals(expectedX, slime.getHitBox().x);
+        assertEquals(2f, slime.getY());
+    }
+
+    @Test
+    void attackTowerRemovesMovementSpeed(){
+        Enemy slime = EnemyFactory.createEnemy(EnemyType.FASTSLIME);
+        Tower tower = TowerFactory.CreateTower(TowerType.CannonTower,0,0);
+
+        slime.attackTower(0.4f, tower);
+        assertEquals(0, slime.getMovementSpeed());
+    }
+
+    @Test
+    void deadSlimeCantMove(){
+        Enemy fastSlime = EnemyFactory.createEnemy(EnemyType.FASTSLIME);
+        fastSlime.setDeathListener(event -> {});
+
+        float xPositionBeforeDying = fastSlime.getX();
+        fastSlime.removeHealth(999999);
+        fastSlime.update(0.4f);
+        assertEquals(fastSlime.getX(), xPositionBeforeDying);
+    }
+
+}

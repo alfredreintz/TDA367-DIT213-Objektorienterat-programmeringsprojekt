@@ -51,7 +51,13 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
     }
 
     public Tower[][] getTiles() {
-        return tiles.clone();
+        if (this.tiles != null){
+            return tiles.clone();
+        }
+        else{
+            return null;
+        }
+
     }
 
     /**
