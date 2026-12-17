@@ -63,14 +63,17 @@ public class GameView implements Disposeable{
         this.towerView = new TowerView(batch);
         this.projectileView = new ProjectileView(batch);
 
-        disposables.add(shopView);
-        disposables.add(towerView);
+        disposables.add(shopView); disposables.add(towerView); disposables.add(enemyView); disposables.add(projectileView);
     }
 
     public ShopView getShopView() {
         return shopView;
     }
 
+    /**
+     *
+     * Draws the visual objects of all views
+     */
     public void render(RenderData renderData) {
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);   // ← nyckelraden
         Matrix4 matrix = batch.getProjectionMatrix().cpy();
@@ -99,6 +102,9 @@ public class GameView implements Disposeable{
         shopView.render();
     }
 
+    /**
+     * Dispose all sll textures and spritebatch
+     */
     @Override
     public void dispose() {
         for (Disposeable disposeable : disposables) {

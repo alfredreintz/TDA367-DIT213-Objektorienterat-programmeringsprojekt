@@ -15,15 +15,11 @@ public class TowerView implements Disposeable{
     private float maxHeight = 0.9f;
     private final float entityColumnOffsetX = 0.25f;
     private final float entityColumnOffsetY = 0.05f;
-    private final String towerTexturesLocationStartsWith = "towers/spr_";
-    private final String towerTexturesLocationEndsWith = ".png";
     private ArrayList<Texture> towerTextures = new ArrayList();
 
     private float scale;
     private float width;
     private float height;
-
-
 
     public TowerView(SpriteBatch batch){
         this.batch = batch;
@@ -35,7 +31,14 @@ public class TowerView implements Disposeable{
         height = texture.getHeight() * scale;
     }
 
+    /**
+     * creates a specific texture for the entity and makes it possible to dispose it later
+     * @param entity the RenderEntity
+     * @return texture from asset
+     */
     public Texture getTexture(RenderEntity entity) {
+        String towerTexturesLocationStartsWith = "towers/spr_";
+        String towerTexturesLocationEndsWith = ".png";
         Texture texture = new Texture(towerTexturesLocationStartsWith + entity.getRender()[0] + towerTexturesLocationEndsWith);
         towerTextures.add(texture);
         return texture;
@@ -61,6 +64,9 @@ public class TowerView implements Disposeable{
         batch.end();
     }
 
+    /**
+     * Dispose all sll textures
+     */
     public void dispose() {
         for (Texture texture : towerTextures) {
             texture.dispose();
