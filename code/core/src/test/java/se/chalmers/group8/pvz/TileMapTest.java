@@ -3,7 +3,11 @@ package se.chalmers.group8.pvz;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import se.chalmers.grouop8.pvz.model.Bank;
+import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
+import se.chalmers.grouop8.pvz.model.enemies.BasicSlime;
+import se.chalmers.grouop8.pvz.model.enemies.Enemy;
+import se.chalmers.grouop8.pvz.model.towers.CrossbowTower;
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 import se.chalmers.grouop8.pvz.model.towers.TowerFactory;
 import se.chalmers.grouop8.pvz.model.towers.TowerType;
@@ -53,6 +57,22 @@ public class TileMapTest {
     void findTileFloorsCoordinates() {
         Integer[] coords = tileMap.findTile(3.9f, 2.1f);
         assertTrue(coords[0] == 3 && coords[1] == 2);
+    }
+
+    @Test
+    void createRenderDataWithEmptyListsReturnsEmptyRenderData() {
+        RenderData result = tileMap.createRenderData();
+        assertNotNull(result);
+        assertTrue(result.getEntities().isEmpty());
+    }
+
+    @Test
+    void createRenderDataIncludesEnemies() {
+        tileMap.update(10f);
+
+        RenderData result = tileMap.createRenderData();
+        assertEquals(1, result.getEntities().size());
+
     }
 }
 

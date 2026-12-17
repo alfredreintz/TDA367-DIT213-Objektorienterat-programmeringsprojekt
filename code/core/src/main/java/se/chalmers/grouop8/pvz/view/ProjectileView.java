@@ -11,13 +11,16 @@ import java.util.ArrayList;
 public class ProjectileView implements Disposeable{
     private final SpriteBatch batch;
 
-    private final static float ENEMY_WIDTH = 0.35f;
     private final float maxWidth = 0.2f;
     private final float maxHeight = 0.2f;
     private final ArrayList<Texture> projectileTextures = new ArrayList<>();
     private float scale;
     private float width;
     private float height;
+
+    private static float xOffset = 0.35f;
+    private static float yOffset = 0.6f;
+    private static float rotation = 270f;
 
     public ProjectileView(SpriteBatch batch){
         this.batch = batch;
@@ -53,13 +56,13 @@ public class ProjectileView implements Disposeable{
         setScale(texture);
         batch.draw(
             texture,
-            entity.getColumn() + 0.35f,
-            entity.getRow() + 0.6f,
+            entity.getColumn() + xOffset,
+            entity.getRow() + yOffset,
             width / 2f,
             height / 2f,
             width, height,
             1f, 1f,
-            270f,
+            rotation,
             0, 0,
             texture.getWidth(), texture.getHeight(),
             false, false);
