@@ -31,6 +31,9 @@ public class EnemyFactory {
             case FASTSLIME:
                 return new FastSlime(ModelConfig.WIDTH_COLUMNS + offsetSlimeSpawnOutsideMap, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
 
+            case SHIFTINGSLIME:
+                return new ShiftingSlime(ModelConfig.WIDTH_COLUMNS + offsetSlimeSpawnOutsideMap, (int)(Math.random() * ModelConfig.SPAWN_HEIGHT));
+
             default:
                 throw new IllegalArgumentException("This is not a valid enemy type");
         }

@@ -47,7 +47,7 @@ public class Bank implements ResourceProducedListener {
         while (timeSinceLastGain >= interval) {
             timeSinceLastGain -= interval;
             addResources(resourceTick);
-            System.out.println("Resources increased to " + resources);
+            // System.out.println("Resources increased to " + resources);
             return true;
         }
         return false;

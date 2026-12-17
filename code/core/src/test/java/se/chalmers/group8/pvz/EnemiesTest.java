@@ -5,6 +5,7 @@ import se.chalmers.grouop8.pvz.model.enemies.Enemy;
 import se.chalmers.grouop8.pvz.model.enemies.EnemyFactory;
 import se.chalmers.grouop8.pvz.model.enemies.EnemyType;
 import se.chalmers.grouop8.pvz.model.enemies.FastSlime;
+import se.chalmers.grouop8.pvz.model.enemies.ShiftingSlime;
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 import se.chalmers.grouop8.pvz.model.towers.TowerFactory;
 import se.chalmers.grouop8.pvz.model.towers.TowerType;
@@ -102,6 +103,28 @@ public class EnemiesTest {
         fastSlime.removeHealth(999999);
         fastSlime.update(0.4f);
         assertEquals(fastSlime.getX(), xPositionBeforeDying);
+    }
+
+    @Test
+    void shiftingSlimeCannotMoveOutOfUpperBounds(){
+        int yPos = 4;
+        ShiftingSlime shiftingSlime = new ShiftingSlime(2, yPos);
+        shiftingSlime.shift(1);
+
+        // Test for the new yPos to be 1 less than what it originally was as the method should instead move the slime the opposite way
+        assertEquals(yPos - 1, shiftingSlime.getY());
+        assertEquals(yPos - 1, shiftingSlime.getHitBox().getY());
+    }
+
+    @Test
+    void shiftingSlimeCannotMoveOutOfLowerBounds(){
+        int yPos = 0;
+        ShiftingSlime shiftingSlime = new ShiftingSlime(2, yPos);
+        shiftingSlime.shift(-1);
+
+        // Test for the new yPos to be 1 more than what it originally was as the method should instead move the slime the opposite way
+        assertEquals(yPos + 1, shiftingSlime.getY());
+        assertEquals(yPos + 1, shiftingSlime.getHitBox().getY());
     }
 
 }

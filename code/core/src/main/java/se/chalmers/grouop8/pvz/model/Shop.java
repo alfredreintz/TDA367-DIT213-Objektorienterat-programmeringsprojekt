@@ -129,7 +129,7 @@ public class Shop {
         column++;
         row++;
 
-        System.out.println("SHOP HAS BEEN OPENED AT: (" + column + "," + row + ")");
+        // System.out.println("SHOP HAS BEEN OPENED AT: (" + column + "," + row + ")");
         setShopColumn(column);
         setShopRow(row);
         shopOpen = true;
@@ -148,7 +148,7 @@ public class Shop {
     }
 
     public void closeShop() {
-        System.out.println("SHOP HAS BEEN CLOSED");
+        // System.out.println("SHOP HAS BEEN CLOSED");
         shopOpen = false;
     }
 

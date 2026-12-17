@@ -178,6 +178,7 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
         if (spawnTimerCount >= spawnTimerThreshold) {
             Random random = new Random();
             Enemy enemy = EnemyFactory.createEnemy(EnemyType.values()[random.nextInt(EnemyType.values().length)]);
+
             enemy.setDeathListener(this);
             enemyList.add(enemy);
             spawnTimerCount = 0f;
@@ -185,7 +186,6 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
             // Decrementing spawnTimerThreshold to increace the enemy spawning frequency to a limit of eventual 1-per-5-seconds
             if (spawnTimerThreshold > 5) {
                 spawnTimerThreshold -= 1f;
-                System.out.println(spawnTimerThreshold);
             }
         }
 

@@ -43,6 +43,20 @@ public abstract class Enemy {
     }
 
     /**
+     * Update the entire position of a slime, including the hitbox
+     *
+     * @param newXPos The x-coordinate that the slime is to be updated with
+     * @param newYPos The y-coordinate that the slime is to be updated with
+    */
+    public void moveEntireSlime(float newXPos, float newYPos) {
+        setY(newYPos);
+        colRect.setY(newYPos);
+
+        setX(newXPos);
+        colRect.setX(newXPos);
+    }
+
+    /**
      * Update method for slimes, the general behaviour that is to be applied each tick
      *
      * @param delta Variable used for global syncing, here used to appropriately apply the movement to each basic slime
