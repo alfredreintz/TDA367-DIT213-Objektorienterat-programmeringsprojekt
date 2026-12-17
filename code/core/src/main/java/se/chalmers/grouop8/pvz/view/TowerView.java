@@ -34,7 +34,7 @@ public class TowerView implements Disposeable{
     /**
      * creates a specific texture for the entity and makes it possible to dispose it later
      * @param entity the RenderEntity
-     * @return
+     * @return texture from asset
      */
     public Texture getTexture(RenderEntity entity) {
         String towerTexturesLocationStartsWith = "towers/spr_";
