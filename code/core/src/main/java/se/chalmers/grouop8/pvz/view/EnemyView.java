@@ -5,8 +5,11 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+
 // Enemy rendering, works by reading of an enemy storage in EnemyFactory and rendering all enemies inside it
-public class EnemyView {
+public class EnemyView implements Disposeable {
     private final SpriteBatch batch;
     private final Texture idle1;
 
@@ -20,6 +23,8 @@ public class EnemyView {
     private float animationTimer;
     private int currentFrame = 0;
 
+    private final ArrayList<Texture> enemyTextures = new ArrayList<>();
+
     public EnemyView(SpriteBatch batch){
         this.batch = batch;
         idle1 = new Texture("enemies/basic_slime_idle1.png");
@@ -29,6 +34,18 @@ public class EnemyView {
         height = idle1.getHeight() * scale;
     }
 
+    /**
+     * Creates a specific texture for the entity and makes it possible to dispose it later
+     * @param entity the RenderEntity
+     * @return texture created from asset
+     */
+    public Texture getTexture(RenderEntity entity) {
+        String enemiesTexturesLocationStartsWith = "enemies/";
+        String enemiesTexturesLocationEndsWith = ".png";
+        Texture texture = new Texture(enemiesTexturesLocationStartsWith + entity.getRender()[currentFrame] + enemiesTexturesLocationEndsWith);
+        enemyTextures.add(texture);
+        return texture;
+    }
 
     /**
      * Renders the enemy from the entity containing the information from the model of where it should be drawn
@@ -46,12 +63,23 @@ public class EnemyView {
         batch.begin();
 
         batch.draw(
-            new Texture("enemies/" + entity.getRender()[currentFrame] + ".png"),
+            getTexture(entity),
             entity.getColumn(),
             entity.getRow() + 0.15f,
             width,
             height);
 
         batch.end();
+    }
+
+    /**
+     * Dispose all sll textures
+     */
+    @Override
+    public void dispose() {
+        for (Texture texture : enemyTextures) {
+            texture.dispose();
+        }
+        idle1.dispose();
     }
 }

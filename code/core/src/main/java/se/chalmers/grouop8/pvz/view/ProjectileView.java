@@ -4,12 +4,17 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
-public class ProjectileView {
+import java.awt.image.AreaAveragingScaleFilter;
+import java.sql.Array;
+import java.util.ArrayList;
+
+public class ProjectileView implements Disposeable{
     private final SpriteBatch batch;
 
     private final static float ENEMY_WIDTH = 0.35f;
     private final float maxWidth = 0.2f;
     private final float maxHeight = 0.2f;
+    private final ArrayList<Texture> projectileTextures = new ArrayList<>();
     private float scale;
     private float width;
     private float height;
@@ -25,13 +30,26 @@ public class ProjectileView {
     }
 
     /**
+     * Creates a specific texture for the entity and makes it possible to dispose it later
+     * @param entity the RenderEntity
+     * @return texture created from asset
+     */
+    public Texture getTexture(RenderEntity entity) {
+        String projectileTexturesLocationStartsWith = "projectiles/spr_";
+        String projectileTexturesLocationEndsWith = ".png";
+        Texture texture = new Texture(projectileTexturesLocationStartsWith + entity.getRender()[0] + projectileTexturesLocationEndsWith);
+        projectileTextures.add(texture);
+        return texture;
+    }
+
+    /**
      * Renders the projectile from the entity containing the information from the model of where it should be drawn
      * @param entity the RenderEntity
      */
     public void render(RenderEntity entity) {
         batch.begin();
 
-        Texture texture = new Texture("projectiles/spr_" + entity.getRender()[0] + ".png");
+        Texture texture = getTexture(entity);
         setScale(texture);
         batch.draw(
             texture,
@@ -47,6 +65,16 @@ public class ProjectileView {
             false, false);
 
         batch.end();
+    }
+
+    /**
+     * Dispose all sll textures
+     */
+    @Override
+    public void dispose() {
+        for (Texture texture : projectileTextures) {
+            texture.dispose();
+        }
     }
 }
 

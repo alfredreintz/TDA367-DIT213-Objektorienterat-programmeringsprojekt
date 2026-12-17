@@ -71,6 +71,10 @@ public class GameView implements Disposeable{
         return shopView;
     }
 
+    /**
+     *
+     * Draws the visual objects of all views
+     */
     public void render(RenderData renderData) {
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);   // ← nyckelraden
         Matrix4 matrix = batch.getProjectionMatrix().cpy();
@@ -99,6 +103,9 @@ public class GameView implements Disposeable{
         shopView.render();
     }
 
+    /**
+     * Dispose all sll textures and spritebatch
+     */
     @Override
     public void dispose() {
         for (Disposeable disposeable : disposables) {
