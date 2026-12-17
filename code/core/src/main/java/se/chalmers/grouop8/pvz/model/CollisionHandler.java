@@ -25,9 +25,6 @@ public class CollisionHandler {
             for (Enemy enemy : enemies) {
                 if (enemy.getHitBox().overlaps(tower.getHitBox())) {
                     enemy.attackTower(delta, tower);
-                } else {
-                    System.out.println(enemy.getHitBox());
-                    System.out.println(tower.getHitBox());
                 }
 
                 if (tower.getType() == TowerType.ShootingTower && enemy.getHitBox().overlaps(tower.getTargetHitBox()) && !towersToUpdate.contains(tower)) {
