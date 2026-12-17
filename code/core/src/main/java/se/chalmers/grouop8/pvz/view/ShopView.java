@@ -25,7 +25,6 @@ public class ShopView {
     private final BitmapFont resourcesFont;
     private final BitmapFont towerResourcesFont;
     private final BitmapFont resourceIconFont;
-
     private final Viewport viewport;
     private final Shop shop;
 
@@ -39,9 +38,6 @@ public class ShopView {
     private final Sprite resourceIconSprite = new Sprite(resourceIconTexture);;
     private final Sprite selectedSquareSprite = new Sprite(selectedSquareTexture);;
 
-    // Many of these fields can be local variables inside either the constructor or in the render() method
-    // ... but keeping them as global private variables increases readability inside the methods
-    // ... makes it easier to reuse the variables in a new method (OCP)
     private final static int selectedSquareSpriteWidth = 1;
     private final static int selectedSquareSpriteHeight = 1;
     private final static int shopResourcesSpriteWidth = 1;
@@ -60,7 +56,7 @@ public class ShopView {
     private final static float resourceIconFontX = 0.8f;
     private final static float resourceIconFontY = ModelConfig.HEIGHT_COLUMNS - 0.35f;
 
-    public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont resourcesFont, BitmapFont towerResourcesFont, BitmapFont resourceIconFont, Viewport viewport, Shop shop) {
+    public ShopView(SpriteBatch batch, BitmapFont resourcesFont, BitmapFont towerResourcesFont, BitmapFont resourceIconFont, Viewport viewport, Shop shop) {
         this.batch = batch;
         this.viewport = viewport;
         this.shop = shop;
@@ -116,6 +112,13 @@ public class ShopView {
                 shopBoxSprites.get(i).setY(shop.getShopRow());
                 shopBoxSprites.get(i).draw(batch);
 
+                float shopTowersSpritesX = shop.getShopColumn() + i + 0.25f;
+                float shopTowersSpritesY = shop.getShopRow() + 0.1f;
+
+                shopTowersSprites.get(i).setX(shopTowersSpritesX);
+                shopTowersSprites.get(i).setY(shopTowersSpritesY);
+                shopTowersSprites.get(i).draw(batch);
+
                 int towerCost = shop.getAvailableTowers().get(i).getCost();
                 if (towerCost > avaliableResources) {
                     towerResourcesFont.setColor(Color.RED);
@@ -126,13 +129,6 @@ public class ShopView {
                 float towerResourcesFontY = shop.getShopRow() + 0.2f;
 
                 towerResourcesFont.draw(batch, "" + towerCost, towerResourcesFontX, towerResourcesFontY);
-
-                float shopTowersSpritesX = shop.getShopColumn() + i + 0.25f;
-                float shopTowersSpritesY = shop.getShopRow() + 0.1f;
-
-                shopTowersSprites.get(i).setX(shopTowersSpritesX);
-                shopTowersSprites.get(i).setY(shopTowersSpritesY);
-                shopTowersSprites.get(i).draw(batch);
             }
             float resourcesFontX = shop.getShopColumn() - 0.5f;
             float resourcesFontY = shop.getShopRow() + 0.57f;

@@ -27,15 +27,15 @@ public class GameView {
     private EnemyView enemyView;
     private TowerView towerView;
     private ProjectileView projectileView;
+    private BitmapFont resourcesFont;
+    private BitmapFont towerResourcesxFont;
+    private BitmapFont resourceIconFont;
 
     private final SpriteBatch batch = new SpriteBatch();
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
 
     private FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("Roboto-Regular.ttf"));
     private FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-    private BitmapFont resourcesFont;
-    private BitmapFont towerResourcesxFont;
-    private BitmapFont resourceIconFont;
 
 
     private final ShopView shopView;
@@ -58,7 +58,7 @@ public class GameView {
 
         generator.dispose();
 
-        shopView = new ShopView(shapeRenderer, batch, resourcesFont, towerResourcesxFont, resourceIconFont, viewport, shop);
+        shopView = new ShopView(batch, resourcesFont, towerResourcesxFont, resourceIconFont, viewport, shop);
 
         this.viewport = viewport;
         this.shop = shop;
