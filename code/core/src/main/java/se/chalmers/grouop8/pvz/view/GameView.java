@@ -63,8 +63,7 @@ public class GameView implements Disposeable{
         this.towerView = new TowerView(batch);
         this.projectileView = new ProjectileView(batch);
 
-        disposables.add(shopView);
-        disposables.add(towerView);
+        disposables.add(shopView); disposables.add(towerView); disposables.add(enemyView); disposables.add(projectileView);
     }
 
     public ShopView getShopView() {
