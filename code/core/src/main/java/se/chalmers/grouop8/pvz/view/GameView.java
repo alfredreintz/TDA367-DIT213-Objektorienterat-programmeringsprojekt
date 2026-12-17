@@ -11,7 +11,8 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
-import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
+
+import java.util.ArrayList;
 
 
 /**
@@ -20,52 +21,50 @@ import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
  *     Used to initialize all views in the game, and delegate view methods
  * </p>
  */
-public class GameView {
-    private Viewport viewport;
-    private Shop shop;
-    private TileView tileView;
-    private EnemyView enemyView;
-    private TowerView towerView;
-    private ProjectileView projectileView;
+public class GameView implements Disposeable{
+    private final Viewport viewport;
+    private final TileView tileView;
+    private final EnemyView enemyView;
+    private final TowerView towerView;
+    private final ProjectileView projectileView;
 
     private final SpriteBatch batch = new SpriteBatch();
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
-
-    private FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("Roboto-Regular.ttf"));
-    private FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-    private BitmapFont resourcesFont;
-    private BitmapFont towerResourcesxFont;
-    private BitmapFont resourceIconFont;
-
+    private final ArrayList<Disposeable> disposables = new ArrayList<>();
 
     private final ShopView shopView;
 
     public GameView(Viewport viewport, int Cols, int Rows, Shop shop) {
+        FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+
         parameter.size = 20;
-        resourcesFont = generator.generateFont(parameter);
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("Roboto-Regular.ttf"));
+        BitmapFont resourcesFont = generator.generateFont(parameter);
         resourcesFont.setUseIntegerPositions(false);
-        // hudFont = new BitmapFont();
         resourcesFont.getData().setScale(1f / 100f);
+
         parameter.size = 15;
-        towerResourcesxFont = generator.generateFont(parameter);
+        BitmapFont towerResourcesxFont = generator.generateFont(parameter);
         towerResourcesxFont.setUseIntegerPositions(false);
         towerResourcesxFont.getData().setScale(1f / 100f);
 
         parameter.size = 30;
-        resourceIconFont = generator.generateFont(parameter);
+        BitmapFont resourceIconFont = generator.generateFont(parameter);
         resourceIconFont.setUseIntegerPositions(false);
         resourceIconFont.getData().setScale(1f / 100f);
 
         generator.dispose();
 
-        shopView = new ShopView(shapeRenderer, batch, resourcesFont, towerResourcesxFont, resourceIconFont, viewport, shop);
+        shopView = new ShopView(batch, resourcesFont, towerResourcesxFont, resourceIconFont, viewport, shop);
 
         this.viewport = viewport;
-        this.shop = shop;
         this.tileView = new TileView(shapeRenderer, Cols, Rows);
         this.enemyView = new EnemyView(batch);
         this.towerView = new TowerView(batch);
         this.projectileView = new ProjectileView(batch);
+
+        disposables.add(shopView);
+        disposables.add(towerView);
     }
 
     public ShopView getShopView() {
@@ -98,5 +97,13 @@ public class GameView {
         }
 
         shopView.render();
+    }
+
+    @Override
+    public void dispose() {
+        for (Disposeable disposeable : disposables) {
+            disposeable.dispose();
+        }
+        batch.dispose();
     }
 }

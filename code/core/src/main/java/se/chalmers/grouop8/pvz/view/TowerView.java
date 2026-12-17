@@ -4,9 +4,11 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
+import java.util.ArrayList;
+
 // Ths is a temporary view, only for visualization and
 // ... we probably need to abstract this a lot more later on
-public class TowerView {
+public class TowerView implements Disposeable{
     private SpriteBatch batch;
 
     private float maxWidth = 0.9f;
@@ -15,10 +17,12 @@ public class TowerView {
     private final float entityColumnOffsetY = 0.05f;
     private final String towerTexturesLocationStartsWith = "towers/spr_";
     private final String towerTexturesLocationEndsWith = ".png";
+    private ArrayList<Texture> towerTextures = new ArrayList();
 
     private float scale;
     private float width;
     private float height;
+
 
 
     public TowerView(SpriteBatch batch){
@@ -31,6 +35,12 @@ public class TowerView {
         height = texture.getHeight() * scale;
     }
 
+    public Texture getTexture(RenderEntity entity) {
+        Texture texture = new Texture(towerTexturesLocationStartsWith + entity.getRender()[0] + towerTexturesLocationEndsWith);
+        towerTextures.add(texture);
+        return texture;
+    }
+
     /**
      * Renders the tower from the entity containing the information from the model of where it should be drawn
      * @param entity the RenderEntity
@@ -38,8 +48,9 @@ public class TowerView {
     public void render(RenderEntity entity) {
         batch.begin();
 
-        Texture texture = new Texture(towerTexturesLocationStartsWith + entity.getRender()[0] + towerTexturesLocationEndsWith);
+        Texture texture = getTexture(entity);
         setScale(texture);
+
         batch.draw(
             texture,
             entity.getColumn() + entityColumnOffsetX,
@@ -48,5 +59,11 @@ public class TowerView {
             height);
 
         batch.end();
+    }
+
+    public void dispose() {
+        for (Texture texture : towerTextures) {
+            texture.dispose();
+        }
     }
 }
