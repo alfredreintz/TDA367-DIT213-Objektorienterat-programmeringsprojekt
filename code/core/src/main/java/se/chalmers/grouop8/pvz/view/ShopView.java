@@ -12,6 +12,7 @@ import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
 
+import java.awt.image.AreaAveragingScaleFilter;
 import java.util.ArrayList;
 
 /**
@@ -31,9 +32,9 @@ public class ShopView {
     private final Array<Sprite> shopBoxSprites = new Array<>();;
     private final Array<Sprite> shopTowersSprites = new Array<>();;
     private final Texture shopResourcesTexture = new Texture("resources_box.png");;;
-    private final Texture shopTowerTexture = new Texture("towers/spr_tower_crossbow.png");;
     private final Texture selectedSquareTexture = new Texture("selected_square.png");
     private final Texture resourceIconTexture = new Texture("resource_icon.png");;
+    private final Texture shopBoxTexture = new Texture("shop_box.png");;
     private final Sprite shopResourcesSprite = new Sprite(shopResourcesTexture);;
     private final Sprite resourceIconSprite = new Sprite(resourceIconTexture);;
     private final Sprite selectedSquareSprite = new Sprite(selectedSquareTexture);;
@@ -56,6 +57,8 @@ public class ShopView {
     private final static float resourceIconFontX = 0.8f;
     private final static float resourceIconFontY = ModelConfig.HEIGHT_COLUMNS - 0.35f;
 
+    private final ArrayList<Texture> towerTextures = new ArrayList<>();
+
     public ShopView(SpriteBatch batch, BitmapFont resourcesFont, BitmapFont towerResourcesFont, BitmapFont resourceIconFont, Viewport viewport, Shop shop) {
         this.batch = batch;
         this.viewport = viewport;
@@ -71,11 +74,11 @@ public class ShopView {
         resourceIconSprite.setX(resourceIconSpriteX);
         resourceIconSprite.setY(resourceIconSpriteY);
 
-        for (String texture : TowerRenderMapper.textures) {
-            shopTowersSprites.add(new Sprite(new Texture(towerTexturesLocationStartsWith + texture + towerTexturesLocationEndsWith)));
+        for (int i = 0; i < TowerRenderMapper.textures.size(); i++) {
+            towerTextures.add(new Texture(towerTexturesLocationStartsWith + TowerRenderMapper.textures.get(i) + towerTexturesLocationEndsWith));
+            shopTowersSprites.add(new Sprite(towerTextures.get(i)));
         }
         for (int i = 0; i < shopTowersSprites.size; i++) {
-            Texture shopBoxTexture = new Texture("shop_box.png");
             shopBoxSprites.add(new Sprite(shopBoxTexture));
         }
         for (Sprite sprite : shopBoxSprites) {
@@ -139,5 +142,16 @@ public class ShopView {
         batch.end();
     }
 
+    public void dispose() {
+        batch.dispose();
+        shopResourcesTexture.dispose();
+        resourceIconTexture.dispose();
+        selectedSquareTexture.dispose();
+        shopBoxTexture.dispose();
+
+        for(Texture texture : towerTextures) {
+            texture.dispose();
+        }
+    }
 
 }
