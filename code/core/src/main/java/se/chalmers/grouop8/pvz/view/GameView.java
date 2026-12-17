@@ -103,7 +103,7 @@ public class GameView implements Disposeable{
     public void dispose() {
         for (Disposeable disposeable : disposables) {
             disposeable.dispose();
-        )
+        }
         batch.dispose();
     }
 }
