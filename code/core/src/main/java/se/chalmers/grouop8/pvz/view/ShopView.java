@@ -21,19 +21,17 @@ import java.util.ArrayList;
  * </p>
  */
 public class ShopView {
-    private ShapeRenderer shapeRenderer;
     private final SpriteBatch batch;
     private final BitmapFont resourcesFont;
     private final BitmapFont towerResourcesFont;
     private final BitmapFont resourceIconFont;
 
-    private Viewport viewport;
-    private Shop shop;
+    private final Viewport viewport;
+    private final Shop shop;
 
-    private Array<Sprite> shopBoxSprites = new Array<>();;
-    private Array<Sprite> shopTowersSprites = new Array<>();;
-    private final Texture shopResourcesTexture = new Texture("resources_box.png");;
-    private final Texture shopBoxTexture = new Texture("shop_box.png");;
+    private final Array<Sprite> shopBoxSprites = new Array<>();;
+    private final Array<Sprite> shopTowersSprites = new Array<>();;
+    private final Texture shopResourcesTexture = new Texture("resources_box.png");;;
     private final Texture shopTowerTexture = new Texture("towers/spr_tower_crossbow.png");;
     private final Texture selectedSquareTexture = new Texture("selected_square.png");
     private final Texture resourceIconTexture = new Texture("resource_icon.png");;
@@ -44,32 +42,25 @@ public class ShopView {
     // Many of these fields can be local variables inside either the constructor or in the render() method
     // ... but keeping them as global private variables increases readability inside the methods
     // ... makes it easier to reuse the variables in a new method (OCP)
-    private final int selectedSquareSpriteWidth = 1;
-    private final int selectedSquareSpriteHeight = 1;
-    private final int shopResourcesSpriteWidth = 1;
-    private final int shopResourcesSpriteHeight = 1;
-    private final float resourceIconSpriteWidth = 0.5f;
-    private final float resourceIconSpriteHeight = 0.5f;
-    private final float resourceIconSpriteX = 0.2f;
-    private final float resourceIconSpriteY = ModelConfig.HEIGHT_COLUMNS - 0.7f;
-    private final String towerTexturesLocationStartsWith = "towers/spr_";
-    private final String towerTexturesLocationEndsWith = ".png";
-    private final int shopBoxSpritesWidth = 1;
-    private final int shopBoxSpritesHeight = 1;
-    private final float shopTowersSpritesWidth = 0.5f;
-    private final float shopTowersSpritesHeight = 0.7f;
-    private final float selectedTileOffset = 1;
-    private final float resourceIconFontX = 0.8f;
-    private final float resourceIconFontY = ModelConfig.HEIGHT_COLUMNS - 0.35f;
-    private float towerResourcesFontX;
-    private float towerResourcesFontY;
-    private float resourcesFontX;
-    private float resourcesFontY;
-    private float shopTowersSpritesX;
-    private float shopTowersSpritesY;
+    private final static int selectedSquareSpriteWidth = 1;
+    private final static int selectedSquareSpriteHeight = 1;
+    private final static int shopResourcesSpriteWidth = 1;
+    private final static int shopResourcesSpriteHeight = 1;
+    private final static float resourceIconSpriteWidth = 0.5f;
+    private final static float resourceIconSpriteHeight = 0.5f;
+    private final static float resourceIconSpriteX = 0.2f;
+    private final static float resourceIconSpriteY = ModelConfig.HEIGHT_COLUMNS - 0.7f;
+    private final static String towerTexturesLocationStartsWith = "towers/spr_";
+    private final static String towerTexturesLocationEndsWith = ".png";
+    private final static int shopBoxSpritesWidth = 1;
+    private final static int shopBoxSpritesHeight = 1;
+    private final static float shopTowersSpritesWidth = 0.5f;
+    private final static float shopTowersSpritesHeight = 0.7f;
+    private final static float selectedTileOffset = 1;
+    private final static float resourceIconFontX = 0.8f;
+    private final static float resourceIconFontY = ModelConfig.HEIGHT_COLUMNS - 0.35f;
 
     public ShopView(ShapeRenderer shapeRenderer, SpriteBatch batch, BitmapFont resourcesFont, BitmapFont towerResourcesFont, BitmapFont resourceIconFont, Viewport viewport, Shop shop) {
-        this.shapeRenderer = shapeRenderer;
         this.batch = batch;
         this.viewport = viewport;
         this.shop = shop;
@@ -88,6 +79,7 @@ public class ShopView {
             shopTowersSprites.add(new Sprite(new Texture(towerTexturesLocationStartsWith + texture + towerTexturesLocationEndsWith)));
         }
         for (int i = 0; i < shopTowersSprites.size; i++) {
+            Texture shopBoxTexture = new Texture("shop_box.png");
             shopBoxSprites.add(new Sprite(shopBoxTexture));
         }
         for (Sprite sprite : shopBoxSprites) {
@@ -130,20 +122,20 @@ public class ShopView {
                 } else {
                     towerResourcesFont.setColor(Color.WHITE);
                 }
-                towerResourcesFontX = shop.getShopColumn() + i + 0.1f;
-                towerResourcesFontY = shop.getShopRow() + 0.2f;
+                float towerResourcesFontX = shop.getShopColumn() + i + 0.1f;
+                float towerResourcesFontY = shop.getShopRow() + 0.2f;
 
                 towerResourcesFont.draw(batch, "" + towerCost, towerResourcesFontX, towerResourcesFontY);
 
-                shopTowersSpritesX = shop.getShopColumn() + i + 0.25f;
-                shopTowersSpritesY = shop.getShopRow() + 0.1f;
+                float shopTowersSpritesX = shop.getShopColumn() + i + 0.25f;
+                float shopTowersSpritesY = shop.getShopRow() + 0.1f;
 
                 shopTowersSprites.get(i).setX(shopTowersSpritesX);
                 shopTowersSprites.get(i).setY(shopTowersSpritesY);
                 shopTowersSprites.get(i).draw(batch);
             }
-            resourcesFontX = shop.getShopColumn() - 0.5f;
-            resourcesFontY = shop.getShopRow() + 0.57f;
+            float resourcesFontX = shop.getShopColumn() - 0.5f;
+            float resourcesFontY = shop.getShopRow() + 0.57f;
 
             resourcesFont.draw(batch, "" + avaliableResources, resourcesFontX, resourcesFontY);
 
