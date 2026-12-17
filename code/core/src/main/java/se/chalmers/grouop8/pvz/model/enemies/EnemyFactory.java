@@ -17,7 +17,7 @@ public class EnemyFactory {
     * @param type Enemy type to spawn, based on the enemies existing in the enum EnemyType
     */
     public static Enemy createEnemy(EnemyType type) {
-        private final int offsetSlimeSpawnOutsideMap = 1f;
+        final float offsetSlimeSpawnOutsideMap = 1f;
 
         switch (type) {
             case BASICSLIME:
