@@ -23,6 +23,7 @@ public class EnemyView implements Disposeable {
     private float animationTimer;
     private int currentFrame = 0;
 
+    private static float spriteHeightOffset = 0.15f;
     private final ArrayList<Texture> enemyTextures = new ArrayList<>();
 
     public EnemyView(SpriteBatch batch){
@@ -65,7 +66,7 @@ public class EnemyView implements Disposeable {
         batch.draw(
             getTexture(entity),
             entity.getColumn(),
-            entity.getRow() + 0.15f,
+            entity.getRow() + spriteHeightOffset,
             width,
             height);
 
