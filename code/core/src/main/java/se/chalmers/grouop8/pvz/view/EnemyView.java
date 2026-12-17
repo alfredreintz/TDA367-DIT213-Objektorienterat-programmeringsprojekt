@@ -62,7 +62,7 @@ public class EnemyView implements Disposeable {
         }
 
         batch.begin();
-
+        Texture texture = getTexture(entity);
         batch.draw(
             getTexture(entity),
             entity.getColumn(),
@@ -71,6 +71,7 @@ public class EnemyView implements Disposeable {
             height);
 
         batch.end();
+        texture.dispose();
     }
 
     /**
