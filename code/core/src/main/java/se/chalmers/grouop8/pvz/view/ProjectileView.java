@@ -15,6 +15,7 @@ public class ProjectileView {
 
     private static float xOffset = 0.35f;
     private static float yOffset = 0.6f;
+    private static float rotation = 270f;
 
     public ProjectileView(SpriteBatch batch){
         this.batch = batch;
@@ -43,7 +44,7 @@ public class ProjectileView {
             height / 2f,
             width, height,
             1f, 1f,
-            270f,
+            rotation,
             0, 0,
             texture.getWidth(), texture.getHeight(),
             false, false);
