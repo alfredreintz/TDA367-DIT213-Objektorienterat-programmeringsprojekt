@@ -130,22 +130,22 @@ public class ShopView {
                 } else {
                     towerResourcesFont.setColor(Color.WHITE);
                 }
-                towerResourcesFontX = shop.getShopColumn() + 0.1f;
+                towerResourcesFontX = shop.getShopColumn() + i + 0.1f;
                 towerResourcesFontY = shop.getShopRow() + 0.2f;
 
                 towerResourcesFont.draw(batch, "" + towerCost, towerResourcesFontX, towerResourcesFontY);
 
                 shopTowersSpritesX = shop.getShopColumn() + i + 0.25f;
-                shopTowersSpritesY = shop.getShopColumn() + i + 0.25f;
+                shopTowersSpritesY = shop.getShopRow() + 0.1f;
 
-                shopTowersSprites.get(i).setX(shop.getShopColumn() + i + 0.25f);
-                shopTowersSprites.get(i).setY(shop.getShopRow() +0.1f);
+                shopTowersSprites.get(i).setX(shopTowersSpritesX);
+                shopTowersSprites.get(i).setY(shopTowersSpritesY);
                 shopTowersSprites.get(i).draw(batch);
             }
             resourcesFontX = shop.getShopColumn() - 0.5f;
             resourcesFontY = shop.getShopRow() + 0.57f;
 
-            resourcesFont.draw(batch, "" + avaliableResources, resourceIconFontX, resourcesFontY);
+            resourcesFont.draw(batch, "" + avaliableResources, resourcesFontX, resourcesFontY);
 
         }
         batch.end();
@@ -153,4 +153,3 @@ public class ShopView {
 
 
 }
-
