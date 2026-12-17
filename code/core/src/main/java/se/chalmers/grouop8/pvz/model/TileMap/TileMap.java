@@ -231,4 +231,8 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
 
         return new RenderData(entities);
     }
+
+    public boolean canPlaceTower(int clickedTileX, int clickedTileY) {
+        return getTileValue(clickedTileX, clickedTileY) == null;
+    }
 }
