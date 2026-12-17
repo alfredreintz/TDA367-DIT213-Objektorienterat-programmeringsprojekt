@@ -65,6 +65,7 @@ public class ProjectileView implements Disposeable{
             false, false);
 
         batch.end();
+        texture.dispose();
     }
 
     /**
