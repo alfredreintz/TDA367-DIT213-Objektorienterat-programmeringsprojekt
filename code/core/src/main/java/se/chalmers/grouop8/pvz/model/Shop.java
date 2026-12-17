@@ -18,13 +18,14 @@ public class Shop {
 
     private boolean shopOpen;
 
-    private boolean isRightOriented;
-
     private static Bank bank;
 
     private int shopColumn;
 
     private int shopRow;
+
+    private int towerSellValue;
+
 
 
 
@@ -42,12 +43,12 @@ public class Shop {
         this.shopOpen = false;
         this.shopColumn = 0;
         this.shopRow = 0;
+        this.towerSellValue = 25;
     }
 
 
     public void addResources(int amount){
         bank.addResources(amount);
-        System.out.println("Resources have been added and are now " + getResourceAmount());
     }
 
     /**
@@ -57,6 +58,10 @@ public class Shop {
      */
     public boolean isShopOpen() {
         return shopOpen;
+    }
+
+    public int getTowerSellValue() {
+        return towerSellValue;
     }
 
 
@@ -123,7 +128,6 @@ public class Shop {
         column++;
         row++;
 
-        System.out.println("SHOP HAS BEEN OPENED AT: (" + column + "," + row + ")");
         setShopColumn(column);
         setShopRow(row);
         shopOpen = true;
@@ -142,7 +146,6 @@ public class Shop {
     }
 
     public void closeShop() {
-        System.out.println("SHOP HAS BEEN CLOSED");
         shopOpen = false;
     }
 
