@@ -11,7 +11,8 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
-import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
+
+import java.util.ArrayList;
 
 
 /**
@@ -20,7 +21,7 @@ import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
  *     Used to initialize all views in the game, and delegate view methods
  * </p>
  */
-public class GameView {
+public class GameView implements Disposeable{
     private final Viewport viewport;
     private final TileView tileView;
     private final EnemyView enemyView;
@@ -29,7 +30,7 @@ public class GameView {
 
     private final SpriteBatch batch = new SpriteBatch();
     private final ShapeRenderer shapeRenderer = new ShapeRenderer();
-
+    private final ArrayList<Disposeable> disposables = new ArrayList<>();
 
     private final ShopView shopView;
 
@@ -52,7 +53,7 @@ public class GameView {
         resourceIconFont.setUseIntegerPositions(false);
         resourceIconFont.getData().setScale(1f / 100f);
 
-//        generator.dispose();
+        generator.dispose();
 
         shopView = new ShopView(batch, resourcesFont, towerResourcesxFont, resourceIconFont, viewport, shop);
 
@@ -61,6 +62,9 @@ public class GameView {
         this.enemyView = new EnemyView(batch);
         this.towerView = new TowerView(batch);
         this.projectileView = new ProjectileView(batch);
+
+        disposables.add(shopView);
+        disposables.add(towerView);
     }
 
     public ShopView getShopView() {
@@ -95,7 +99,11 @@ public class GameView {
         shopView.render();
     }
 
+    @Override
     public void dispose() {
-        shopView.dispose();
+        for (Disposeable disposeable : disposables) {
+            disposeable.dispose();
+        )
+        batch.dispose();
     }
 }

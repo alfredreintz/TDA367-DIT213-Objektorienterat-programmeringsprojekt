@@ -21,7 +21,7 @@ import java.util.ArrayList;
  *     No logic for the shop is found in this class
  * </p>
  */
-public class ShopView {
+public class ShopView implements Disposeable{
     private final SpriteBatch batch;
     private final BitmapFont resourcesFont;
     private final BitmapFont towerResourcesFont;
@@ -142,8 +142,11 @@ public class ShopView {
         batch.end();
     }
 
+    /**
+     * Dispose every texture that the garbage collector can not handle
+     */
+    @Override
     public void dispose() {
-        batch.dispose();
         shopResourcesTexture.dispose();
         resourceIconTexture.dispose();
         selectedSquareTexture.dispose();
