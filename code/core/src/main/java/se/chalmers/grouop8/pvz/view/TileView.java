@@ -7,11 +7,8 @@ import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 public class TileView {
     ShapeRenderer shapeRenderer;
 
-    private int numCols;
-    private int numRows;
-
-    private final int tileWidth = 1;
-    private final int tileHeight = 1;
+    private final int numCols;
+    private final int numRows;
 
     public TileView(ShapeRenderer shapeRenderer, int numCols, int numRows) {
         this.shapeRenderer = shapeRenderer;
@@ -25,6 +22,8 @@ public class TileView {
     public void render() {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
 
+        int tileWidth = 1;
+        int tileHeight = 1;
         for (int i = 0; i < numCols; i++) {
             for (int j = 0; j < numRows - 1; j++) {
                 if ((i + j) % 2 == 0) {
