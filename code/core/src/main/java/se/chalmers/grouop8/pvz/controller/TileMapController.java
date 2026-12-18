@@ -14,6 +14,13 @@ import se.chalmers.grouop8.pvz.model.towers.TowerFactory;
 import se.chalmers.grouop8.pvz.model.towers.TowerType;
 
 public class TileMapController extends InputAdapter {
+    /**
+     * The column the shop is placed in (the column of its first tower slot) when the player
+     * clicks on the right half of the board. The shop box then covers columns 2-5 on an
+     * 8-column board, so it never ends up outside the screen.
+     */
+    private static final int RIGHT_HALF_SHOP_COLUMN = 3;
+
     private final Viewport viewport;
     private final Vector2 mouseVec;
 
@@ -54,7 +61,8 @@ public class TileMapController extends InputAdapter {
 
     /**
      * Handles mouse button presses on the board. Left-clicking opens the shop or buys and
-     * places a selected tower; right-clicking removes a tower and refunds resources.
+     * places a selected tower. If the click is on the right half of the board, the shop is opened
+     * at a fixed x position (still on the row above the clicked tile); right-clicking removes a tower and refunds resources.
      *
      * @param screenX the x-coordinate of the click on screen in pixels
      * @param screenY the y-coordinate of the click on screen in pixels
@@ -91,21 +99,27 @@ public class TileMapController extends InputAdapter {
                 int mouseIntX = flooredCoordinates[0];
 
                 TowerType clickedTower = shop.getAvailableTowers().get(mouseIntX - shop.getShopColumn());
-                if (shop.buyTower(clickedTower)){
-                    tileMap.placeTower(
-                        clickedTileX,
-                        clickedTileY,
-                        TowerFactory.CreateTower(clickedTower, clickedTileX, clickedTileY)
-                    );
-                    shop.closeShop();
+                if (tileMap.canPlaceTower(clickedTileX, clickedTileY)){
+                    if (shop.buyTower(clickedTower)){
+                        tileMap.placeTower(
+                            clickedTileX,
+                            clickedTileY,
+                            TowerFactory.CreateTower(clickedTower, clickedTileX, clickedTileY)
+                        );
+
+                        shop.closeShop();
+                    }
+
+
                 }
             }
             else{
                 shop.closeShop();
             }
 
+
             return true;
-        // Deleting towers with right click
+            // Deleting towers with right click
         } else if (button == Input.Buttons.RIGHT) {
 
             mouseVec.set(screenX, screenY);

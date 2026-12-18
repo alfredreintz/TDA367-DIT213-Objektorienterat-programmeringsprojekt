@@ -1,0 +1,374 @@
+@startuml
+class se.chalmers.grouop8.pvz.model.events.TowerDeathEvent {
+- Tower tower
++ Tower getTower()
+}
+
+
+abstract class se.chalmers.grouop8.pvz.model.enemies.Enemy {
+# float Y
+# float X
+# float width
+# float height
+# float attackDamage
+# float health
+# float movementSpeed
+# float attackCooldown
+~ boolean isDead
+# Rectangle colRect
+- EnemyDeathListener listener
++ boolean isDead()
++ {abstract}void attackTower(float,Tower)
++ void update(float)
++ float getY()
++ float getX()
++ float getHeight()
++ float getWidth()
++ void setX(float)
++ void setY(float)
++ void setAttackDamage(float)
++ void setMovementSpeed(float)
++ Rectangle getHitBox()
++ float getAttackDamage()
++ float getMovementSpeed()
++ float getHealth()
++ void removeHealth(float)
++ void setDeathListener(EnemyDeathListener)
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.Cannonball {
+}
+class se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper {
+- Map<Class<? extends Tower>,String[]> texturesMap
++ {static} ArrayList<String> textures
++ RenderEntity createEntity(Tower)
+}
+
+
+class se.chalmers.grouop8.pvz.model.TileMap.RenderData {
+- ArrayList<RenderEntity> entities
++ ArrayList<RenderEntity> getEntities()
+}
+
+
+class se.chalmers.grouop8.pvz.model.enemies.BasicSlime {
+~ float baseMovementSpeed
+~ float attackTimer
++ void attackTower(float,Tower)
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.CannonTower {
+}
+class se.chalmers.grouop8.pvz.model.enemies.FastSlime {
+~ float baseMovementSpeed
+~ float attackTimer
++ void attackTower(float,Tower)
+}
+
+
+class se.chalmers.grouop8.pvz.model.TileMap.RenderEntity {
+- float column
+- float row
+- RenderType type
+- String[] renders
++ float getRow()
++ float getColumn()
++ RenderType getType()
++ String[] getRender()
+}
+
+
+abstract class se.chalmers.grouop8.pvz.model.towers.Projectile {
+- Rectangle hitBox
+- float damage
+- float moveSpeed
++ float getDamage()
++ void update(float)
++ Rectangle getHitBox()
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.Arrow {
+}
+enum se.chalmers.grouop8.pvz.model.TileMap.RenderType {
++  TOWER
++  ENEMY
++  PROJECTILE
+}
+
+class se.chalmers.grouop8.pvz.model.towers.TowerFactory {
+- {static} int lowerHealth
+- {static} int standardHealth
+- {static} int highHealth
+- {static} int hugeHealth
++ {static} Tower CreateTower(TowerType,float,float)
+}
+
+
+abstract class se.chalmers.grouop8.pvz.model.towers.Tower {
+- float health
+- boolean dead
+- ArrayList<TowerDeathListener> deathListeners
+- Rectangle hitBox
+- Rectangle targetHitBox
+- ArrayList<Projectile> projectileList
++ void update(float)
++ void updateBullets(float)
++ float getHealth()
++ Rectangle getHitBox()
++ Rectangle getTargetHitBox()
++ boolean hasProjectile()
++ void addProjectile(Projectile)
++ void removeProjectile(Projectile)
++ ArrayList<Projectile> getProjectiles()
++ boolean isDead()
++ void addDeathListener(TowerDeathListener)
++ void removeDeathListener(TowerDeathListener)
++ void die()
++ void removeHealth(float)
+}
+
+
+class se.chalmers.grouop8.pvz.model.Shop {
+- ArrayList<TowerType> availableTowers
+- boolean shopOpen
+- {static} Bank bank
+- int shopColumn
+- int shopRow
+- int towerSellValue
++ void addResources(int)
++ boolean isShopOpen()
++ int getTowerSellValue()
++ void setShopColumn(int)
++ void setShopRow(int)
++ ArrayList<TowerType> getAvailableTowers()
++ int getResourceAmount()
++ void openShop(int,int)
++ int getShopRow()
++ int getShopColumn()
++ Bank getBank()
++ void closeShop()
++ void update(float)
++ boolean buyTower(TowerType)
++ ArrayList<TowerType> getBuyableTowers()
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.ShootingTower {
+- float shootCooldown
+- float shootTimer
+- TowerType towerType
+- ProjectileType projectileType
++ void update(float)
++ TowerType getType()
+}
+
+
+interface se.chalmers.grouop8.pvz.model.towers.HasType {
+~ TowerType getType()
+}
+
+class se.chalmers.grouop8.pvz.model.events.ResourceProducedEvent {
+- int amount
++ int getAmount()
+}
+
+
+class se.chalmers.grouop8.pvz.model.TileMap.TileMap {
+- {static} Tower[][] tiles
+- int rows
+- int columns
+- CollisionHandler collisionHandler
+- TowerRenderMapper towerMapper
+- EnemyRenderMapper enemyMapper
+- ProjectileRenderMapper projMapper
+- Bank bank
+- float spawnTimerCount
+- {static} float spawnTimerThreshold
+- ArrayList<Enemy> enemyList
+- ArrayList<Tower> towerList
++ Tower[][] getTiles()
++ Tower getTileValue(int,int)
++ int getRows()
++ int getColumns()
++ ArrayList<Enemy> getEnemyList()
++ ArrayList<Tower> getTowerList()
++ boolean placeTower(int,int,Tower)
++ boolean removeTower(int,int)
++ void onTowerDestruction(TowerDeathEvent)
++ void onEnemyDeath(EnemyDeathEvent)
++ Integer[] findTile(float,float)
++ void update(float)
++ RenderData createRenderData()
+}
+
+
+class se.chalmers.grouop8.pvz.model.events.EnemyDeathEvent {
+- Enemy enemy
++ Enemy getEnemy()
+}
+
+
+class se.chalmers.grouop8.pvz.model.CollisionHandler {
++ void update(float,ArrayList<Tower>,List<Enemy>)
+}
+
+class se.chalmers.grouop8.pvz.model.towers.CrossbowTower {
+}
+class se.chalmers.grouop8.pvz.model.ModelConfig {
++ {static} int WIDTH_COLUMNS
++ {static} int HEIGHT_COLUMNS
++ {static} int SPAWN_HEIGHT
+}
+
+class se.chalmers.grouop8.pvz.model.enemies.FatSlime {
+~ float baseMovementSpeed
+~ float attackTimer
++ void attackTower(float,Tower)
+}
+
+
+interface se.chalmers.grouop8.pvz.model.enemies.Attacker {
+~ float getAttackDamage()
+}
+
+class se.chalmers.grouop8.pvz.model.TileMap.EnemyRenderMapper {
+- Map<Class<? extends Enemy>,String[]> texturesMap
++ RenderEntity createEntity(Enemy)
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.ProductionTower {
+- float productionCooldown
+- float productionTimer
+- int productionAmount
+- TowerType towerType
+- ResourceProducedListener listener
++ void update(float)
++ TowerType getType()
++ void setProductionListener(ResourceProducedListener)
+}
+
+
+class se.chalmers.grouop8.pvz.model.Bank {
+- {static} int resourceTick
+- {static} float interval
+- int resources
+- float timeSinceLastGain
++ int getResources()
++ boolean update(float)
++ void addResources(int)
++ void onResourceProduced(ResourceProducedEvent)
++ boolean removeResources(int)
+}
+
+
+enum se.chalmers.grouop8.pvz.model.enemies.EnemyType {
++  BASICSLIME
++  FASTSLIME
++  FATSLIME
+}
+
+class se.chalmers.grouop8.pvz.model.enemies.EnemyFactory {
++ {static} Enemy createEnemy(EnemyType)
+}
+
+enum se.chalmers.grouop8.pvz.model.towers.TowerType {
++  ShootingTower
++  ProductionTower
++  CrossbowTower
++  CannonTower
+- int cost
++ int getCost()
+}
+
+
+class se.chalmers.grouop8.pvz.model.GameModel {
+- {static} Shop shop
+- {static} TileMap tileMap
+- {static} int savedColumns
+- {static} int savedRows
+- {static} int startingResources
++ TileMap getTileMap()
++ {static} int getStartingResources()
++ Shop getShop()
++ float getDelta()
++ {static} void reset()
++ void update()
++ void update(float)
+}
+
+
+abstract class se.chalmers.grouop8.pvz.model.Positionable {
+- float row
+- float column
++ float getRow()
++ float getColumn()
++ void setPos(float,float)
+}
+
+
+interface se.chalmers.grouop8.pvz.model.events.TowerDeathListener {
+~ void onTowerDestruction(TowerDeathEvent)
+}
+
+class se.chalmers.grouop8.pvz.model.towers.ProjectileFactory {
+- {static} float normalDamage
+- {static} float highDamage
+- {static} float normalMoveSpeed
++ {static} Projectile createProjectile(ProjectileType,float,float)
+}
+
+
+enum se.chalmers.grouop8.pvz.model.towers.ProjectileType {
++  Arrow
++  Cannonball
+}
+
+class se.chalmers.grouop8.pvz.model.TileMap.ProjectileRenderMapper {
+- Map<Class<? extends Projectile>,String[]> texturesMap
++ RenderEntity createEntity(Projectile)
+}
+
+
+interface se.chalmers.grouop8.pvz.model.events.ResourceProducedListener {
+~ void onResourceProduced(ResourceProducedEvent)
+}
+
+enum se.chalmers.grouop8.pvz.model.MenuStates {
++  MAINMENU
++  GAME
++  LOSEMENU
+}
+
+interface se.chalmers.grouop8.pvz.model.events.EnemyDeathListener {
+~ void onEnemyDeath(EnemyDeathEvent)
+}
+
+class se.chalmers.grouop8.pvz.model.GameState {
+- {static} MenuStates gameState
++ {static} MenuStates getGameState()
++ {static} void setGameState(MenuStates)
+}
+
+
+
+
+se.chalmers.grouop8.pvz.model.towers.Projectile <|-- se.chalmers.grouop8.pvz.model.towers.Cannonball
+se.chalmers.grouop8.pvz.model.enemies.Enemy <|-- se.chalmers.grouop8.pvz.model.enemies.BasicSlime
+se.chalmers.grouop8.pvz.model.towers.ShootingTower <|-- se.chalmers.grouop8.pvz.model.towers.CannonTower
+se.chalmers.grouop8.pvz.model.enemies.Enemy <|-- se.chalmers.grouop8.pvz.model.enemies.FastSlime
+se.chalmers.grouop8.pvz.model.Positionable <|-- se.chalmers.grouop8.pvz.model.towers.Projectile
+se.chalmers.grouop8.pvz.model.towers.Projectile <|-- se.chalmers.grouop8.pvz.model.towers.Arrow
+se.chalmers.grouop8.pvz.model.towers.HasType <|.. se.chalmers.grouop8.pvz.model.towers.Tower
+se.chalmers.grouop8.pvz.model.Positionable <|-- se.chalmers.grouop8.pvz.model.towers.Tower
+se.chalmers.grouop8.pvz.model.towers.Tower <|-- se.chalmers.grouop8.pvz.model.towers.ShootingTower
+se.chalmers.grouop8.pvz.model.events.TowerDeathListener <|.. se.chalmers.grouop8.pvz.model.TileMap.TileMap
+se.chalmers.grouop8.pvz.model.events.EnemyDeathListener <|.. se.chalmers.grouop8.pvz.model.TileMap.TileMap
+se.chalmers.grouop8.pvz.model.towers.ShootingTower <|-- se.chalmers.grouop8.pvz.model.towers.CrossbowTower
+se.chalmers.grouop8.pvz.model.enemies.Enemy <|-- se.chalmers.grouop8.pvz.model.enemies.FatSlime
+se.chalmers.grouop8.pvz.model.towers.Tower <|-- se.chalmers.grouop8.pvz.model.towers.ProductionTower
+se.chalmers.grouop8.pvz.model.events.ResourceProducedListener <|.. se.chalmers.grouop8.pvz.model.Bank
+@enduml
