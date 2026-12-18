@@ -106,13 +106,17 @@ public class TileMapController extends InputAdapter {
 
                 TowerType clickedTower = shop.getAvailableTowers().get(mouseIntX - shop.getShopColumn());
                 if (tileMap.canPlaceTower(clickedTileX, clickedTileY)){
-                    tileMap.placeTower(
-                        clickedTileX,
-                        clickedTileY,
-                        TowerFactory.CreateTower(clickedTower, clickedTileX, clickedTileY)
-                    );
-                    shop.buyTower(clickedTower);
-                    shop.closeShop();
+                    if (shop.buyTower(clickedTower)){
+                        tileMap.placeTower(
+                            clickedTileX,
+                            clickedTileY,
+                            TowerFactory.CreateTower(clickedTower, clickedTileX, clickedTileY)
+                        );
+
+                        shop.closeShop();
+                    }
+
+
                 }
             }
             else{
