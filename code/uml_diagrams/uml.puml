@@ -7,26 +7,26 @@ skinparam ranksep 55
 hide empty members
 
 package "se.chalmers.grouop8.pvz" {
-  class Main {
-    ~ GameView gameView
-    ~ FitViewport viewport
-    ~ GameModel model
-    ~ GameController gameController
-    ~ MenuView MenuView
-    + void create()
-    + void render()
-    + void resize(int,int)
-    + void dispose()
-  }
+class Main {
+~ GameView gameView
+~ FitViewport viewport
+~ GameModel model
+~ GameController gameController
+~ MenuView MenuView
++ void create()
++ void render()
++ void resize(int,int)
++ void dispose()
+}
 }
 
 package "controller" {
-  class GameController {
+class GameController {
 - TileMapController tileMapController
 - TileMap tileMap
-  }
+}
 
-  class TileMapController {
+class TileMapController {
 - {static} int RIGHT_HALF_SHOP_COLUMN
 - Viewport viewport
 - Vector2 mouseVec
@@ -34,19 +34,19 @@ package "controller" {
 - Shop shop
 - int clickedTileX
 - int clickedTileY
-    + boolean keyDown(int)
-    + boolean touchDown(int,int,int,int)
++ boolean keyDown(int)
++ boolean touchDown(int,int,int,int)
 - boolean clickedOnTileMap(float,float)
 - boolean clickedInShop(float,float)
-  }
+}
 }
 
 package "view" {
-  interface Disposeable {
-    + void dispose()
-  }
+interface Disposeable {
++ void dispose()
+}
 
-  class GameView {
+class GameView {
 - Viewport viewport
 - TileView tileView
 - EnemyView enemyView
@@ -56,19 +56,19 @@ package "view" {
 - ShapeRenderer shapeRenderer
 - ArrayList<Disposeable> disposables
 - ShopView shopView
-    + ShopView getShopView()
-    + void render(RenderData)
-    + void dispose()
-  }
++ ShopView getShopView()
++ void render(RenderData)
++ void dispose()
+}
 
-  class TileView {
-    ~ ShapeRenderer shapeRenderer
+class TileView {
+~ ShapeRenderer shapeRenderer
 - int numCols
 - int numRows
-    + void render()
-  }
++ void render()
+}
 
-  class ShopView {
+class ShopView {
 - SpriteBatch batch
 - BitmapFont resourcesFont
 - BitmapFont towerResourcesFont
@@ -102,11 +102,11 @@ package "view" {
 - {static} float resourceIconFontX
 - {static} float resourceIconFontY
 - ArrayList<Texture> towerTextures
-    ~ void render()
-    + void dispose()
-  }
+~ void render()
++ void dispose()
+}
 
-  class TowerView {
+class TowerView {
 - SpriteBatch batch
 - float maxWidth
 - float maxHeight
@@ -116,13 +116,13 @@ package "view" {
 - float scale
 - float width
 - float height
-    + void setScale(Texture)
-    + Texture getTexture(RenderEntity)
-    + void render(RenderEntity)
-    + void dispose()
-  }
++ void setScale(Texture)
++ Texture getTexture(RenderEntity)
++ void render(RenderEntity)
++ void dispose()
+}
 
-  class EnemyView {
+class EnemyView {
 - SpriteBatch batch
 - Texture idle1
 - float maxWidth
@@ -135,12 +135,12 @@ package "view" {
 - int currentFrame
 - {static} float spriteHeightOffset
 - ArrayList<Texture> enemyTextures
-    + Texture getTexture(RenderEntity)
-    + void render(RenderEntity)
-    + void dispose()
-  }
++ Texture getTexture(RenderEntity)
++ void render(RenderEntity)
++ void dispose()
+}
 
-  class ProjectileView {
+class ProjectileView {
 - SpriteBatch batch
 - float maxWidth
 - float maxHeight
@@ -151,131 +151,131 @@ package "view" {
 - {static} float xOffset
 - {static} float yOffset
 - {static} float rotation
-    + void setScale(Texture)
-    + Texture getTexture(RenderEntity)
-    + void render(RenderEntity)
-    + void dispose()
-  }
++ void setScale(Texture)
++ Texture getTexture(RenderEntity)
++ void render(RenderEntity)
++ void dispose()
+}
 
-  package "menus" {
-    class MenuView {
+package "menus" {
+class MenuView {
 - Viewport viewport
 - SpriteBatch batch
 - BitmapFont welcomeFont
 - BitmapFont textFont
 - FreeTypeFontGenerator generator
 - FreeTypeFontGenerator.FreeTypeFontParameter parameter
-      + void render(float,MenuStates)
-    }
-  }
+  + void render(float,MenuStates)
+}
+}
 }
 
 package "model" {
-  class GameModel {
+class GameModel {
 - {static} Shop shop
 - {static} TileMap tileMap
 - {static} int savedColumns
 - {static} int savedRows
 - {static} int startingResources
-    + TileMap getTileMap()
-    + {static} int getStartingResources()
-    + Shop getShop()
-    + float getDelta()
-    + {static} void reset()
-    + void update()
-    + void update(float)
-  }
++ TileMap getTileMap()
++ {static} int getStartingResources()
++ Shop getShop()
++ float getDelta()
++ {static} void reset()
++ void update()
++ void update(float)
+}
 
-  class GameState {
+class GameState {
 - {static} MenuStates gameState
-    + {static} MenuStates getGameState()
-    + {static} void setGameState(MenuStates)
-  }
++ {static} MenuStates getGameState()
++ {static} void setGameState(MenuStates)
+}
 
-  enum MenuStates {
-    MAINMENU
-    GAME
-    LOSEMENU
-  }
+enum MenuStates {
+MAINMENU
+GAME
+LOSEMENU
+}
 
-  class ModelConfig {
-    + {static} int WIDTH_COLUMNS
-    + {static} int HEIGHT_COLUMNS
-    + {static} int SPAWN_HEIGHT
-  }
+class ModelConfig {
++ {static} int WIDTH_COLUMNS
++ {static} int HEIGHT_COLUMNS
++ {static} int SPAWN_HEIGHT
+}
 
-  class Bank {
+class Bank {
 - {static} int resourceTick
 - {static} float interval
 - int resources
 - float timeSinceLastGain
-    + int getResources()
-    + boolean update(float)
-    + void addResources(int)
-    + void onResourceProduced(ResourceProducedEvent)
-    + boolean removeResources(int)
-  }
++ int getResources()
++ boolean update(float)
++ void addResources(int)
++ void onResourceProduced(ResourceProducedEvent)
++ boolean removeResources(int)
+}
 
-  class Shop {
+class Shop {
 - ArrayList<TowerType> availableTowers
 - boolean shopOpen
 - {static} Bank bank
 - int shopColumn
 - int shopRow
 - int towerSellValue
-    + void addResources(int)
-    + boolean isShopOpen()
-    + int getTowerSellValue()
-    + void setShopColumn(int)
-    + void setShopRow(int)
-    + ArrayList<TowerType> getAvailableTowers()
-    + int getResourceAmount()
-    + void openShop(int,int)
-    + int getShopRow()
-    + int getShopColumn()
-    + Bank getBank()
-    + void closeShop()
-    + void update(float)
-    + boolean buyTower(TowerType)
-    + ArrayList<TowerType> getBuyableTowers()
-  }
++ void addResources(int)
++ boolean isShopOpen()
++ int getTowerSellValue()
++ void setShopColumn(int)
++ void setShopRow(int)
++ ArrayList<TowerType> getAvailableTowers()
++ int getResourceAmount()
++ void openShop(int,int)
++ int getShopRow()
++ int getShopColumn()
++ Bank getBank()
++ void closeShop()
++ void update(float)
++ boolean buyTower(TowerType)
++ ArrayList<TowerType> getBuyableTowers()
+}
 
-  class CollisionHandler {
-    + void update(float,ArrayList<Tower>,List<Enemy>)
-  }
+class CollisionHandler {
++ void update(float,ArrayList<Tower>,List<Enemy>)
+}
 
-  abstract class Positionable {
+abstract class Positionable {
 - float row
 - float column
-    + float getRow()
-    + float getColumn()
-    + void setPos(float,float)
-  }
++ float getRow()
++ float getColumn()
++ void setPos(float,float)
+}
 
-  package "tilemap" {
-    enum RenderType {
-      TOWER
-      ENEMY
-      PROJECTILE
-    }
+package "tilemap" {
+enum RenderType {
+  TOWER
+  ENEMY
+  PROJECTILE
+}
 
-    class RenderEntity {
+class RenderEntity {
 - float column
 - float row
 - RenderType type
 - String[] renders
-      + float getRow()
-      + float getColumn()
-      + RenderType getType()
-      + String[] getRender()
-    }
+  + float getRow()
+  + float getColumn()
+  + RenderType getType()
+  + String[] getRender()
+}
 
-    class RenderData {
+class RenderData {
 - ArrayList<RenderEntity> entities
-      + ArrayList<RenderEntity> getEntities()
-    }
+  + ArrayList<RenderEntity> getEntities()
+}
 
-    class TileMap {
+class TileMap {
 - {static} Tower[][] tiles
 - int rows
 - int columns
@@ -288,234 +288,234 @@ package "model" {
 - {static} float spawnTimerThreshold
 - ArrayList<Enemy> enemyList
 - ArrayList<Tower> towerList
-      + Tower[][] getTiles()
-      + Tower getTileValue(int,int)
-      + int getRows()
-      + int getColumns()
-      + ArrayList<Enemy> getEnemyList()
-      + ArrayList<Tower> getTowerList()
-      + boolean placeTower(int,int,Tower)
-      + boolean removeTower(int,int)
-      + void onTowerDestruction(TowerDeathEvent)
-      + void onEnemyDeath(EnemyDeathEvent)
-      + Integer[] findTile(float,float)
-      + void update(float)
-      + RenderData createRenderData()
-      + boolean canPlaceTower(int,int)
-    }
+  + Tower[][] getTiles()
+  + Tower getTileValue(int,int)
+  + int getRows()
+  + int getColumns()
+  + ArrayList<Enemy> getEnemyList()
+  + ArrayList<Tower> getTowerList()
+  + boolean placeTower(int,int,Tower)
+  + boolean removeTower(int,int)
+  + void onTowerDestruction(TowerDeathEvent)
+  + void onEnemyDeath(EnemyDeathEvent)
+  + Integer[] findTile(float,float)
+  + void update(float)
+  + RenderData createRenderData()
+  + boolean canPlaceTower(int,int)
+}
 
-    class TowerRenderMapper {
+class TowerRenderMapper {
 - Map<Class<? extends Tower>,String[]> texturesMap
-      + {static} ArrayList<String> textures
-      + RenderEntity createEntity(Tower)
-    }
+  + {static} ArrayList<String> textures
+  + RenderEntity createEntity(Tower)
+}
 
-    class EnemyRenderMapper {
+class EnemyRenderMapper {
 - Map<Class<? extends Enemy>,String[]> texturesMap
-      + RenderEntity createEntity(Enemy)
-    }
+  + RenderEntity createEntity(Enemy)
+}
 
-    class ProjectileRenderMapper {
+class ProjectileRenderMapper {
 - Map<Class<? extends Projectile>,String[]> texturesMap
-      + RenderEntity createEntity(Projectile)
-    }
-  }
+  + RenderEntity createEntity(Projectile)
+}
+}
 
-  package "towers" {
-    interface HasType {
-      ~ TowerType getType()
-    }
+package "towers" {
+interface HasType {
+  ~ TowerType getType()
+}
 
-    enum TowerType {
-      ShootingTower
-      ProductionTower
-      CrossbowTower
-      CannonTower
+enum TowerType {
+  ShootingTower
+  ProductionTower
+  CrossbowTower
+  CannonTower
 - int cost
-      + int getCost()
-    }
+  + int getCost()
+}
 
-    enum ProjectileType {
-      Arrow
-      Cannonball
-    }
+enum ProjectileType {
+  Arrow
+  Cannonball
+}
 
-    class TowerFactory {
+class TowerFactory {
 - {static} int lowerHealth
 - {static} int standardHealth
 - {static} int highHealth
 - {static} int hugeHealth
-      + {static} Tower CreateTower(TowerType,float,float)
-    }
+  + {static} Tower CreateTower(TowerType,float,float)
+}
 
-    class ProjectileFactory {
+class ProjectileFactory {
 - {static} float normalDamage
 - {static} float highDamage
 - {static} float normalMoveSpeed
-      + {static} Projectile createProjectile(ProjectileType,float,float)
-    }
+  + {static} Projectile createProjectile(ProjectileType,float,float)
+}
 
-    abstract class Tower {
+abstract class Tower {
 - float health
 - boolean dead
 - ArrayList<TowerDeathListener> deathListeners
 - Rectangle hitBox
 - Rectangle targetHitBox
 - ArrayList<Projectile> projectileList
-      + void update(float)
-      + void updateBullets(float)
-      + float getHealth()
-      + Rectangle getHitBox()
-      + Rectangle getTargetHitBox()
-      + boolean hasProjectile()
-      + void addProjectile(Projectile)
-      + void removeProjectile(Projectile)
-      + ArrayList<Projectile> getProjectiles()
-      + boolean isDead()
-      + void addDeathListener(TowerDeathListener)
-      + void removeDeathListener(TowerDeathListener)
-      + void die()
-      + void removeHealth(float)
-    }
+  + void update(float)
+  + void updateBullets(float)
+  + float getHealth()
+  + Rectangle getHitBox()
+  + Rectangle getTargetHitBox()
+  + boolean hasProjectile()
+  + void addProjectile(Projectile)
+  + void removeProjectile(Projectile)
+  + ArrayList<Projectile> getProjectiles()
+  + boolean isDead()
+  + void addDeathListener(TowerDeathListener)
+  + void removeDeathListener(TowerDeathListener)
+  + void die()
+  + void removeHealth(float)
+}
 
-    class ShootingTower {
+class ShootingTower {
 - float shootCooldown
 - float shootTimer
 - TowerType towerType
 - ProjectileType projectileType
-      + void update(float)
-      + TowerType getType()
-    }
+  + void update(float)
+  + TowerType getType()
+}
 
-    class ProductionTower {
+class ProductionTower {
 - float productionCooldown
 - float productionTimer
 - int productionAmount
 - TowerType towerType
 - ResourceProducedListener listener
-      + void update(float)
-      + TowerType getType()
-      + void setProductionListener(ResourceProducedListener)
-    }
+  + void update(float)
+  + TowerType getType()
+  + void setProductionListener(ResourceProducedListener)
+}
 
-    class CrossbowTower
-    class CannonTower
+class CrossbowTower
+class CannonTower
 
-    abstract class Projectile {
+abstract class Projectile {
 - Rectangle hitBox
 - float damage
 - float moveSpeed
-      + float getDamage()
-      + void update(float)
-      + Rectangle getHitBox()
-    }
+  + float getDamage()
+  + void update(float)
+  + Rectangle getHitBox()
+}
 
-    class Arrow
-    class Cannonball
-  }
+class Arrow
+class Cannonball
+}
 
-  package "enemies" {
-    interface Attacker {
-      ~ float getAttackDamage()
-    }
+package "enemies" {
+interface Attacker {
+  ~ float getAttackDamage()
+}
 
-    enum EnemyType {
-      BASICSLIME
-      FASTSLIME
-      FATSLIME
-    }
+enum EnemyType {
+  BASICSLIME
+  FASTSLIME
+  FATSLIME
+}
 
-    class EnemyFactory {
-      + {static} Enemy createEnemy(EnemyType)
-    }
+class EnemyFactory {
+  + {static} Enemy createEnemy(EnemyType)
+}
 
-    abstract class Enemy {
-      # float Y
-      # float X
-      # float width
-      # float height
-      # float attackDamage
-      # float health
-      # float movementSpeed
-      # float attackCooldown
-      ~ boolean isDead
-      # Rectangle colRect
+abstract class Enemy {
+  # float Y
+  # float X
+  # float width
+  # float height
+  # float attackDamage
+  # float health
+  # float movementSpeed
+  # float attackCooldown
+  ~ boolean isDead
+  # Rectangle colRect
 - EnemyDeathListener listener
-      + boolean isDead()
-      + {abstract}void attackTower(float,Tower)
-      + void update(float)
-      + float getY()
-      + float getX()
-      + float getHeight()
-      + float getWidth()
-      + void setX(float)
-      + void setY(float)
-      + void setAttackDamage(float)
-      + void setMovementSpeed(float)
-      + Rectangle getHitBox()
-      + float getAttackDamage()
-      + float getMovementSpeed()
-      + float getHealth()
-      + void removeHealth(float)
-      + void setDeathListener(EnemyDeathListener)
-    }
+  + boolean isDead()
+  + {abstract}void attackTower(float,Tower)
+  + void update(float)
+  + float getY()
+  + float getX()
+  + float getHeight()
+  + float getWidth()
+  + void setX(float)
+  + void setY(float)
+  + void setAttackDamage(float)
+  + void setMovementSpeed(float)
+  + Rectangle getHitBox()
+  + float getAttackDamage()
+  + float getMovementSpeed()
+  + float getHealth()
+  + void removeHealth(float)
+  + void setDeathListener(EnemyDeathListener)
+}
 
-    class BasicSlime {
-      ~ float baseMovementSpeed
-      ~ float attackTimer
-      + void attackTower(float,Tower)
-    }
+class BasicSlime {
+  ~ float baseMovementSpeed
+  ~ float attackTimer
+  + void attackTower(float,Tower)
+}
 
-    class FastSlime {
-      ~ float baseMovementSpeed
-      ~ float attackTimer
-      + void attackTower(float,Tower)
-    }
+class FastSlime {
+  ~ float baseMovementSpeed
+  ~ float attackTimer
+  + void attackTower(float,Tower)
+}
 
-    class FatSlime {
-      ~ float baseMovementSpeed
-      ~ float attackTimer
-      + void attackTower(float,Tower)
-    }
+class FatSlime {
+  ~ float baseMovementSpeed
+  ~ float attackTimer
+  + void attackTower(float,Tower)
+}
 
-    class ShiftingSlime {
-      # float maxHealth
-      ~ Random random
-      - boolean hasShifted
-      + void removeHealth(float)
-      # void shift()
-      + void shift(int)
-    }
-  }
+class ShiftingSlime {
+  # float maxHealth
+  ~ Random random
+  - boolean hasShifted
+  + void removeHealth(float)
+  # void shift()
+  + void shift(int)
+}
+}
 
-  package "events" {
-    interface TowerDeathListener {
-      ~ void onTowerDestruction(TowerDeathEvent)
-    }
+package "events" {
+interface TowerDeathListener {
+  ~ void onTowerDestruction(TowerDeathEvent)
+}
 
-    interface EnemyDeathListener {
-      ~ void onEnemyDeath(EnemyDeathEvent)
-    }
+interface EnemyDeathListener {
+  ~ void onEnemyDeath(EnemyDeathEvent)
+}
 
-    interface ResourceProducedListener {
-      ~ void onResourceProduced(ResourceProducedEvent)
-    }
+interface ResourceProducedListener {
+  ~ void onResourceProduced(ResourceProducedEvent)
+}
 
-    class TowerDeathEvent {
+class TowerDeathEvent {
 - Tower tower
-      + Tower getTower()
-    }
+  + Tower getTower()
+}
 
-    class EnemyDeathEvent {
+class EnemyDeathEvent {
 - Enemy enemy
-      + Enemy getEnemy()
-    }
+  + Enemy getEnemy()
+}
 
-    class ResourceProducedEvent {
+class ResourceProducedEvent {
 - int amount
-      + int getAmount()
-    }
-  }
+  + int getAmount()
+}
+}
 }
 
 ' Entry & MVC
