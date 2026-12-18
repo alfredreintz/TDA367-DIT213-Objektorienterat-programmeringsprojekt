@@ -1,0 +1,749 @@
+@startuml
+abstract class se.chalmers.grouop8.pvz.model.enemies.Enemy {
+# float Y
+# float X
+# float width
+# float height
+# float attackDamage
+# float health
+# float movementSpeed
+# float attackCooldown
+~ boolean isDead
+# Rectangle colRect
+- EnemyDeathListener listener
++ boolean isDead()
++ {abstract}void attackTower(float,Tower)
++ void update(float)
++ float getY()
++ float getX()
++ float getHeight()
++ float getWidth()
++ void setX(float)
++ void setY(float)
++ void setAttackDamage(float)
++ void setMovementSpeed(float)
++ Rectangle getHitBox()
++ float getAttackDamage()
++ float getMovementSpeed()
++ float getHealth()
++ void removeHealth(float)
++ void setDeathListener(EnemyDeathListener)
+}
+
+
+class se.chalmers.grouop8.pvz.model.tilemap.TileMap {
+- {static} Tower[][] tiles
+- int rows
+- int columns
+- CollisionHandler collisionHandler
+- TowerRenderMapper towerMapper
+- EnemyRenderMapper enemyMapper
+- ProjectileRenderMapper projMapper
+- Bank bank
+- float spawnTimerCount
+- {static} float spawnTimerThreshold
+- ArrayList<Enemy> enemyList
+- ArrayList<Tower> towerList
++ Tower[][] getTiles()
++ Tower getTileValue(int,int)
++ int getRows()
++ int getColumns()
++ ArrayList<Enemy> getEnemyList()
++ ArrayList<Tower> getTowerList()
++ boolean placeTower(int,int,Tower)
++ boolean removeTower(int,int)
++ void onTowerDestruction(TowerDeathEvent)
++ void onEnemyDeath(EnemyDeathEvent)
++ Integer[] findTile(float,float)
++ void update(float)
++ RenderData createRenderData()
++ boolean canPlaceTower(int,int)
+}
+
+
+abstract class se.chalmers.grouop8.pvz.model.towers.Projectile {
+- Rectangle hitBox
+- float damage
+- float moveSpeed
++ float getDamage()
++ void update(float)
++ Rectangle getHitBox()
+}
+
+
+class se.chalmers.grouop8.pvz.controller.TileMapController {
+- {static} int RIGHT_HALF_SHOP_COLUMN
+- Viewport viewport
+- Vector2 mouseVec
+- TileMap tileMap
+- Shop shop
+- int clickedTileX
+- int clickedTileY
++ boolean keyDown(int)
++ boolean touchDown(int,int,int,int)
+- boolean clickedOnTileMap(float,float)
+- boolean clickedInShop(float,float)
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.TowerFactory {
+- {static} int lowerHealth
+- {static} int standardHealth
+- {static} int highHealth
+- {static} int hugeHealth
++ {static} Tower CreateTower(TowerType,float,float)
+}
+
+
+class se.chalmers.grouop8.pvz.model.Shop {
+- ArrayList<TowerType> availableTowers
+- boolean shopOpen
+- {static} Bank bank
+- int shopColumn
+- int shopRow
+- int towerSellValue
++ void addResources(int)
++ boolean isShopOpen()
++ int getTowerSellValue()
++ void setShopColumn(int)
++ void setShopRow(int)
++ ArrayList<TowerType> getAvailableTowers()
++ int getResourceAmount()
++ void openShop(int,int)
++ int getShopRow()
++ int getShopColumn()
++ Bank getBank()
++ void closeShop()
++ void update(float)
++ boolean buyTower(TowerType)
++ ArrayList<TowerType> getBuyableTowers()
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.ShootingTower {
+- float shootCooldown
+- float shootTimer
+- TowerType towerType
+- ProjectileType projectileType
++ void update(float)
++ TowerType getType()
+}
+
+
+enum se.chalmers.grouop8.pvz.model.tilemap.RenderType {
++  TOWER
++  ENEMY
++  PROJECTILE
+}
+
+interface se.chalmers.grouop8.pvz.model.towers.HasType {
+~ TowerType getType()
+}
+
+class se.chalmers.grouop8.pvz.model.events.ResourceProducedEvent {
+- int amount
++ int getAmount()
+}
+
+
+class se.chalmers.grouop8.pvz.model.events.EnemyDeathEvent {
+- Enemy enemy
++ Enemy getEnemy()
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.CrossbowTower {
+}
+class se.chalmers.grouop8.pvz.model.ModelConfig {
++ {static} int WIDTH_COLUMNS
++ {static} int HEIGHT_COLUMNS
++ {static} int SPAWN_HEIGHT
+}
+
+class se.chalmers.grouop8.pvz.model.enemies.FatSlime {
+~ float baseMovementSpeed
+~ float attackTimer
++ void attackTower(float,Tower)
+}
+
+
+interface se.chalmers.grouop8.pvz.model.enemies.Attacker {
+~ float getAttackDamage()
+}
+
+class se.chalmers.grouop8.pvz.model.tilemap.RenderEntity {
+- float column
+- float row
+- RenderType type
+- String[] renders
++ float getRow()
++ float getColumn()
++ RenderType getType()
++ String[] getRender()
+}
+
+
+class se.chalmers.grouop8.pvz.model.tilemap.ProjectileRenderMapper {
+- Map<Class<? extends Projectile>,String[]> texturesMap
++ RenderEntity createEntity(Projectile)
+}
+
+
+class se.chalmers.grouop8.pvz.view.ProjectileView {
+- SpriteBatch batch
+- float maxWidth
+- float maxHeight
+- ArrayList<Texture> projectileTextures
+- float scale
+- float width
+- float height
+- {static} float xOffset
+- {static} float yOffset
+- {static} float rotation
++ void setScale(Texture)
++ Texture getTexture(RenderEntity)
++ void render(RenderEntity)
++ void dispose()
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.ProductionTower {
+- float productionCooldown
+- float productionTimer
+- int productionAmount
+- TowerType towerType
+- ResourceProducedListener listener
++ void update(float)
++ TowerType getType()
++ void setProductionListener(ResourceProducedListener)
+}
+
+
+class se.chalmers.grouop8.pvz.model.Bank {
+- {static} int resourceTick
+- {static} float interval
+- int resources
+- float timeSinceLastGain
++ int getResources()
++ boolean update(float)
++ void addResources(int)
++ void onResourceProduced(ResourceProducedEvent)
++ boolean removeResources(int)
+}
+
+
+enum se.chalmers.grouop8.pvz.model.enemies.EnemyType {
++  BASICSLIME
++  FASTSLIME
++  FATSLIME
+}
+
+class se.chalmers.grouop8.pvz.model.GameModel {
+- {static} Shop shop
+- {static} TileMap tileMap
+- {static} int savedColumns
+- {static} int savedRows
+- {static} int startingResources
++ TileMap getTileMap()
++ {static} int getStartingResources()
++ Shop getShop()
++ float getDelta()
++ {static} void reset()
++ void update()
++ void update(float)
+}
+
+
+abstract class se.chalmers.grouop8.pvz.model.Positionable {
+- float row
+- float column
++ float getRow()
++ float getColumn()
++ void setPos(float,float)
+}
+
+
+class se.chalmers.grouop8.pvz.controller.GameController {
+- TileMapController tileMapController
+- TileMap tileMap
+}
+
+interface se.chalmers.grouop8.pvz.model.events.TowerDeathListener {
+~ void onTowerDestruction(TowerDeathEvent)
+}
+
+class se.chalmers.grouop8.pvz.view.TileView {
+~ ShapeRenderer shapeRenderer
+- int numCols
+- int numRows
++ void render()
+}
+
+
+class se.chalmers.grouop8.pvz.Main {
+~ GameView gameView
+~ FitViewport viewport
+~ GameModel model
+~ GameController gameController
+~ MenuView MenuView
++ void create()
++ void render()
++ void resize(int,int)
++ void dispose()
+}
+
+
+class se.chalmers.grouop8.pvz.model.GameState {
+- {static} MenuStates gameState
++ {static} MenuStates getGameState()
++ {static} void setGameState(MenuStates)
+}
+
+
+class se.chalmers.grouop8.pvz.model.events.TowerDeathEvent {
+- Tower tower
++ Tower getTower()
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.Cannonball {
+}
+class se.chalmers.grouop8.pvz.model.tilemap.TowerRenderMapper {
+- Map<Class<? extends Tower>,String[]> texturesMap
++ {static} ArrayList<String> textures
++ RenderEntity createEntity(Tower)
+}
+
+
+class se.chalmers.grouop8.pvz.view.ShopView {
+- SpriteBatch batch
+- BitmapFont resourcesFont
+- BitmapFont towerResourcesFont
+- BitmapFont resourceIconFont
+- Viewport viewport
+- Shop shop
+- Array<Sprite> shopBoxSprites
+- Array<Sprite> shopTowersSprites
+- Texture shopResourcesTexture
+- Texture selectedSquareTexture
+- Texture resourceIconTexture
+- Texture shopBoxTexture
+- Sprite shopResourcesSprite
+- Sprite resourceIconSprite
+- Sprite selectedSquareSprite
+- {static} int selectedSquareSpriteWidth
+- {static} int selectedSquareSpriteHeight
+- {static} int shopResourcesSpriteWidth
+- {static} int shopResourcesSpriteHeight
+- {static} float resourceIconSpriteWidth
+- {static} float resourceIconSpriteHeight
+- {static} float resourceIconSpriteX
+- {static} float resourceIconSpriteY
+- {static} String towerTexturesLocationStartsWith
+- {static} String towerTexturesLocationEndsWith
+- {static} int shopBoxSpritesWidth
+- {static} int shopBoxSpritesHeight
+- {static} float shopTowersSpritesWidth
+- {static} float shopTowersSpritesHeight
+- {static} float selectedTileOffset
+- {static} float resourceIconFontX
+- {static} float resourceIconFontY
+- ArrayList<Texture> towerTextures
+~ void render()
++ void dispose()
+}
+
+
+class se.chalmers.grouop8.pvz.model.tilemap.RenderData {
+- ArrayList<RenderEntity> entities
++ ArrayList<RenderEntity> getEntities()
+}
+
+
+class se.chalmers.grouop8.pvz.model.enemies.BasicSlime {
+~ float baseMovementSpeed
+~ float attackTimer
++ void attackTower(float,Tower)
+}
+
+
+interface se.chalmers.grouop8.pvz.view.Disposeable {
++ void dispose()
+}
+
+class se.chalmers.grouop8.pvz.model.towers.CannonTower {
+}
+class se.chalmers.grouop8.pvz.model.enemies.FastSlime {
+~ float baseMovementSpeed
+~ float attackTimer
++ void attackTower(float,Tower)
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.Arrow {
+}
+class se.chalmers.grouop8.pvz.view.menus.MenuView {
+- Viewport viewport
+- SpriteBatch batch
+- BitmapFont welcomeFont
+- BitmapFont textFont
+- FreeTypeFontGenerator generator
+- FreeTypeFontGenerator.FreeTypeFontParameter parameter
++ void render(float,MenuStates)
+}
+
+
+class se.chalmers.grouop8.pvz.view.GameView {
+- Viewport viewport
+- TileView tileView
+- EnemyView enemyView
+- TowerView towerView
+- ProjectileView projectileView
+- SpriteBatch batch
+- ShapeRenderer shapeRenderer
+- ArrayList<Disposeable> disposables
+- ShopView shopView
++ ShopView getShopView()
++ void render(RenderData)
++ void dispose()
+}
+
+
+abstract class se.chalmers.grouop8.pvz.model.towers.Tower {
+- float health
+- boolean dead
+- ArrayList<TowerDeathListener> deathListeners
+- Rectangle hitBox
+- Rectangle targetHitBox
+- ArrayList<Projectile> projectileList
++ void update(float)
++ void updateBullets(float)
++ float getHealth()
++ Rectangle getHitBox()
++ Rectangle getTargetHitBox()
++ boolean hasProjectile()
++ void addProjectile(Projectile)
++ void removeProjectile(Projectile)
++ ArrayList<Projectile> getProjectiles()
++ boolean isDead()
++ void addDeathListener(TowerDeathListener)
++ void removeDeathListener(TowerDeathListener)
++ void die()
++ void removeHealth(float)
+}
+
+
+class se.chalmers.grouop8.pvz.model.CollisionHandler {
++ void update(float,ArrayList<Tower>,List<Enemy>)
+}
+
+class se.chalmers.grouop8.pvz.model.tilemap.EnemyRenderMapper {
+- Map<Class<? extends Enemy>,String[]> texturesMap
++ RenderEntity createEntity(Enemy)
+}
+
+
+class se.chalmers.grouop8.pvz.view.TowerView {
+- SpriteBatch batch
+- float maxWidth
+- float maxHeight
+- float entityColumnOffsetX
+- float entityColumnOffsetY
+- ArrayList<Texture> towerTextures
+- float scale
+- float width
+- float height
++ void setScale(Texture)
++ Texture getTexture(RenderEntity)
++ void render(RenderEntity)
++ void dispose()
+}
+
+
+class se.chalmers.grouop8.pvz.model.enemies.EnemyFactory {
++ {static} Enemy createEnemy(EnemyType)
+}
+
+enum se.chalmers.grouop8.pvz.model.towers.TowerType {
++  ShootingTower
++  ProductionTower
++  CrossbowTower
++  CannonTower
+- int cost
++ int getCost()
+}
+
+
+class se.chalmers.grouop8.pvz.model.towers.ProjectileFactory {
+- {static} float normalDamage
+- {static} float highDamage
+- {static} float normalMoveSpeed
++ {static} Projectile createProjectile(ProjectileType,float,float)
+}
+
+
+enum se.chalmers.grouop8.pvz.model.towers.ProjectileType {
++  Arrow
++  Cannonball
+}
+
+interface se.chalmers.grouop8.pvz.model.events.ResourceProducedListener {
+~ void onResourceProduced(ResourceProducedEvent)
+}
+
+enum se.chalmers.grouop8.pvz.model.MenuStates {
++  MAINMENU
++  GAME
++  LOSEMENU
+}
+
+interface se.chalmers.grouop8.pvz.model.events.EnemyDeathListener {
+~ void onEnemyDeath(EnemyDeathEvent)
+}
+
+class se.chalmers.grouop8.pvz.view.EnemyView {
+- SpriteBatch batch
+- Texture idle1
+- float maxWidth
+- float maxHeight
+- float scale
+- float width
+- float height
+- float animationCD
+- float animationTimer
+- int currentFrame
+- {static} float spriteHeightOffset
+- ArrayList<Texture> enemyTextures
++ Texture getTexture(RenderEntity)
++ void render(RenderEntity)
++ void dispose()
+}
+
+
+'----AXEL------'
+
+' Inheritance
+ProductionTower --|> Tower
+
+' Field associations
+ProductionTower --> TowerType : towerType
+ProductionTower --> ResourceProducedListener : listener
+
+' Method / runtime dependencies
+ProductionTower ..> ResourceProducedEvent : update
+
+' Return type dependency
+HasType ..> TowerType : getType
+
+' Inheritance
+CrossbowTower --|> ShootingTower
+
+' Constructor usage dependency
+CrossbowTower ..> ProjectileType : Arrow
+
+' Inheritance
+CannonTower --|> ShootingTower
+
+' Constructor usage dependency
+CannonTower ..> ProjectileType : Cannonball
+' Inheritance
+Cannonball --|> Projectile
+
+' Inheritance
+Arrow --|> Projectile
+
+' Owned / instantiated map field (keys are Tower subtypes)
+TowerRenderMapper *-- Map : texturesMap
+TowerRenderMapper ..> Tower : keys
+
+' Class-literal registrations in constructor
+TowerRenderMapper ..> CrossbowTower : registers
+TowerRenderMapper ..> CannonTower : registers
+TowerRenderMapper ..> ProductionTower : registers
+
+' Method parameter & return / instantiation dependencies
+TowerRenderMapper ..> RenderEntity : creates
+TowerRenderMapper ..> RenderType : TOWER
+
+' Interface realizations
+TileMap ..|> TowerDeathListener
+TileMap ..|> EnemyDeathListener
+
+' Owned / instantiated helper & mapper fields
+TileMap *-- CollisionHandler : collisionHandler
+TileMap *-- TowerRenderMapper : towerMapper
+TileMap *-- EnemyRenderMapper : enemyMapper
+TileMap *-- ProjectileRenderMapper : projMapper
+
+' Associations (injected bank & tracked entities)
+TileMap --> Bank : bank
+TileMap "1" --> "*" Tower : tiles, towerList
+TileMap "1" --> "*" Enemy : enemyList
+
+' Method / runtime dependencies
+TileMap ..> EnemyFactory : createEnemy
+TileMap ..> EnemyType : values
+TileMap ..> EnemyDeathEvent : onEnemyDeath
+TileMap ..> TowerDeathEvent : onTowerDestruction
+TileMap ..> ProductionTower : placeTower
+TileMap ..> Projectile : createRenderData
+TileMap ..> RenderData : createRenderData
+TileMap ..> RenderEntity : createRenderData
+
+
+' Interface realizations
+TileMap ..|> TowerDeathListener
+TileMap ..|> EnemyDeathListener
+
+' Owned / instantiated helper & mapper fields
+TileMap *-- CollisionHandler : collisionHandler
+TileMap *-- TowerRenderMapper : towerMapper
+TileMap *-- EnemyRenderMapper : enemyMapper
+TileMap *-- ProjectileRenderMapper : projMapper
+
+' Associations (injected bank & tracked entities)
+TileMap --> Bank : bank
+TileMap "1" --> "*" Tower : tiles, towerList
+TileMap "1" --> "*" Enemy : enemyList
+
+' Method / runtime dependencies
+TileMap ..> EnemyFactory : createEnemy
+TileMap ..> EnemyType : values
+TileMap ..> EnemyDeathEvent : onEnemyDeath
+TileMap ..> TowerDeathEvent : onTowerDestruction
+TileMap ..> ProductionTower : placeTower
+TileMap ..> Projectile : createRenderData
+TileMap ..> RenderData : createRenderData
+TileMap ..> RenderEntity : createRenderData
+' Field association (constructor-injected wrapper list)
+RenderData --> RenderEntity : entities
+
+' Field association (constructor-injected wrapper list)
+RenderData --> RenderEntity : entities
+
+' Owned / instantiated map field (keys are Enemy subtypes)
+EnemyRenderMapper *-- Map : texturesMap
+EnemyRenderMapper ..> Enemy : keys
+
+' Class-literal registrations in constructor
+EnemyRenderMapper ..> BasicSlime : registers
+EnemyRenderMapper ..> FastSlime : registers
+EnemyRenderMapper ..> FatSlime : registers
+
+' Method parameter & return / instantiation dependencies
+EnemyRenderMapper ..> RenderEntity : creates
+EnemyRenderMapper ..> RenderType : ENEMY
+
+' Owned / instantiated map field (keys are Enemy subtypes)
+EnemyRenderMapper *-- Map : texturesMap
+EnemyRenderMapper ..> Enemy : keys
+
+' Class-literal registrations in constructor
+EnemyRenderMapper ..> BasicSlime : registers
+EnemyRenderMapper ..> FastSlime : registers
+EnemyRenderMapper ..> FatSlime : registers
+
+' Method parameter & return / instantiation dependencies
+EnemyRenderMapper ..> RenderEntity : creates
+EnemyRenderMapper ..> RenderType : ENEMY
+
+' Field association (constructor-injected immutable reference)
+TowerDeathEvent --> Tower : tower
+
+' Field association (constructor-injected immutable reference)
+EnemyDeathEvent --> Enemy : enemy
+
+' Inheritance
+FatSlime --|> Enemy
+
+' Instantiated field (inherited declaration, constructed here)
+FatSlime *-- Rectangle : colRect
+
+' Method parameter / usage dependency
+FatSlime ..> Tower : attackTower
+
+
+' Inheritance
+FastSlime --|> Enemy
+
+' Instantiated field (inherited declaration, constructed here)
+FastSlime *-- Rectangle : colRect
+
+' Method parameter / usage dependency
+FastSlime ..> Tower : attackTower
+@enduml
+
+
+' Static factory creation & usage dependencies
+EnemyFactory ..> EnemyType : createEnemy
+EnemyFactory ..> Enemy : returns
+EnemyFactory ..> ModelConfig : dimensions
+
+EnemyFactory ..> BasicSlime : creates
+EnemyFactory ..> FatSlime : creates
+EnemyFactory ..> FastSlime : creates
+
+
+' Field associations / composition
+Enemy --> Rectangle : colRect
+Enemy --> EnemyDeathListener : listener
+
+' Method parameter / usage dependencies
+Enemy ..> Tower : attackTower
+Enemy ..> GameState : update
+Enemy ..> MenuStates : update
+Enemy ..> EnemyDeathEvent : removeHealth
+
+
+' Inheritance
+TileMapController --|> InputAdapter
+
+' Composition / Associations (fields & constructor injection)
+TileMapController *-- Vector2 : mouseVec
+TileMapController --> Viewport : viewport
+TileMapController --> TileMap : tileMap
+TileMapController --> Shop : shop
+
+' Method / static dependencies (uses)
+TileMapController ..> Input
+TileMapController ..> GameState
+TileMapController ..> MenuStates
+TileMapController ..> ModelConfig
+TileMapController ..> TowerFactory
+TileMapController ..> TowerType
+
+' Inheritance
+BasicSlime --|> Enemy
+
+' Instantiated field (inherited declaration, constructed here)
+BasicSlime *-- Rectangle : colRect
+
+' Method parameter / usage dependency
+BasicSlime ..> Tower : attackTower
+
+GameController --> TileMapController
+GameController --> TileMap
+GameController ..> Shop
+GameController ..> Viewport
+GameController ..> Gdx
+
+Main --|> ApplicationAdapter
+Main --> GameView
+Main --> FitViewport
+Main --> GameModel
+Main --> GameController
+Main --> MenuView
+Main ..> ModelConfig
+Main ..> GameState
+Main ..> MenuStates
+Main ..> ScreenUtils
+
+TowerView ..|> Disposeable
+TowerView --> SpriteBatch
+TowerView --> Texture
+TowerView ..> RenderEntity
+
+TileView --> ShapeRenderer
+TileView ..> Color
+
+@enduml
