@@ -7,13 +7,15 @@ import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 import java.awt.image.AreaAveragingScaleFilter;
 import java.sql.Array;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ProjectileView implements Disposeable{
     private final SpriteBatch batch;
 
     private final float maxWidth = 0.2f;
     private final float maxHeight = 0.2f;
-    private final ArrayList<Texture> projectileTextures = new ArrayList<>();
+    private final Map<String, Texture> projectileTextures = new HashMap<>();
     private float scale;
     private float width;
     private float height;
@@ -33,16 +35,12 @@ public class ProjectileView implements Disposeable{
     }
 
     /**
-     * Creates a specific texture for the entity and makes it possible to dispose it later
-     * @param entity the RenderEntity
-     * @return texture created from asset
+     * Gets an existing texture or creates it if it doesn't exist.
      */
     public Texture getTexture(RenderEntity entity) {
-        String projectileTexturesLocationStartsWith = "projectiles/spr_";
-        String projectileTexturesLocationEndsWith = ".png";
-        Texture texture = new Texture(projectileTexturesLocationStartsWith + entity.getRender()[0] + projectileTexturesLocationEndsWith);
-        projectileTextures.add(texture);
-        return texture;
+        String path = "projectiles/spr_" + entity.getRender()[0] + ".png";
+
+        return projectileTextures.computeIfAbsent(path, Texture::new);
     }
 
     /**
@@ -72,13 +70,15 @@ public class ProjectileView implements Disposeable{
     }
 
     /**
-     * Dispose all sll textures
+     * Disposes all cached textures.
      */
     @Override
     public void dispose() {
-        for (Texture texture : projectileTextures) {
+        for (Texture texture : projectileTextures.values()) {
             texture.dispose();
         }
+
+        projectileTextures.clear();
     }
 }
 
