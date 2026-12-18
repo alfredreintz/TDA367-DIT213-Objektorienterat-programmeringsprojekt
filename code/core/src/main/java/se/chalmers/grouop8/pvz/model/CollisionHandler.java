@@ -1,6 +1,5 @@
 package se.chalmers.grouop8.pvz.model;
 
-import com.sun.security.jgss.GSSUtil;
 import se.chalmers.grouop8.pvz.model.towers.Projectile;
 import se.chalmers.grouop8.pvz.model.towers.Tower;
 import se.chalmers.grouop8.pvz.model.enemies.Enemy;

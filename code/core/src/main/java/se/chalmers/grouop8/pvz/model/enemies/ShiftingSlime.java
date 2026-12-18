@@ -27,7 +27,7 @@ public class ShiftingSlime extends Enemy{
     public ShiftingSlime(float X, float Y) {
         super(X, Y);
         attackDamage = 25f;
-        health = 50f;
+        health = 80f;
         maxHealth = health; // To do max health calculations and referals
         baseMovementSpeed = 0.2f;
         movementSpeed = baseMovementSpeed;

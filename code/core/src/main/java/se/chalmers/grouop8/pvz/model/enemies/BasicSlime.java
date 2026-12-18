@@ -2,8 +2,6 @@ package se.chalmers.grouop8.pvz.model.enemies;
 
 import com.badlogic.gdx.math.Rectangle;
 
-import se.chalmers.grouop8.pvz.model.towers.Tower;
-
 /**
  * Implemented class BasicSlime, extends the Enemy abstract class and serves as the basic slime enemy in the game.
  *
@@ -22,7 +20,7 @@ public class BasicSlime extends Enemy {
     public BasicSlime(float X, float Y) {
         super(X, Y);
         attackDamage = 25f;
-        health = 50f;
+        health = 80f;
         baseMovementSpeed = 0.2f; // Movement speed that is to be reverted to in case of temporary alterations
         movementSpeed = baseMovementSpeed;
         attackCooldown = 0.7f;

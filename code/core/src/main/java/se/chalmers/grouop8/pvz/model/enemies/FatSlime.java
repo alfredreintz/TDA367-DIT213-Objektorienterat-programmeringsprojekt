@@ -2,8 +2,6 @@ package se.chalmers.grouop8.pvz.model.enemies;
 
 import com.badlogic.gdx.math.Rectangle;
 
-import se.chalmers.grouop8.pvz.model.towers.Tower;
-
 /**
  * Implemented class FatSlime, extends the Enemy abstract class and serves as a fat/tanky slime enemy in the game.
  *
@@ -22,7 +20,7 @@ public class FatSlime extends Enemy{
     public FatSlime(float X, float Y) {
         super(X, Y);
         attackDamage = 25f;
-        health = 120f;
+        health = 150f;
         baseMovementSpeed = 0.15f;
         movementSpeed = baseMovementSpeed;
         attackCooldown = 0.7f;
