@@ -61,7 +61,6 @@ public class TowerView implements Disposeable{
             height);
 
         batch.end();
-        texture.dispose();
     }
 
     /**
