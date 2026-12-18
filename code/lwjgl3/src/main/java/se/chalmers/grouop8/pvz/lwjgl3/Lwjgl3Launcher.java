@@ -17,7 +17,7 @@ public class Lwjgl3Launcher {
 
     private static Lwjgl3ApplicationConfiguration getDefaultConfiguration() {
         Lwjgl3ApplicationConfiguration configuration = new Lwjgl3ApplicationConfiguration();
-        configuration.setTitle("PVZ_clone");
+        configuration.setTitle("Towers vs Slimes");
         //// Vsync limits the frames per second to what your hardware can display, and helps eliminate
         //// screen tearing. This setting doesn't always work on Linux, so the line after is a safeguard.
         configuration.useVsync(true);
@@ -31,7 +31,7 @@ public class Lwjgl3Launcher {
         configuration.setWindowedMode(800, 600);
         //// You can change these files; they are in lwjgl3/src/main/resources/ .
         //// They can also be loaded from the root of assets/ .
-        configuration.setWindowIcon("libgdx128.png", "libgdx64.png", "libgdx32.png", "libgdx16.png");
+        configuration.setWindowIcon("enemies/basic_slime_idle1.png", "enemies/basic_slime_idle1.png", "enemies/basic_slime_idle1.png", "enemies/basic_slime_idle1.png");
         configuration.setResizable(true);
 
         //// This could improve compatibility with Windows machines with buggy OpenGL drivers, Macs
