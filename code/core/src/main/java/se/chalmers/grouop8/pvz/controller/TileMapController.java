@@ -90,13 +90,7 @@ public class TileMapController extends InputAdapter {
                 clickedTileX = flooredCoordinates[0];
                 clickedTileY = flooredCoordinates[1];
 
-
-                int shopColumn = clickedTileX;
-                // ensures the shop always fits by placing it on a pre determined x-position
-                if (clickedOnRightHalf(mouseX)) {
-                    shopColumn = RIGHT_HALF_SHOP_COLUMN;
-                }
-                shop.openShop(shopColumn, clickedTileY);
+                shop.openShop(clickedTileX, clickedTileY);
 
             }
             // Checks for clicks within the shop when the shop is open
@@ -151,10 +145,6 @@ public class TileMapController extends InputAdapter {
 
     private boolean clickedOnTileMap(float mouseX, float mouseY){
         return (mouseX > 0 && mouseY > 0 && mouseX < ModelConfig.WIDTH_COLUMNS && mouseY < ModelConfig.SPAWN_HEIGHT);
-    }
-
-    private boolean clickedOnRightHalf(float mouseX){
-        return mouseX >= ModelConfig.WIDTH_COLUMNS / 2f;
     }
 
     private boolean clickedInShop(float mouseX, float mouseY){
