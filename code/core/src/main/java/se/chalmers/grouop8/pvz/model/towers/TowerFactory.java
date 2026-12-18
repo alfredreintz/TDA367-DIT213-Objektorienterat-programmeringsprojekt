@@ -2,7 +2,7 @@ package se.chalmers.grouop8.pvz.model.towers;
 
 public class TowerFactory {
     private static final int lowerHealth = 50;
-    private static final int standardHealth = 100;
+    private static final int standardHealth = 200;
     private static final int highHealth = 1000;
     private static final int hugeHealth = 2000;
 

@@ -8,6 +8,9 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.Viewport;
+
+import se.chalmers.grouop8.pvz.model.GameState;
+import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
 import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
@@ -89,7 +92,6 @@ public class ShopView implements Disposeable{
         }
     }
 
-
     /**
      *
      * Draws the visual objects that the shop consists of
@@ -97,10 +99,13 @@ public class ShopView implements Disposeable{
     void render() {
         batch.begin();
         batch.setProjectionMatrix(viewport.getCamera().combined);
-        resourceIconSprite.draw(batch);
-
+        
         int avaliableResources = shop.getResourceAmount();
-        resourceIconFont.draw(batch, "" + avaliableResources, resourceIconFontX, resourceIconFontY);
+        // A quick fix, can be done a bit more proper but this works as well
+        if (GameState.getGameState() == MenuStates.GAME) {
+            resourceIconSprite.draw(batch);
+            resourceIconFont.draw(batch, "" + avaliableResources, resourceIconFontX, resourceIconFontY);            
+        }
         if (shop.isShopOpen()) {
 
             selectedSquareSprite.setX(shop.getShopColumn() - selectedTileOffset);

@@ -32,7 +32,7 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
     private final Bank bank;
 
     private float spawnTimerCount = 10f;
-    private static final float spawnTimerThreshold = 15f;
+    private float spawnTimerThreshold = 15f;
 
     private ArrayList<Enemy> enemyList = new ArrayList<>();
     private ArrayList<Tower> towerList = new ArrayList<>();
@@ -61,16 +61,6 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
         }
 
     }
-
-    /**
-     *
-     * The create method, which initializes the grid
-     *
-     *
-     */
-    // public void create() {
-        // tiles = new Tower[columns][rows];
-    // }
 
     /**
      * Maps coordinates to a tile
@@ -188,9 +178,15 @@ public class TileMap implements TowerDeathListener, EnemyDeathListener {
         if (spawnTimerCount >= spawnTimerThreshold) {
             Random random = new Random();
             Enemy enemy = EnemyFactory.createEnemy(EnemyType.values()[random.nextInt(EnemyType.values().length)]);
+
             enemy.setDeathListener(this);
             enemyList.add(enemy);
             spawnTimerCount = 0f;
+
+            // Decrementing spawnTimerThreshold to increace the enemy spawning frequency to a limit of eventual 1-per-5-seconds
+            if (spawnTimerThreshold > 5) {
+                spawnTimerThreshold -= 1f;
+            }
         }
 
         for (Enemy enemy : enemyList) {
