@@ -22,23 +22,39 @@ public abstract class Enemy {
     protected float attackDamage;
     protected float health;
     protected float movementSpeed;
+    protected float baseMovementSpeed; // The movement speed to be referred back to if temporary speed modifications are applied to the specific enemy
     protected float attackCooldown;
-
+    
+    protected float attackTimer;
+    
     boolean isDead;
     protected Rectangle colRect;
 
-    private EnemyDeathListener listener;
+    protected EnemyDeathListener listener;
 
     public Enemy(float X, float Y) {
         this.X = X;
         this.Y = Y;
+        attackTimer = 0f;
     }
 
     public boolean isDead() {
         return isDead;
     }
 
-    public abstract void attackTower(float delta, Tower tower);
+    /**
+     * Update the entire position of a slime, including the hitbox
+     *
+     * @param newXPos The x-coordinate that the slime is to be updated with
+     * @param newYPos The y-coordinate that the slime is to be updated with
+    */
+    public void moveEntireSlime(float newXPos, float newYPos) {
+        setY(newYPos);
+        colRect.setY(newYPos);
+
+        setX(newXPos);
+        colRect.setX(newXPos);
+    }
 
     /**
      * Update method for slimes, the general behaviour that is to be applied each tick
@@ -106,13 +122,38 @@ public abstract class Enemy {
         return health;
     }
 
+    /**
+     * Method for fast slimes to attack a tower and apply its damage to
+     *
+     * @param delta Global time keeping for comparisons
+     * @param tower Current tower that the method takes in to apply damage to and attack
+     */
     public void removeHealth(float damage) {
         health -= damage;
         if (health <= 0) {
             isDead = true;
             movementSpeed = 0f;
             listener.onEnemyDeath(new EnemyDeathEvent(this));
+        }
+    }
 
+    /**
+     * Method for fast slimes to attack a tower and apply its damage to
+     *
+     * @param delta Global time keeping for comparisons
+     * @param tower Current tower that the method takes in to apply damage to and attack
+     */
+    public void attackTower(float delta, Tower tower) {
+        if (tower != null) {
+            movementSpeed = 0f;
+            attackTimer += delta;
+            if (attackTimer >= attackCooldown) {
+                tower.removeHealth(attackDamage);
+                attackTimer = 0f;
+                if (tower.isDead()) {
+                    movementSpeed = baseMovementSpeed;
+                }
+            }
         }
     }
 
