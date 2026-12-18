@@ -36,6 +36,10 @@ public class CollisionHandler {
                             enemy.removeHealth(proj.getDamage());
                             projectilesToBeRemoved.add(proj);
                         }
+
+                        if (proj.getColumn() >= ModelConfig.WIDTH_COLUMNS + 1 && !projectilesToBeRemoved.contains(proj)) {
+                            projectilesToBeRemoved.add(proj);
+                        }
                     }
                 }
             }

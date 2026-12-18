@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 // Ths is a temporary view, only for visualization and
 // ... we probably need to abstract this a lot more later on
@@ -15,11 +17,12 @@ public class TowerView implements Disposeable{
     private float maxHeight = 0.9f;
     private final float entityColumnOffsetX = 0.25f;
     private final float entityColumnOffsetY = 0.05f;
-    private ArrayList<Texture> towerTextures = new ArrayList();
 
     private float scale;
     private float width;
     private float height;
+
+    private final Map<String, Texture> towerTextures = new HashMap<>();
 
     public TowerView(SpriteBatch batch){
         this.batch = batch;
@@ -32,16 +35,12 @@ public class TowerView implements Disposeable{
     }
 
     /**
-     * creates a specific texture for the entity and makes it possible to dispose it later
-     * @param entity the RenderEntity
-     * @return texture from asset
+     * Gets an existing texture or creates it if it doesn't exist.
      */
     public Texture getTexture(RenderEntity entity) {
-        String towerTexturesLocationStartsWith = "towers/spr_";
-        String towerTexturesLocationEndsWith = ".png";
-        Texture texture = new Texture(towerTexturesLocationStartsWith + entity.getRender()[0] + towerTexturesLocationEndsWith);
-        towerTextures.add(texture);
-        return texture;
+        String path = "towers/spr_" + entity.getRender()[0] + ".png";
+
+        return towerTextures.computeIfAbsent(path, Texture::new);
     }
 
     /**
@@ -62,15 +61,17 @@ public class TowerView implements Disposeable{
             height);
 
         batch.end();
-        texture.dispose();
     }
 
     /**
-     * Dispose all sll textures
+     * Disposes all cached textures.
      */
+    @Override
     public void dispose() {
-        for (Texture texture : towerTextures) {
+        for (Texture texture : towerTextures.values()) {
             texture.dispose();
         }
+
+        towerTextures.clear();
     }
 }
