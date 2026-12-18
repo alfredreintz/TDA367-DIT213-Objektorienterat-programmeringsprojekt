@@ -9,7 +9,7 @@ import se.chalmers.grouop8.pvz.model.GameState;
 import se.chalmers.grouop8.pvz.model.MenuStates;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
-import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
+import se.chalmers.grouop8.pvz.model.tilemap.TileMap;
 import se.chalmers.grouop8.pvz.model.towers.TowerFactory;
 import se.chalmers.grouop8.pvz.model.towers.TowerType;
 

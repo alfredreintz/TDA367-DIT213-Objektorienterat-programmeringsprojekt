@@ -1,0 +1,474 @@
+@startuml
+skinparam linetype polyline
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+
+package "model" {
+  class GameModel {
+    - {static} Shop shop
+    - {static} TileMap tileMap
+    - {static} int savedColumns
+    - {static} int savedRows
+    - {static} int startingResources
+    + TileMap getTileMap()
+    + {static} int getStartingResources()
+    + Shop getShop()
+    + float getDelta()
+    + {static} void reset()
+    + void update()
+    + void update(float)
+  }
+
+  class GameState {
+    - {static} MenuStates gameState
+    + {static} MenuStates getGameState()
+    + {static} void setGameState(MenuStates)
+  }
+
+  enum MenuStates {
+    MAINMENU
+    GAME
+    LOSEMENU
+  }
+
+  class ModelConfig {
+    + {static} int WIDTH_COLUMNS
+    + {static} int HEIGHT_COLUMNS
+    + {static} int SPAWN_HEIGHT
+  }
+
+  class Bank {
+    - {static} int resourceTick
+    - {static} float interval
+    - int resources
+    - float timeSinceLastGain
+    + int getResources()
+    + boolean update(float)
+    + void addResources(int)
+    + void onResourceProduced(ResourceProducedEvent)
+    + boolean removeResources(int)
+  }
+
+  class Shop {
+    - ArrayList<TowerType> availableTowers
+    - boolean shopOpen
+    - {static} Bank bank
+    - int shopColumn
+    - int shopRow
+    - int towerSellValue
+    + void addResources(int)
+    + boolean isShopOpen()
+    + int getTowerSellValue()
+    + void setShopColumn(int)
+    + void setShopRow(int)
+    + ArrayList<TowerType> getAvailableTowers()
+    + int getResourceAmount()
+    + void openShop(int,int)
+    + int getShopRow()
+    + int getShopColumn()
+    + Bank getBank()
+    + void closeShop()
+    + void update(float)
+    + boolean buyTower(TowerType)
+    + ArrayList<TowerType> getBuyableTowers()
+  }
+
+  class CollisionHandler {
+    + void update(float,ArrayList<Tower>,List<Enemy>)
+  }
+
+  abstract class Positionable {
+    - float row
+    - float column
+    + float getRow()
+    + float getColumn()
+    + void setPos(float,float)
+  }
+
+  package "tilemap" {
+    enum RenderType {
+      TOWER
+      ENEMY
+      PROJECTILE
+    }
+
+    class RenderEntity {
+      - float column
+      - float row
+      - RenderType type
+      - String[] renders
+      + float getRow()
+      + float getColumn()
+      + RenderType getType()
+      + String[] getRender()
+    }
+
+    class RenderData {
+      - ArrayList<RenderEntity> entities
+      + ArrayList<RenderEntity> getEntities()
+    }
+
+    class TileMap {
+      - {static} Tower[][] tiles
+      - int rows
+      - int columns
+      - CollisionHandler collisionHandler
+      - TowerRenderMapper towerMapper
+      - EnemyRenderMapper enemyMapper
+      - ProjectileRenderMapper projMapper
+      - Bank bank
+      - float spawnTimerCount
+      - {static} float spawnTimerThreshold
+      - ArrayList<Enemy> enemyList
+      - ArrayList<Tower> towerList
+      + Tower[][] getTiles()
+      + Tower getTileValue(int,int)
+      + int getRows()
+      + int getColumns()
+      + ArrayList<Enemy> getEnemyList()
+      + ArrayList<Tower> getTowerList()
+      + boolean placeTower(int,int,Tower)
+      + boolean removeTower(int,int)
+      + void onTowerDestruction(TowerDeathEvent)
+      + void onEnemyDeath(EnemyDeathEvent)
+      + Integer[] findTile(float,float)
+      + void update(float)
+      + RenderData createRenderData()
+      + boolean canPlaceTower(int,int)
+    }
+
+    class TowerRenderMapper {
+      - Map<Class<? extends Tower>,String[]> texturesMap
+      + {static} ArrayList<String> textures
+      + RenderEntity createEntity(Tower)
+    }
+
+    class EnemyRenderMapper {
+      - Map<Class<? extends Enemy>,String[]> texturesMap
+      + RenderEntity createEntity(Enemy)
+    }
+
+    class ProjectileRenderMapper {
+      - Map<Class<? extends Projectile>,String[]> texturesMap
+      + RenderEntity createEntity(Projectile)
+    }
+  }
+
+  package "towers" {
+    interface HasType {
+      ~ TowerType getType()
+    }
+
+    enum TowerType {
+      ShootingTower
+      ProductionTower
+      CrossbowTower
+      CannonTower
+      - int cost
+      + int getCost()
+    }
+
+    enum ProjectileType {
+      Arrow
+      Cannonball
+    }
+
+    class TowerFactory {
+      - {static} int lowerHealth
+      - {static} int standardHealth
+      - {static} int highHealth
+      - {static} int hugeHealth
+      + {static} Tower CreateTower(TowerType,float,float)
+    }
+
+    class ProjectileFactory {
+      - {static} float normalDamage
+      - {static} float highDamage
+      - {static} float normalMoveSpeed
+      + {static} Projectile createProjectile(ProjectileType,float,float)
+    }
+
+    abstract class Tower {
+      - float health
+      - boolean dead
+      - ArrayList<TowerDeathListener> deathListeners
+      - Rectangle hitBox
+      - Rectangle targetHitBox
+      - ArrayList<Projectile> projectileList
+      + void update(float)
+      + void updateBullets(float)
+      + float getHealth()
+      + Rectangle getHitBox()
+      + Rectangle getTargetHitBox()
+      + boolean hasProjectile()
+      + void addProjectile(Projectile)
+      + void removeProjectile(Projectile)
+      + ArrayList<Projectile> getProjectiles()
+      + boolean isDead()
+      + void addDeathListener(TowerDeathListener)
+      + void removeDeathListener(TowerDeathListener)
+      + void die()
+      + void removeHealth(float)
+    }
+
+    class ShootingTower {
+      - float shootCooldown
+      - float shootTimer
+      - TowerType towerType
+      - ProjectileType projectileType
+      + void update(float)
+      + TowerType getType()
+    }
+
+    class ProductionTower {
+      - float productionCooldown
+      - float productionTimer
+      - int productionAmount
+      - TowerType towerType
+      - ResourceProducedListener listener
+      + void update(float)
+      + TowerType getType()
+      + void setProductionListener(ResourceProducedListener)
+    }
+
+    class CrossbowTower
+    class CannonTower
+
+    abstract class Projectile {
+      - Rectangle hitBox
+      - float damage
+      - float moveSpeed
+      + float getDamage()
+      + void update(float)
+      + Rectangle getHitBox()
+    }
+
+    class Arrow
+    class Cannonball
+  }
+
+  package "enemies" {
+    interface Attacker {
+      ~ float getAttackDamage()
+    }
+
+    enum EnemyType {
+      BASICSLIME
+      FASTSLIME
+      FATSLIME
+    }
+
+    class EnemyFactory {
+      + {static} Enemy createEnemy(EnemyType)
+    }
+
+    abstract class Enemy {
+      # float Y
+      # float X
+      # float width
+      # float height
+      # float attackDamage
+      # float health
+      # float movementSpeed
+      # float attackCooldown
+      ~ boolean isDead
+      # Rectangle colRect
+      - EnemyDeathListener listener
+      + boolean isDead()
+      + {abstract}void attackTower(float,Tower)
+      + void update(float)
+      + float getY()
+      + float getX()
+      + float getHeight()
+      + float getWidth()
+      + void setX(float)
+      + void setY(float)
+      + void setAttackDamage(float)
+      + void setMovementSpeed(float)
+      + Rectangle getHitBox()
+      + float getAttackDamage()
+      + float getMovementSpeed()
+      + float getHealth()
+      + void removeHealth(float)
+      + void setDeathListener(EnemyDeathListener)
+    }
+
+    class BasicSlime {
+      ~ float baseMovementSpeed
+      ~ float attackTimer
+      + void attackTower(float,Tower)
+    }
+
+    class FastSlime {
+      ~ float baseMovementSpeed
+      ~ float attackTimer
+      + void attackTower(float,Tower)
+    }
+
+    class FatSlime {
+      ~ float baseMovementSpeed
+      ~ float attackTimer
+      + void attackTower(float,Tower)
+    }
+  }
+
+  package "events" {
+    interface TowerDeathListener {
+      ~ void onTowerDestruction(TowerDeathEvent)
+    }
+
+    interface EnemyDeathListener {
+      ~ void onEnemyDeath(EnemyDeathEvent)
+    }
+
+    interface ResourceProducedListener {
+      ~ void onResourceProduced(ResourceProducedEvent)
+    }
+
+    class TowerDeathEvent {
+      - Tower tower
+      + Tower getTower()
+    }
+
+    class EnemyDeathEvent {
+      - Enemy enemy
+      + Enemy getEnemy()
+    }
+
+    class ResourceProducedEvent {
+      - int amount
+      + int getAmount()
+    }
+  }
+}
+
+' Core Model
+GameModel --> Shop
+GameModel --> TileMap
+GameModel ..> TowerType
+GameModel ..> Bank
+GameModel ..> GameState
+GameModel ..> MenuStates
+
+GameState --> MenuStates
+GameState ..> GameModel
+
+Shop --> Bank
+Shop --> TowerType
+
+CollisionHandler ..> Tower
+CollisionHandler ..> Enemy
+CollisionHandler ..> Projectile
+
+Bank ..|> ResourceProducedListener
+Bank ..> ResourceProducedEvent
+
+' TileMap & Mappers
+TileMap ..|> TowerDeathListener
+TileMap ..|> EnemyDeathListener
+TileMap *-- CollisionHandler
+TileMap *-- TowerRenderMapper
+TileMap *-- EnemyRenderMapper
+TileMap *-- ProjectileRenderMapper
+TileMap --> Bank
+TileMap "1" --> "*" Tower
+TileMap "1" --> "*" Enemy
+TileMap ..> EnemyFactory
+TileMap ..> EnemyType
+TileMap ..> EnemyDeathEvent
+TileMap ..> TowerDeathEvent
+TileMap ..> ProductionTower
+TileMap ..> Projectile
+TileMap ..> RenderData
+TileMap ..> RenderEntity
+
+RenderData --> RenderEntity
+RenderEntity --> RenderType
+
+TowerRenderMapper ..> Tower
+TowerRenderMapper ..> CrossbowTower
+TowerRenderMapper ..> CannonTower
+TowerRenderMapper ..> ProductionTower
+TowerRenderMapper ..> RenderEntity
+TowerRenderMapper ..> RenderType
+
+EnemyRenderMapper ..> Enemy
+EnemyRenderMapper ..> BasicSlime
+EnemyRenderMapper ..> FastSlime
+EnemyRenderMapper ..> FatSlime
+EnemyRenderMapper ..> RenderEntity
+EnemyRenderMapper ..> RenderType
+
+ProjectileRenderMapper ..> Projectile
+ProjectileRenderMapper ..> RenderEntity
+
+' Towers
+Tower --|> Positionable
+Tower ..|> HasType
+Tower --> TowerDeathListener
+Tower --> Projectile
+Tower ..> TowerDeathEvent
+
+HasType ..> TowerType
+
+ShootingTower --|> Tower
+ShootingTower --> TowerType
+ShootingTower --> ProjectileType
+ShootingTower ..> Projectile
+ShootingTower ..> ProjectileFactory
+
+ProductionTower --|> Tower
+ProductionTower --> TowerType : towerType
+ProductionTower --> ResourceProducedListener
+ProductionTower ..> ResourceProducedEvent
+
+CrossbowTower --|> ShootingTower
+CrossbowTower ..> ProjectileType
+
+CannonTower --|> ShootingTower
+CannonTower ..> ProjectileType
+
+TowerFactory ..> TowerType
+TowerFactory ..> Tower
+TowerFactory ..> CrossbowTower
+TowerFactory ..> CannonTower
+TowerFactory ..> ProductionTower
+
+Projectile --|> Positionable
+ProjectileFactory ..> ProjectileType
+ProjectileFactory ..> Projectile
+ProjectileFactory ..> Arrow
+ProjectileFactory ..> Cannonball
+
+Arrow --|> Projectile
+Cannonball --|> Projectile
+
+' Enemies
+Enemy --> EnemyDeathListener
+Enemy ..> Tower
+Enemy ..> GameState
+Enemy ..> MenuStates
+Enemy ..> EnemyDeathEvent
+
+BasicSlime --|> Enemy
+BasicSlime ..> Tower
+
+FastSlime --|> Enemy
+FastSlime ..> Tower
+
+FatSlime --|> Enemy
+FatSlime ..> Tower
+
+EnemyFactory ..> EnemyType
+EnemyFactory ..> Enemy
+EnemyFactory ..> ModelConfig
+EnemyFactory ..> BasicSlime
+EnemyFactory ..> FastSlime
+EnemyFactory ..> FatSlime
+
+TowerDeathEvent --> Tower
+EnemyDeathEvent --> Enemy
+@enduml

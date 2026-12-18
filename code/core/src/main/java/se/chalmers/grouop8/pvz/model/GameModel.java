@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 import com.badlogic.gdx.Gdx;
 
-import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
+import se.chalmers.grouop8.pvz.model.tilemap.TileMap;
 import se.chalmers.grouop8.pvz.model.towers.TowerType;
 
 public class GameModel {
@@ -14,7 +14,7 @@ public class GameModel {
     private static int savedRows;
 
     private static int startingResources = 100;
-    
+
     public GameModel(int columns, int rows) {
         savedColumns = columns;
         savedRows = rows;

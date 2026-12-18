@@ -1,0 +1,178 @@
+@startuml
+skinparam linetype polyline
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+
+package "view" {
+  interface Disposeable {
+    + void dispose()
+  }
+
+  class GameView {
+    - Viewport viewport
+    - TileView tileView
+    - EnemyView enemyView
+    - TowerView towerView
+    - ProjectileView projectileView
+    - SpriteBatch batch
+    - ShapeRenderer shapeRenderer
+    - ArrayList<Disposeable> disposables
+    - ShopView shopView
+    + ShopView getShopView()
+    + void render(RenderData)
+    + void dispose()
+  }
+
+  class TileView {
+    ~ ShapeRenderer shapeRenderer
+    - int numCols
+    - int numRows
+    + void render()
+  }
+
+  class ShopView {
+    - SpriteBatch batch
+    - BitmapFont resourcesFont
+    - BitmapFont towerResourcesFont
+    - BitmapFont resourceIconFont
+    - Viewport viewport
+    - Shop shop
+    - Array<Sprite> shopBoxSprites
+    - Array<Sprite> shopTowersSprites
+    - Texture shopResourcesTexture
+    - Texture selectedSquareTexture
+    - Texture resourceIconTexture
+    - Texture shopBoxTexture
+    - Sprite shopResourcesSprite
+    - Sprite resourceIconSprite
+    - Sprite selectedSquareSprite
+    - {static} int selectedSquareSpriteWidth
+    - {static} int selectedSquareSpriteHeight
+    - {static} int shopResourcesSpriteWidth
+    - {static} int shopResourcesSpriteHeight
+    - {static} float resourceIconSpriteWidth
+    - {static} float resourceIconSpriteHeight
+    - {static} float resourceIconSpriteX
+    - {static} float resourceIconSpriteY
+    - {static} String towerTexturesLocationStartsWith
+    - {static} String towerTexturesLocationEndsWith
+    - {static} int shopBoxSpritesWidth
+    - {static} int shopBoxSpritesHeight
+    - {static} float shopTowersSpritesWidth
+    - {static} float shopTowersSpritesHeight
+    - {static} float selectedTileOffset
+    - {static} float resourceIconFontX
+    - {static} float resourceIconFontY
+    - ArrayList<Texture> towerTextures
+    ~ void render()
+    + void dispose()
+  }
+
+  class TowerView {
+    - SpriteBatch batch
+    - float maxWidth
+    - float maxHeight
+    - float entityColumnOffsetX
+    - float entityColumnOffsetY
+    - ArrayList<Texture> towerTextures
+    - float scale
+    - float width
+    - float height
+    + void setScale(Texture)
+    + Texture getTexture(RenderEntity)
+    + void render(RenderEntity)
+    + void dispose()
+  }
+
+  class EnemyView {
+    - SpriteBatch batch
+    - Texture idle1
+    - float maxWidth
+    - float maxHeight
+    - float scale
+    - float width
+    - float height
+    - float animationCD
+    - float animationTimer
+    - int currentFrame
+    - {static} float spriteHeightOffset
+    - ArrayList<Texture> enemyTextures
+    + Texture getTexture(RenderEntity)
+    + void render(RenderEntity)
+    + void dispose()
+  }
+
+  class ProjectileView {
+    - SpriteBatch batch
+    - float maxWidth
+    - float maxHeight
+    - ArrayList<Texture> projectileTextures
+    - float scale
+    - float width
+    - float height
+    - {static} float xOffset
+    - {static} float yOffset
+    - {static} float rotation
+    + void setScale(Texture)
+    + Texture getTexture(RenderEntity)
+    + void render(RenderEntity)
+    + void dispose()
+  }
+
+  package "menus" {
+    class MenuView {
+      - Viewport viewport
+      - SpriteBatch batch
+      - BitmapFont welcomeFont
+      - BitmapFont textFont
+      - FreeTypeFontGenerator generator
+      - FreeTypeFontGenerator.FreeTypeFontParameter parameter
+      + void render(float,MenuStates)
+    }
+  }
+}
+
+' External references (from model / LibGDX)
+class RenderData <<external>>
+class RenderEntity <<external>>
+class Shop <<external>>
+class ModelConfig <<external>>
+enum MenuStates <<external>>
+class ShapeRenderer <<external>>
+class SpriteBatch <<external>>
+class Texture <<external>>
+
+' View relations
+GameView --> TileView
+GameView --> ShopView
+GameView --> TowerView
+GameView --> EnemyView
+GameView --> ProjectileView
+GameView --> Disposeable
+GameView ..> RenderData
+
+TileView --> ShapeRenderer
+
+ShopView ..|> Disposeable
+ShopView --> SpriteBatch
+ShopView --> Shop
+ShopView ..> ModelConfig
+ShopView ..> TowerRenderMapper
+
+TowerView ..|> Disposeable
+TowerView --> SpriteBatch
+TowerView --> Texture
+TowerView ..> RenderEntity
+
+EnemyView ..|> Disposeable
+EnemyView ..> RenderEntity
+
+ProjectileView ..|> Disposeable
+ProjectileView ..> RenderEntity
+
+MenuView ..> MenuStates
+MenuView ..> ModelConfig
+@enduml

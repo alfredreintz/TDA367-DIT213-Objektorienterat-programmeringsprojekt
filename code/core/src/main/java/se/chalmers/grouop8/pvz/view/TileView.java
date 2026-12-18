@@ -2,7 +2,6 @@ package se.chalmers.grouop8.pvz.view;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
 
 public class TileView {
     ShapeRenderer shapeRenderer;

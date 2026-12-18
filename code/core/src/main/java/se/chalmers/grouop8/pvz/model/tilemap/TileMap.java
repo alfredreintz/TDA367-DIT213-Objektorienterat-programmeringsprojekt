@@ -1,7 +1,6 @@
-package se.chalmers.grouop8.pvz.model.TileMap;
+package se.chalmers.grouop8.pvz.model.tilemap;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 import static com.badlogic.gdx.math.MathUtils.floor;

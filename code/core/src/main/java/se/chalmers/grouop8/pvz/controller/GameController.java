@@ -3,7 +3,7 @@ package se.chalmers.grouop8.pvz.controller;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.Shop;
-import se.chalmers.grouop8.pvz.model.TileMap.TileMap;
+import se.chalmers.grouop8.pvz.model.tilemap.TileMap;
 
 /**
  * Main controller class for the game

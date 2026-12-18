@@ -2,7 +2,7 @@ package se.chalmers.grouop8.pvz.view;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
+import se.chalmers.grouop8.pvz.model.tilemap.RenderEntity;
 
 import java.util.ArrayList;
 

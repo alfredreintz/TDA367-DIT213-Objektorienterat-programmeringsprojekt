@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model.TileMap;
+package se.chalmers.grouop8.pvz.model.tilemap;
 
 public class RenderEntity {
     private final float column;

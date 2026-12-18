@@ -1,4 +1,4 @@
-package se.chalmers.grouop8.pvz.model.TileMap;
+package se.chalmers.grouop8.pvz.model.tilemap;
 
 import se.chalmers.grouop8.pvz.model.towers.Arrow;
 import se.chalmers.grouop8.pvz.model.towers.Cannonball;

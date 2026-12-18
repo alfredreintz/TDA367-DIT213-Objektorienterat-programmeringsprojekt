@@ -9,8 +9,8 @@ import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
 import se.chalmers.grouop8.pvz.model.Shop;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
+import se.chalmers.grouop8.pvz.model.tilemap.RenderData;
+import se.chalmers.grouop8.pvz.model.tilemap.RenderEntity;
 
 import java.util.ArrayList;
 

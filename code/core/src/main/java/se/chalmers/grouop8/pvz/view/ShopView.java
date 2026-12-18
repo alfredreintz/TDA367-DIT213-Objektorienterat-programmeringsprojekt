@@ -5,14 +5,12 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import se.chalmers.grouop8.pvz.model.ModelConfig;
 import se.chalmers.grouop8.pvz.model.Shop;
-import se.chalmers.grouop8.pvz.model.TileMap.TowerRenderMapper;
+import se.chalmers.grouop8.pvz.model.tilemap.TowerRenderMapper;
 
-import java.awt.image.AreaAveragingScaleFilter;
 import java.util.ArrayList;
 
 /**

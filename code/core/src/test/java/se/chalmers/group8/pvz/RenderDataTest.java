@@ -1,9 +1,9 @@
 package se.chalmers.group8.pvz;
 
 import org.junit.jupiter.api.Test;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderData;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderType;
+import se.chalmers.grouop8.pvz.model.tilemap.RenderData;
+import se.chalmers.grouop8.pvz.model.tilemap.RenderEntity;
+import se.chalmers.grouop8.pvz.model.tilemap.RenderType;
 
 import java.util.ArrayList;
 

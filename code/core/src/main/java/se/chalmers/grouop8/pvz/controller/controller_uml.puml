@@ -1,0 +1,78 @@
+@startuml
+skinparam linetype polyline
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+
+package "se.chalmers.grouop8.pvz" {
+  class Main {
+    ~ GameView gameView
+    ~ FitViewport viewport
+    ~ GameModel model
+    ~ GameController gameController
+    ~ MenuView MenuView
+    + void create()
+    + void render()
+    + void resize(int,int)
+    + void dispose()
+  }
+}
+
+package "controller" {
+  class GameController {
+    - TileMapController tileMapController
+    - TileMap tileMap
+  }
+
+  class TileMapController {
+    - {static} int RIGHT_HALF_SHOP_COLUMN
+    - Viewport viewport
+    - Vector2 mouseVec
+    - TileMap tileMap
+    - Shop shop
+    - int clickedTileX
+    - int clickedTileY
+    + boolean keyDown(int)
+    + boolean touchDown(int,int,int,int)
+    - boolean clickedOnTileMap(float,float)
+    - boolean clickedInShop(float,float)
+  }
+}
+
+' External references (from model / view / LibGDX)
+class InputAdapter <<external>>
+class GameModel <<external>>
+class GameView <<external>>
+class MenuView <<external>>
+class GameState <<external>>
+enum MenuStates <<external>>
+class ModelConfig <<external>>
+class TileMap <<external>>
+class Shop <<external>>
+class TowerFactory <<external>>
+enum TowerType <<external>>
+
+' Entry & Controller relations
+Main --> GameView
+Main --> GameModel
+Main --> GameController
+Main --> MenuView
+Main ..> ModelConfig
+Main ..> GameState
+Main ..> MenuStates
+
+GameController --> TileMapController
+GameController --> TileMap
+GameController ..> Shop
+
+TileMapController --|> InputAdapter
+TileMapController --> TileMap
+TileMapController --> Shop
+TileMapController ..> GameState
+TileMapController ..> MenuStates
+TileMapController ..> ModelConfig
+TileMapController ..> TowerFactory
+TileMapController ..> TowerType
+@enduml

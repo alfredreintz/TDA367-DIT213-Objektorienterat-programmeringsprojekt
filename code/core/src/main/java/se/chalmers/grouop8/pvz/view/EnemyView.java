@@ -3,9 +3,8 @@ package se.chalmers.grouop8.pvz.view;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import se.chalmers.grouop8.pvz.model.TileMap.RenderEntity;
+import se.chalmers.grouop8.pvz.model.tilemap.RenderEntity;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 // Enemy rendering, works by reading of an enemy storage in EnemyFactory and rendering all enemies inside it
