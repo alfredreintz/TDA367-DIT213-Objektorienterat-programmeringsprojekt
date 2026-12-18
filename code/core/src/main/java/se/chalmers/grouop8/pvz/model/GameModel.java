@@ -69,8 +69,10 @@ public class GameModel {
     public void update() {
         if (GameState.getGameState() == MenuStates.GAME) {
             float delta = getDelta();
-            shop.update(delta);
+            getShop().update(delta);
             tileMap.update(delta);
+        } else {
+            getShop().closeShop(); // A bit of a hacky solution, goal is to close shop when not in game state. A weakness of the state based system
         }
     }
 
@@ -79,7 +81,7 @@ public class GameModel {
      */
     public void update(float delta) {
         if (GameState.getGameState() == MenuStates.GAME) {
-            shop.update(delta);
+            getShop().update(delta);
             tileMap.update(delta);
         }
     }
